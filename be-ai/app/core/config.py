@@ -1,4 +1,4 @@
-from pydantic import BaseSettings
+from pydantic_settings import BaseSettings, SettingsConfigDict
 import os
 
 class Settings(BaseSettings):
@@ -9,7 +9,9 @@ class Settings(BaseSettings):
 
     MYSQL_URL: str
 
-    class Config:
-        env_file = f".env.{os.getenv('ENV', 'dev')}"
+    model_config = SettingsConfigDict(
+        env_file=f".env.{os.getenv('ENV', 'dev')}",
+        env_file_encoding="utf-8",
+    )
 
 settings = Settings()
