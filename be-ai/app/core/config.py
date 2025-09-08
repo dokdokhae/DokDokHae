@@ -1,0 +1,17 @@
+from pydantic_settings import BaseSettings, SettingsConfigDict
+import os
+
+class Settings(BaseSettings):
+    APP_NAME: str = "dokdokhae"
+
+    MONGO_URI: str
+    MONGO_DB: str
+
+    MYSQL_URL: str
+
+    model_config = SettingsConfigDict(
+        env_file=f".env.{os.getenv('ENV', 'dev')}",
+        env_file_encoding="utf-8",
+    )
+
+settings = Settings()
