@@ -54,13 +54,7 @@ spring:
             client-id: ${OAUTH2.KAKAO.CLIENT-ID}
             client-secret: ${OAUTH2.KAKAO.CLIENT-SECRET-KEY}
             scope:
-              - openid              # OIDC
-              - name                # 이름
-              - gender              # 성별
-              - birthday            # 생년월일
-              - birthyear           # 출생년도
-              - phone_number        # 카카오계정(전화번호)
-              - account_email       # 카카오계정(이메일)
+              - profile_nickname
           naver:
             authorization-grant-type: ${OAUTH2.NAVER.GRANT-TYPE}
             redirect-uri: ${OAUTH2.NAVER.LOGIN-REDIRECT-URI}

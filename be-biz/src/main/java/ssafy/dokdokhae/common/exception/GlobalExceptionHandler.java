@@ -18,7 +18,6 @@ import ssafy.dokdokhae.common.response.ErrorDetail;
 @Slf4j
 @RestControllerAdvice
 public class GlobalExceptionHandler {
-
 	@ResponseStatus(BAD_REQUEST)
 	@ExceptionHandler(MethodArgumentNotValidException.class)
 	protected ApiErrorResponse handleMethodArgumentNotValidException(MethodArgumentNotValidException ex) {
