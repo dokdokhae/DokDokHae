@@ -21,7 +21,7 @@ import ssafy.dokdokhae.common.exception.BizErrorCode;
 @Builder
 @Getter
 @ToString
-public class AccountContext implements UserDetails, OAuth2User {
+public class AccountContext implements OAuth2User {
 	private Long userId;
 	private List<SimpleGrantedAuthority> roles;
 
@@ -54,16 +54,6 @@ public class AccountContext implements UserDetails, OAuth2User {
 	@Override
 	public Collection<? extends GrantedAuthority> getAuthorities() {
 		return roles;
-	}
-
-	@Override
-	public String getPassword() {
-		return null;
-	}
-
-	@Override
-	public String getUsername() {
-		return this.oauth2Id;
 	}
 
 	@Override

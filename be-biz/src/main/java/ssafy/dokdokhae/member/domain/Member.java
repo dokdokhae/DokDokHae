@@ -1,9 +1,12 @@
 package ssafy.dokdokhae.member.domain;
 
+import static jakarta.persistence.EnumType.*;
 import static jakarta.persistence.GenerationType.*;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
@@ -24,7 +27,10 @@ public class Member {
 	@Column(name = "member_id")
 	Long id;
 
-	private String oauth2Id;
-	private Provider provider;
+	private String name;
 
+	private String oauth2Id;
+
+	@Enumerated(STRING)
+	private Provider provider;
 }

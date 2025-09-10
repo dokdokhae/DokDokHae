@@ -74,7 +74,7 @@ public class JwtTokenCreator {
 		return Jwts.builder()
 			.setHeaderParam(Header.TYPE, Header.JWT_TYPE)
 			.setSubject("AuthToken")
-			.claim("userId", accountContext.getUserId())
+			.claim("memberId", accountContext.getUserId())
 			.claim("authorities", authorities)
 			.setIssuedAt(now)
 			.setExpiration(expiryDate)

@@ -51,10 +51,10 @@ public class JwtTokenValidator {
 
 		Claims claims = parseClaims(token);
 
-		Long userId = claims.get("userId", Long.class);
+		Long memberId = claims.get("memberId", Long.class);
 		List<SimpleGrantedAuthority> authorities = getAuthorities(claims);
 
-		AccountContext principal = AccountContext.of(userId, authorities);
+		AccountContext principal = AccountContext.of(memberId, authorities);
 
 		return new UsernamePasswordAuthenticationToken(principal, token, authorities);
 	}

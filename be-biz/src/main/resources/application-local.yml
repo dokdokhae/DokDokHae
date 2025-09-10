@@ -24,7 +24,7 @@ spring:
   # Local JPA config
   jpa:
     hibernate:
-      ddl-auto: none
+      ddl-auto: create
     show-sql: true
     properties:
       hibernate:
@@ -39,7 +39,7 @@ spring:
             token-uri: ${OAUTH2.KAKAO.TOKEN-URL}
             user-info-uri: ${OAUTH2.KAKAO.USER-INFO-URI}
             jwk-set-uri: ${OAUTH2.KAKAO.OIDC-JWK-SET-URI}
-            user-name-attribute: sub
+            user-name-attribute: id
           naver:
             authorization-uri: ${OAUTH2.NAVER.AUTHORIZATION-URL}
             token-uri: ${OAUTH2.NAVER.TOKEN-URL}

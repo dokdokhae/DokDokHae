@@ -51,7 +51,7 @@ public class SecurityConfig {
 					.baseUri("/oauth2/authorization")
 					.authorizationRequestRepository(cookieOAuth2AuthorizationRequestRepository))
 				.redirectionEndpoint(redirection -> redirection
-					.baseUri("/oauth/callback/*"))
+					.baseUri("/login/oauth2/code/*"))
 				.userInfoEndpoint(userInfo -> userInfo
 					.userService(oauth2UserService))
 				.successHandler(oauth2AuthenticationSuccessHandler)
@@ -68,7 +68,7 @@ public class SecurityConfig {
 
 	CorsConfigurationSource corsConfigurationSource() {
 		CorsConfiguration config = new CorsConfiguration();
-		config.setAllowedOrigins(List.of("http://localhost:3000", "https://localhost:3000"));
+		config.setAllowedOrigins(List.of("http://localhost:5173", "https://localhost:5173"));
 		config.setAllowedMethods(List.of("*"));
 		config.setAllowedHeaders(List.of(AUTHORIZATION, SET_COOKIE, CONTENT_TYPE));
 		config.setExposedHeaders(List.of(AUTHORIZATION, SET_COOKIE));
