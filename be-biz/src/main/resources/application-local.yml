@@ -45,6 +45,12 @@ spring:
             token-uri: ${OAUTH2.NAVER.TOKEN-URL}
             user-info-uri: ${OAUTH2.NAVER.USER-INFO-URI}
             user-name-attribute: response
+          google:
+            authorization-uri: ${OAUTH2.GOOGLE.AUTHORIZATION-URL}
+            token-uri: ${OAUTH2.GOOGLE.TOKEN-URL}
+            user-info-uri: ${OAUTH2.GOOGLE.USER-INFO-URI}
+            jwk-set-uri: ${OAUTH2.GOOGLE.OIDC-JWK-SET-URI}
+            user-name-attribute: sub
         registration:
           kakao:
             authorization-grant-type: ${OAUTH2.KAKAO.GRANT-TYPE}
@@ -64,6 +70,15 @@ spring:
             client-secret: ${OAUTH2.NAVER.CLIENT-SECRET-KEY}
             scope:
               - name
+          google:
+            authorization-grant-type: ${OAUTH2.GOOGLE.GRANT-TYPE}
+            redirect-uri: ${OAUTH2.GOOGLE.LOGIN-REDIRECT-URI}
+            client-name: Google
+            client-authentication-method: client_secret_post
+            client-id: ${OAUTH2.GOOGLE.CLIENT-ID}
+            client-secret: ${OAUTH2.GOOGLE.CLIENT-SECRET-KEY}
+            scope:
+              - profile
 
 jwt:
   secret: ${JWT.SECRET}
