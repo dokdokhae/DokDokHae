@@ -46,7 +46,7 @@ public record OAuth2UserInfo(
 		Map<String, Object> response = (Map<String, Object>)attributes.get("response");
 		String oauth2Id = Objects.toString(response.get("id"));
 		String email = Objects.toString(response.get("email"), null);
-		String name = Objects.toString(response.get("nickname"), null);
+		String name = Objects.toString(response.get("name"), null);
 
 		return OAuth2UserInfo.builder()
 			.oauth2Id(oauth2Id)

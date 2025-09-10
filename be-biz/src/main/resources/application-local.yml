@@ -63,12 +63,7 @@ spring:
             client-id: ${OAUTH2.NAVER.CLIENT-ID}
             client-secret: ${OAUTH2.NAVER.CLIENT-SECRET-KEY}
             scope:
-              - name                # 이름
-              - gender              # 성별
-              - birthday            # 생년월일
-              - birthyear           # 출생년도
-              - mobile              # 네이버계정(전화번호)
-              - email               # 네이버계정(이메일)
+              - name
 
 jwt:
   secret: ${JWT.SECRET}
