@@ -1,6 +1,8 @@
-작성 시간: 2025-09-10T13:30:04.143991
+작성 시간: 2025-09-10T15:55:02.025467
 
-{'difficulty': None,
+{'category': 'Politics',
+ 'difficulty': None,
+ 'news_id': 'world/2025/jul/31/hot-weather-japan-south-korea-record-breaking-heat',
  'processed_at': None,
  'published_at': '2025-07-31T05:29:47Z',
  'raw_content': 'Authorities in Japan and South Korea have urged people to '
@@ -98,7 +100,9 @@
  'title': 'Japan and South Korea reel from record-breaking heat ',
  'url': 'https://www.theguardian.com/world/2025/jul/31/hot-weather-japan-south-korea-record-breaking-heat'}
 
-{'difficulty': None,
+{'category': 'Sports',
+ 'difficulty': None,
+ 'news_id': 'football/2025/sep/05/three-things-to-know-about-south-korea-ahead-of-usmnt-friendly',
  'processed_at': None,
  'published_at': '2025-09-05T12:00:49Z',
  'raw_content': 'Exactly two years ago today (if you factor in the time '
@@ -221,7 +225,9 @@
  'title': 'Three things to know about South Korea ahead of USMNT friendly',
  'url': 'https://www.theguardian.com/football/2025/sep/05/three-things-to-know-about-south-korea-ahead-of-usmnt-friendly'}
 
-{'difficulty': None,
+{'category': 'Politics',
+ 'difficulty': None,
+ 'news_id': 'world/2025/aug/08/south-korea-google-maps-geographic-data-restrictions',
  'processed_at': None,
  'published_at': '2025-08-08T13:44:59Z',
  'raw_content': 'For tourists visiting South Korea, one of the world’s most '
@@ -364,7 +370,9 @@
           'again',
  'url': 'https://www.theguardian.com/world/2025/aug/08/south-korea-google-maps-geographic-data-restrictions'}
 
-{'difficulty': None,
+{'category': 'Science',
+ 'difficulty': None,
+ 'news_id': 'environment/2025/aug/04/weather-tracker-record-heat-japan-and-south-korea',
  'processed_at': None,
  'published_at': '2025-08-04T11:05:57Z',
  'raw_content': 'The heat continues in Japan and South Korea, after both '
@@ -423,7 +431,9 @@
  'title': 'Weather tracker: Heat records fall as Japan and South Korea swelter',
  'url': 'https://www.theguardian.com/environment/2025/aug/04/weather-tracker-record-heat-japan-and-south-korea'}
 
-{'difficulty': None,
+{'category': 'Politics',
+ 'difficulty': None,
+ 'news_id': 'world/2025/jun/26/south-korea-birthrate-surge',
  'processed_at': None,
  'published_at': '2025-06-26T05:15:02Z',
  'raw_content': 'South Korea’s birthrate surged at its fastest pace in more '

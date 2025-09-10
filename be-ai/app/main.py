@@ -15,7 +15,7 @@ async def lifespan(app: FastAPI):
     scheduler = AsyncIOScheduler()
     scheduler.add_job(
         NewsService().fetch_api_news,
-        trigger=CronTrigger(hour=13, minute=30),
+        trigger=CronTrigger(hour=15, minute=55),
         id="news_collection_job",
         name="Daily News Collection Job",
         replace_existing=True,

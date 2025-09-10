@@ -5,6 +5,7 @@ from bs4 import BeautifulSoup
 
 from app.core.config import settings
 # from app.db.mongo import get_mongo
+from app.news.utils import categorize
 
 from dotenv import load_dotenv
 import os
@@ -52,7 +53,13 @@ class NewsService:
                 paragraphs = [p.get_text().strip() for p in soup.find_all("p")]
                 formatted_content = "\n\n".join(paragraphs)
 
+                section_id = result.get("sectionId", "")
+                category = categorize(section_id)
+                if category == "Other":
+                    continue
+
                 article = {
+                    "news_id": result.get("id", ""),
                     "title": result.get("webTitle", ""),
                     "url": result.get("webUrl", ""),
                     "raw_content": formatted_content,
@@ -62,6 +69,7 @@ class NewsService:
                     "processed_at": None,
                     "difficulty": None,
                     "sentences": [],  # Empty for now, to be filled in later stages
+                    "category": category,
                 }
                 articles_to_insert.append(article)
 
