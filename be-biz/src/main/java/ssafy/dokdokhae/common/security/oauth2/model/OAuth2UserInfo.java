@@ -71,6 +71,7 @@ public record OAuth2UserInfo(
 		return Member.builder()
 			.oauth2Id(oauth2Id)
 			.provider(provider)
+			.name(name)
 			.build();
 	}
 
