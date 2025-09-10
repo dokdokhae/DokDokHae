@@ -9,6 +9,8 @@ class Settings(BaseSettings):
 
     MYSQL_URL: str
 
+    GUARDIAN_KEY: str
+
     model_config = SettingsConfigDict(
         env_file=f".env.{os.getenv('ENV', 'dev')}",
         env_file_encoding="utf-8",

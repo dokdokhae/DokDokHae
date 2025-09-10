@@ -3,22 +3,27 @@ from datetime import datetime
 import pprint
 from bs4 import BeautifulSoup
 
-# from app.core.config import settings
+from app.core.config import settings
 # from app.db.mongo import get_mongo
 
 from dotenv import load_dotenv
 import os
 
 load_dotenv()
-
-THE_GUARDIAN_API_KEY = os.getenv("GUARDIAN_KEY")
-print(THE_GUARDIAN_API_KEY)
-
+def save_txt(articles_to_insert, filename="articles.txt"):
+        with open(filename, "w", encoding="utf-8") as f:
+            f.write(f"작성 시간: {datetime.now().isoformat()}\n\n")
+            for article in articles_to_insert:
+                f.write(pprint.pformat(article))
+                f.write("\n\n")
+THE_GUARDIAN_API_KEY = settings.GUARDIAN_KEY
 
 class NewsService:
     def __init__(self):
         self.api_key = THE_GUARDIAN_API_KEY
         self.base_url = "https://content.guardianapis.com/search"
+
+    
 
     def fetch_api_news(self):
         print("starting news collection job...")
@@ -46,7 +51,7 @@ class NewsService:
                 soup = BeautifulSoup(result["fields"]["body"], "html.parser")
                 paragraphs = [p.get_text().strip() for p in soup.find_all("p")]
                 formatted_content = "\n\n".join(paragraphs)
-                
+
                 article = {
                     "title": result.get("webTitle", ""),
                     "url": result.get("webUrl", ""),
@@ -61,8 +66,7 @@ class NewsService:
                 articles_to_insert.append(article)
 
             if articles_to_insert:
-                for article in articles_to_insert:
-                    pprint.pprint(article)
+                save_txt(articles_to_insert, "articles.txt")
             # if articles_to_insert:
             #     collection = mongo.db.get_collection("articles")
             #     insert_result = await collection.insert_many(articles_to_insert)
@@ -77,4 +81,4 @@ class NewsService:
         except Exception as e:
             print(f"An unexpected error occurred: {e}")
 
-NewsService().fetch_api_news()
+# NewsService().fetch_api_news()
