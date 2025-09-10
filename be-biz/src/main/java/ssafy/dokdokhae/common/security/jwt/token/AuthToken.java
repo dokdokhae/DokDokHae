@@ -4,7 +4,7 @@ import lombok.Builder;
 
 @Builder
 public record AuthToken(
-	Long userId,
+	Long memberId,
 	String token,
 	Long expiresIn,
 	String expiryDate,

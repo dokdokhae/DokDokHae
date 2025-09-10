@@ -52,7 +52,7 @@ public class JwtTokenCreator {
 		String jwtToken = generateJwt(accountContext, now, expiryDate);
 
 		return AuthToken.builder()
-			.userId(accountContext.getUserId())
+			.memberId(accountContext.getUserId())
 			.token(jwtToken)
 			.expiresIn(expiration)
 			.expiryDate(getLocalDateTime(expiryDate))

@@ -23,12 +23,12 @@ public class MemberTokenRepository {
 	private final RedisRepository redisRepository;
 	private final ObjectMapper objectMapper;
 
-	private String generateTokenKey(AuthTokenType type, String role, Long userId) {
-		return String.format("TOKEN:%s:%s:%d", type.name(), role, userId);
+	private String generateTokenKey(AuthTokenType type, String role, Long memberId) {
+		return String.format("TOKEN:%s:%s:%d", type.name(), role, memberId);
 	}
 
 	public void saveToken(AuthToken authToken, String role) {
-		String key = generateTokenKey(authToken.type(), role, authToken.userId());
+		String key = generateTokenKey(authToken.type(), role, authToken.memberId());
 		try {
 			String tokenJson = objectMapper.writeValueAsString(authToken);
 			redisRepository.save(key, tokenJson, authToken.expiresIn());
