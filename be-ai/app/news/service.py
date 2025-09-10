@@ -1,0 +1,80 @@
+import requests
+from datetime import datetime
+import pprint
+from bs4 import BeautifulSoup
+
+# from app.core.config import settings
+# from app.db.mongo import get_mongo
+
+from dotenv import load_dotenv
+import os
+
+load_dotenv()
+
+THE_GUARDIAN_API_KEY = os.getenv("GUARDIAN_KEY")
+print(THE_GUARDIAN_API_KEY)
+
+
+class NewsService:
+    def __init__(self):
+        self.api_key = THE_GUARDIAN_API_KEY
+        self.base_url = "https://content.guardianapis.com/search"
+
+    def fetch_api_news(self):
+        print("starting news collection job...")
+        today_str = datetime.now().strftime("%Y-%m-%d")
+
+        params = {
+            "api-key": self.api_key,
+            "from-date": "2020-01-01",
+            "to-date": today_str,
+            "show-fields": "body, headline",
+            "page-size": 5,
+            "q": '"south korea"',
+            "order-by": "relevance",
+        }
+        try:
+            response = requests.get(self.base_url, params=params)
+            response.raise_for_status()
+            data = response.json()
+
+            articles_to_insert = []
+            for result in data.get("response", {}).get("results", []):
+                if not result.get("fields", {}).get("body"):
+                    continue  # Skip articles without body text
+
+                soup = BeautifulSoup(result["fields"]["body"], "html.parser")
+                paragraphs = [p.get_text().strip() for p in soup.find_all("p")]
+                formatted_content = "\n\n".join(paragraphs)
+                
+                article = {
+                    "title": result.get("webTitle", ""),
+                    "url": result.get("webUrl", ""),
+                    "raw_content": formatted_content,
+                    "source": "The Guardian",
+                    "published_at": result.get("webPublicationDate", ""),
+                    "status": "raw",  # Initial status
+                    "processed_at": None,
+                    "difficulty": None,
+                    "sentences": [],  # Empty for now, to be filled in later stages
+                }
+                articles_to_insert.append(article)
+
+            if articles_to_insert:
+                for article in articles_to_insert:
+                    pprint.pprint(article)
+            # if articles_to_insert:
+            #     collection = mongo.db.get_collection("articles")
+            #     insert_result = await collection.insert_many(articles_to_insert)
+            #     print(
+            #         f"Successfully inserted {len(insert_result.inserted_ids)} articles."
+            #     )
+            # else:
+            #     print("No articles found to insert.")
+
+        except requests.exceptions.RequestException as e:
+            print(f"Failed to fetch articles from Guardian API: {e}")
+        except Exception as e:
+            print(f"An unexpected error occurred: {e}")
+
+NewsService().fetch_api_news()
