@@ -29,12 +29,7 @@ public class MemberTokenRepository {
 
 	public void saveToken(AuthToken authToken, String role) {
 		String key = generateTokenKey(authToken.type(), role, authToken.memberId());
-		try {
-			String tokenJson = objectMapper.writeValueAsString(authToken);
-			redisRepository.save(key, tokenJson, authToken.expiresIn());
-		} catch (JsonProcessingException e) {
-			throw new BizException(BizErrorCode.SERIALIZATION_ERROR);
-		}
+		redisRepository.save(key, authToken.token(), authToken.expiresIn());
 	}
 
 	public Optional<AuthToken> findToken(AuthTokenType type, String role, Long userId) {
