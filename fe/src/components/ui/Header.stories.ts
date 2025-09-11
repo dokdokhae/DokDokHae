@@ -14,9 +14,8 @@ const meta = {
     layout: 'fullscreen',
   },
   args: {
-    onLogin: fn(),
+    onMypage: fn(),
     onLogout: fn(),
-    onCreateAccount: fn(),
   },
 } satisfies Meta<typeof Header>;
 
@@ -25,10 +24,5 @@ type Story = StoryObj<typeof meta>;
 
 export const LoggedIn: Story = {
   args: {
-    user: {
-      name: 'Jane Doe',
-    },
   },
 };
-
-export const LoggedOut: Story = {};

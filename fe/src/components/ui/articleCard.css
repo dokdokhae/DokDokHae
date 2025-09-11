@@ -4,10 +4,11 @@
   flex-direction: column;
   align-items: flex-start;
   padding: 0px;
-  gap: 20px;
 
   width: 400px;
-  height: 471px;
+  height: 480px;
+
+  /* overflow: hidden; */
 
   background: #FFFFFF;
 
@@ -19,21 +20,24 @@
 
 .article-card-img {
 
+  position: relative;
+
   /* 중추이미지 */
 
   width: 100%;
   aspect-ratio: 1.5;
 
   border-radius: 12px;
+  margin-bottom: 20px;
 
   /* 내부 오토레이아웃 */
   flex: none;
   order: 0;
   flex-grow: 0;
 
-  cursor: pointer;
   overflow: hidden;
 
+  cursor: pointer;
 }
 
 .article-card-img img {
@@ -41,6 +45,37 @@
   object-fit: cover;
 }
 
+.article-card-img button {
+  position: absolute;
+  right: 18px;
+  top: 18px;
+  border: 0;
+  background-color: transparent;
+  cursor: pointer;
+}
+
+.article-card-img .icon {
+  width: 24px;
+  height: 24px;
+  stroke: #000000;
+  /* 겉 선은 검정색 */
+  stroke-width: 60;
+  transition: all 0.2s ease;
+
+}
+
+.article-card-content {
+  /* 오토레이아웃 */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 0px;
+  gap: 20px;
+
+  width: 100%;
+
+}
 
 .article-card-info {
   /* 정보 */
@@ -73,7 +108,7 @@
   padding: 0 10px;
 
   width: auto;
-  height: 33px;
+  height: 100%;
 
   background: #EEEEEE;
 
@@ -84,69 +119,30 @@
 
 }
 
-.article-card-content {
-  /* 중추제목&요약 */
+.article-card-title {
+  /* 중추제목 */
 
   /* 오토레이아웃 */
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  /* justify-content: center; */
   align-items: flex-start;
   padding: 0px;
-  gap: 8px;
 
   width: 100%;
+  max-height: 140px;
 
-  /* 내부 오토레이아웃 */
-  flex: none;
-  order: 2;
-  align-self: stretch;
-  flex-grow: 0;
-
-}
-
-.article-card-content h3 {
-  /* Heading */
-
-  width: 100%;
-
-  /* 내부 오토레이아웃 */
-  flex: none;
-  order: 0;
-  align-self: stretch;
-  flex-grow: 0;
-
-}
-
-
-.article-card-readmore {
-  /* Button */
-
-  /* 오토레이아웃 */
-  display: flex;
-  flex-direction: row;
-  justify-content: flex-start;
-  align-items: center;
-  padding: 0px;
-
-  width: 104px;
-  height: 25px;
+  overflow: hidden;
 
   cursor: pointer;
 
   /* 내부 오토레이아웃 */
   flex: none;
-  order: 3;
+  order: 1;
   flex-grow: 0;
-
-
 
 }
 
-.material-symbols-outlined {
-  font-variation-settings:
-    'FILL' 0,
-    'wght' 400,
-    'GRAD' 0,
-    'opsz' 24;
+.article-card-title h3 {
+  width: 100%;
 }

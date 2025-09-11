@@ -1,0 +1,159 @@
+.article-card {
+  /* 오토레이아웃 */
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  padding: 0px;
+
+  width: 1280px;
+  height: 426px;
+
+  /* overflow: hidden; */
+
+  background: #FFFFFF;
+
+  /* 내부 오토레이아웃 */
+  flex: none;
+  order: 0;
+  flex-grow: 0;
+}
+
+.article-card-img {
+
+  position: relative;
+
+  /* 중추이미지 */
+
+  width: 640px;
+  height: 100%;
+
+  border-radius: 12px;
+
+  /* 내부 오토레이아웃 */
+  flex: none;
+  order: 0;
+  flex-grow: 0;
+
+  overflow: hidden;
+
+  cursor: pointer;
+}
+
+.article-card-img img {
+  width: 100%;
+  object-fit: cover;
+}
+
+.article-card-img button {
+  position: absolute;
+  right: 18px;
+  top: 18px;
+  border: 0;
+  background-color: transparent;
+  cursor: pointer;
+}
+
+.article-card-img .icon {
+  width: 24px;
+  height: 24px;
+  stroke: #000000;
+  /* 겉 선은 검정색 */
+  stroke-width: 60; 
+  transition: all 0.2s ease;
+
+}
+
+.article-card-content {
+  /* 오토레이아웃 */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 50px;
+  gap: 20px;
+
+  width: 640px;
+
+}
+
+.article-card-info {
+  /* 정보 */
+
+  /* 오토레이아웃 */
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 0px;
+  gap: 10px;
+
+  max-width: 100%;
+  height: 33px;
+
+
+  /* 내부 오토레이아웃 */
+  flex: none;
+  order: -1;
+  flex-grow: 0;
+
+}
+
+.category {
+  /* Tag */
+
+  /* 오토레이아웃 */
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 0 10px;
+
+  width: auto;
+  height: 100%;
+
+  background: #EEEEEE;
+
+  /* 내부 오토레이아웃 */
+  flex: none;
+  order: -1;
+  flex-grow: 0;
+
+}
+
+.article-card-title {
+  /* 중추제목 */
+
+  /* 오토레이아웃 */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 0px;
+  gap: 10px;
+
+  width: 100%;
+
+  cursor: pointer;
+
+  /* 내부 오토레이아웃 */
+  flex: none;
+  order: 1;
+  flex-grow: 0;
+
+}
+
+.article-card-title h2 {
+  max-height: 230px;
+  /* width: 100%; */
+  overflow: hidden;
+}
+
+.article-card-title p {
+  width: 100%;
+  height: 50px;
+  /* 높이를 꼭 지정해야 함 */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  /* 여기에 제한하고자 하는 줄 수를 입력한다. */
+  -webkit-box-orient: vertical;
+}
