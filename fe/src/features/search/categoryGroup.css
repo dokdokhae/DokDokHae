@@ -1,0 +1,19 @@
+.category-group-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    /* margin: 20px 0; */
+}
+
+.category-group-title {
+    display: flex;
+    gap: 10px;
+}
+
+
+.category-group-list {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    /* padding-bottom: 4px; */
+}
