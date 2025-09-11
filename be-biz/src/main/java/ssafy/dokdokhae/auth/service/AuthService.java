@@ -1,8 +1,6 @@
 package ssafy.dokdokhae.auth.service;
 
-import static org.springframework.http.HttpStatus.*;
 import static ssafy.dokdokhae.common.exception.BizErrorCode.*;
-import static ssafy.dokdokhae.common.exception.BizErrorCode.TOKEN_INVALID;
 import static ssafy.dokdokhae.common.security.jwt.token.AuthTokenType.*;
 
 import org.apache.commons.lang3.StringUtils;
@@ -11,7 +9,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import lombok.RequiredArgsConstructor;
-import ssafy.dokdokhae.common.exception.BizErrorCode;
 import ssafy.dokdokhae.common.exception.BizException;
 import ssafy.dokdokhae.common.redis.RedisRepository;
 import ssafy.dokdokhae.common.security.jwt.provider.JwtTokenCreator;
