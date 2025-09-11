@@ -1,0 +1,86 @@
+.pc-card {
+  width: 100%;
+  max-width: 900px;
+  background-color: var(--color-neutral-light-300);
+  border: 1px solid var(--color-neutral-light-500);
+  border-radius: 12px;
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+.pc-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.pc-title {
+  font-size: var(--font-size-h4);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-neutral-dark-900);
+  margin: 2;
+}
+
+.pc-prompt {
+  font-size: var(--font-size-p1);
+  color: var(--color-neutral-dark-900);
+  margin: 0 0 40px 0;
+}
+
+.pc-options {
+  display: grid;
+  gap: 12px;
+}
+
+.pc-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--color-neutral-light-500);
+  border-radius: 10px;
+  background: var(--color-neutral-light-300);
+  cursor: pointer;
+  transition: border-color .2s ease, background-color .2s ease;
+}
+
+.pc-option:hover {
+  border-color: var(--color-neutral-dark-300);
+}
+
+.pc-option input {
+  display: none;
+}
+
+.pc-radio {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid var(--color-neutral-dark-500);
+  background: #fff;
+  position: relative;
+  flex: 0 0 auto;
+}
+
+.pc-option.is-selected .pc-radio {
+  border-color: var(--color-secondary-900);
+}
+
+.pc-option.is-selected .pc-radio::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--color-secondary-900);
+}
+
+.pc-option-text {
+  font-size: var(--font-size-p1);
+  color: var(--color-neutral-dark-900);
+}
+
+

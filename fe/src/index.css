@@ -1,69 +1,3 @@
-:root {
-  /* Primary Colors (Yellow 계열) */
-  --color-primary-900: #FBC926;
-  --color-primary-800: #FCCF3C;
-  --color-primary-700: #FCD451;
-  --color-primary-600: #FCE392;
-  --color-primary-500: #FDDF7D;
-  --color-primary-400: #FDE9A8;
-  --color-primary-300: #FEEFBE;
-  --color-primary-200: #FEF4D4;
-  --color-primary-100: #FEF4D4; /* 가장 연한 노란색 (200과 동일) */
-
-  /* Secondary Colors (Blue-Grey 계열) */
-  --color-secondary-900: #304C6E; /* 가장 진한 블루그레이 */
-  --color-secondary-800: #455E7D;
-  --color-secondary-700: #59708B;
-  --color-secondary-600: #8394A8;
-  --color-secondary-500: #97A5B6;
-  --color-secondary-400: #ACB7C5;
-  --color-secondary-300: #C1CAD4;
-  --color-secondary-200: #D6DBE2;
-  --color-secondary-100: #D6DBE2; /* 가장 연한 블루그레이 (200과 동일) */
-
-  /* Neutral Colors - Dark (Blue 계열) */
-  --color-neutral-dark-900: #0C1024; /* 가장 진한 네이비 */
-  --color-neutral-dark-800: #27364B;
-  --color-neutral-dark-700: #39465A;
-  --color-neutral-dark-600: #4B5669;
-  --color-neutral-dark-500: #5D6778;
-  --color-neutral-dark-400: #707988;
-  --color-neutral-dark-300: #838B98;
-  --color-neutral-dark-200: #979DA9;
-  --color-neutral-dark-100: #ABB0B9; /* 가장 연한 네이비 */
-
-  /* Neutral Colors - Light (White/Gray 계열) */
-  --color-neutral-light-500: #E2E8F0; /* 연한 그레이 */
-  --color-neutral-light-400: #ECF0F5;
-  --color-neutral-light-300: #F1F4F9;
-  --color-neutral-light-200: #FAFBFF; /* 순백색 */
-  --color-neutral-light-100: #FFFFFF; /* 중간 그레이 */
-
-  /* Semantic Colors - Green (Success) */
-  --color-success-900: #036B30; /* 가장 진한 그린 */
-  --color-success-800: #2A7841;
-  --color-success-700: #428553;
-  --color-success-600: #589264;
-  --color-success-500: #6DA076;
-  --color-success-400: #81AD89;
-  --color-success-300: #96BA9C;
-  --color-success-200: #BFD6C2;
-  --color-success-100: #D4E3D6; /* 가장 연한 그린 */
-
-  /* Semantic Colors - Red/Orange (Error/Warning) */
-  --color-error-900: #B81616; /* 가장 진한 레드 */
-  --color-error-800: #C23729;
-  --color-error-700: #CC4F3C;
-  --color-error-600: #D46450;
-  --color-error-500: #DD7864;
-  --color-error-400: #E48B78;
-  --color-error-300: #EB9F8E;
-  --color-error-200: #F5C5BA;
-  --color-error-100: #FAD8D0; /* 가장 연한 레드 */
-
-}
-
-
 /* ===== 폰트 정의 ===== */
 
 @font-face {
@@ -246,7 +180,7 @@
 
   /* Neutral Colors - Light (White/Gray 계열) */
   --color-neutral-light-500: #E4E4E4; /* 연한 그레이 */
-  --color-neutral-light-400: #ECF0F5;
+  --color-neutral-light-400: #f0f0f0;
   --color-neutral-light-300: #F8F8F8;
   --color-neutral-light-200: #FAFBFF; /* 순백색 */
   --color-neutral-light-100: #FFFFFF; /* 중간 그레이 */
@@ -260,7 +194,7 @@
   --color-success-400: #81AD89;
   --color-success-300: #96BA9C;
   --color-success-200: #BFD6C2;
-  --color-success-100: #D4E3D6; /* 가장 연한 그린 */
+  --color-success-100: #EFFFF1; /* 가장 연한 그린 */
 
   /* Semantic Colors - Red/Orange (Error/Warning) */
   --color-error-900: #B81616; /* 가장 진한 레드 */
@@ -271,7 +205,7 @@
   --color-error-400: #E48B78;
   --color-error-300: #EB9F8E;
   --color-error-200: #F5C5BA;
-  --color-error-100: #FAD8D0; /* 가장 연한 레드 */
+  --color-error-100: #FFE8E3; /* 가장 연한 레드 */
 
   /* 폰트 크기 */
   --font-size-h1: 40px;
