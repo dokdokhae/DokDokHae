@@ -1,0 +1,39 @@
+/* ===== 뉴스 버튼 ===== */
+.news-button {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  cursor: pointer;
+  background-color: var(--color-neutral-light-300);
+  border: 1px solid var(--color-neutral-light-500);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.news-button__icon-heart {
+  width: 35px;
+  height: 35px;
+  fill: none;
+  stroke: var(--color-neutral-dark-900);
+  stroke-width: 60;
+}
+
+.news-button__icon-link {
+  width: 35px;
+  height: 35px;
+  fill: var(--color-neutral-dark-900);
+}
+
+/* ===== 하트 버튼 활성화 상태 ===== */
+.news-button--active .news-button__icon-heart {
+  fill: var(--color-error-600);
+}
+
+/* ===== 링크 태그 스타일 (a 태그일 때) ===== */
+a.news-button {
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

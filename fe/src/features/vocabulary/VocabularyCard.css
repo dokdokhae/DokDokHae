@@ -1,0 +1,240 @@
+/* ===== 실제 카드 (1266px) ===== */
+.vc-card {
+  width: 1280px;
+  height: 180px;
+  background-color: var(--color-neutral-light-300);
+  border: 1px solid var(--color-neutral-light-500);
+  border-left: 14px solid var(--color-error-500);
+  border-radius: 12px;
+  padding: 24px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+}
+
+.vc-card.is-completed {
+  border-left: 14px solid var(--color-success-500);
+}
+
+/* ===== 헤더 줄 ===== */
+.vc-header {
+  display: flex;
+  align-items: center;
+}
+
+.vc-checkbox {
+  width: 24px;
+  height: 24px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+}
+
+.vc-checkbox:hover {
+  background-color: var(--color-neutral-light-300);
+}
+
+.vc-checkbox__box {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--color-neutral-dark-400);
+  border-radius: 4px;
+  background-color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.vc-checkbox.is-checked .vc-checkbox__box {
+  background-color: var(--color-success-500);
+  border-color: var(--color-success-500);
+}
+
+.vc-checkbox__check {
+  width: 12px;
+  height: 12px;
+  color: #ffffff;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.vc-checkbox.is-checked .vc-checkbox__check {
+  opacity: 1;
+}
+
+/* ===== 단어 (32px bold, margin-left 25px) ===== */
+.vc-word {
+  font-family: var(--font-family-primary);
+  font-size: 32px;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-neutral-dark-900);
+  line-height: 1;
+  margin-left: 25px;
+}
+
+/* ===== 단어 뜻 토글 (24px bold, margin-right 25px) ===== */
+.vc-meaning {
+  font-family: var(--font-family-primary);
+  font-size: 24px;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-neutral-dark-900);
+  line-height: 1;
+  margin-left: 25px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  padding: 0;
+  transition: color 0.2s ease;
+}
+
+.vc-meaning:not(.is-open) {
+  color: var(--color-neutral-dark-600);
+  text-decoration: underline;
+}
+
+/* ===== 북마크 (SVG 아이콘) ===== */
+.vc-bookmark {
+  width: 30px;
+  height: 30px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  margin-left: auto;
+  border-radius: 4px;
+}
+
+.vc-bookmark__icon {
+  stroke: var(--color-neutral-dark-900); /* 겉 선은 검정색 */
+  stroke-width: 60;
+  fill: var(--color-primary-900); /* 안쪽은 노란색으로 채움 */
+  transition: all 0.2s ease;
+}
+
+/* ===== 예문/페이지네이션 줄 ===== */
+.vc-example-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--color-neutral-light-100);
+  padding: 10px;
+  border-radius: 6px;
+}
+
+/* ===== 예문 링크 ===== */
+.vc-example {
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-p1);
+  font-weight: var(--font-weight-regular);
+  font-style: italic;
+  color: var(--color-neutral-dark-600);
+  text-decoration: none;
+  transition: color 0.2s ease;
+  flex: 1;
+}
+
+.vc-example:hover {
+  color: var(--color-neutral-dark-800);
+  text-decoration: underline;
+}
+
+/* ===== 페이지네이션 ===== */
+.vc-pagination {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 6px;
+  padding: 4px 8px;
+}
+
+.vc-page-btn {
+  width: 24px;
+  height: 24px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 3px;
+  transition: all 0.2s ease;
+  color: var(--color-neutral-dark-600);
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.vc-page-btn:hover:not(:disabled) {
+  background-color: var(--color-neutral-light-300);
+  color: var(--color-neutral-dark-800);
+}
+
+.vc-page-btn:disabled {
+  color: var(--color-neutral-dark-300);
+  cursor: not-allowed;
+}
+
+.vc-page-info {
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-p1);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-neutral-dark-700);
+  line-height: 1;
+  min-width: 30px;
+  text-align: center;
+}
+
+/* ===== 반응형 (모바일) ===== */
+@media (max-width: 1300px) {
+  .vc-wrapper {
+    width: 100%;
+    max-width: 1280px;
+  }
+  
+  .vc-card {
+    width: calc(100% - 14px);
+  }
+}
+
+@media (max-width: 480px) {
+  .vc-wrapper {
+    height: auto;
+    min-height: 180px;
+  }
+  
+  .vc-card {
+    padding: 16px;
+  }
+  
+  .vc-word {
+    font-size: 24px;
+    margin-left: 15px;
+  }
+  
+  .vc-meaning {
+    font-size: 18px;
+    margin-right: 15px;
+  }
+  
+  .vc-example-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  
+  .vc-pagination {
+    align-self: flex-end;
+  }
+}
