@@ -24,7 +24,12 @@ public enum BizErrorCode implements ErrorCode {
 	REFRESH_TOKEN_EXPIRED(UNAUTHORIZED, "A007", "만료된 Refresh 토큰 입니다. 재로그인해주세요."),
 	ROLE_INVALID(BAD_REQUEST, "A008", "잘못된 역할 값입니다"),
 
-
+	/**
+	 * 회원(B000)
+	 */
+	MEMBER_NOT_FOUND(NOT_FOUND, "B001", "회원을 찾을 수 없습니다."),
+	
+	
 	/**
 	 * ETC(Z000)
 	 */
@@ -32,7 +37,8 @@ public enum BizErrorCode implements ErrorCode {
 	ARGUMENT_TYPE_MISMATCH(BAD_REQUEST, "Z002", "파라미터의 타입이 잘못되었습니다"),
 	UNDEFINED_ERROR(INTERNAL_SERVER_ERROR, "Z003", "정의되지 않은 에러입니다."),
 	SERIALIZATION_ERROR(INTERNAL_SERVER_ERROR, "Z004", "AuthToken을 JSON으로 직렬화하는데 실패했습니다."),
-	DESERIALIZATION_ERROR(INTERNAL_SERVER_ERROR, "Z005", "JSON을 AuthToken으로 역직렬화하는데 실패했습니다.");
+	DESERIALIZATION_ERROR(INTERNAL_SERVER_ERROR, "Z005", "JSON을 AuthToken으로 역직렬화하는데 실패했습니다."),;
+
 
 	private final HttpStatus httpStatus;
 	private final String code;

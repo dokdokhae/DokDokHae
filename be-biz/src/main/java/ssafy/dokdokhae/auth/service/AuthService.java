@@ -18,6 +18,7 @@ import ssafy.dokdokhae.common.security.jwt.provider.JwtTokenCreator;
 import ssafy.dokdokhae.common.security.jwt.provider.JwtTokenValidator;
 import ssafy.dokdokhae.common.security.jwt.token.AuthToken;
 import ssafy.dokdokhae.common.security.oauth2.AccountContext;
+import ssafy.dokdokhae.member.domain.Member;
 
 @Service
 @Transactional(readOnly = true)
@@ -55,7 +56,8 @@ public class AuthService {
 		}
 	}
 
-	public void logout(long memberId) {
-
+	public void logout(Member member) {
+		String key = "TOKEN:REFRESH:USER:" + member.getId();
+		redisRepository.delete(key);
 	}
 }
