@@ -4,7 +4,7 @@ import { fn } from 'storybook/test';
 import { Category } from './Category';
 
 const meta = {
-    title: "Search/Category",
+    title: "Features/Category",
     component: Category,
     parameters: {
         layout: 'centered',
