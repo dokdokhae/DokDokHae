@@ -54,4 +54,8 @@ public class AuthService {
 			throw new BizException(TOKEN_NOT_MATCHED);
 		}
 	}
+
+	public void logout(long memberId) {
+
+	}
 }
