@@ -8,8 +8,6 @@
   width: 400px;
   height: 480px;
 
-  /* overflow: hidden; */
-
   background: #FFFFFF;
 
   /* 내부 오토레이아웃 */
@@ -19,6 +17,9 @@
 }
 
 .article-card-img {
+  display: flex;
+  justify-content: center;
+  align-items: center;
 
   position: relative;
 
@@ -29,6 +30,7 @@
 
   border-radius: 12px;
   margin-bottom: 20px;
+  box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.1);
 
   /* 내부 오토레이아웃 */
   flex: none;

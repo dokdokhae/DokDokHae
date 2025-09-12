@@ -1,22 +1,16 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { fn } from 'storybook/test';
 
 import { ArticleCard } from "./ArticleCard";
 
 const meta = {
-  title: "Features/ArticleCard",
+  title: "Common/ArticleCard",
   component: ArticleCard,
-  // parameters: {
-
-  // },
-  tags: ["autodocs"],
-  // argTypes: {
-
-  // },
-  args: { 
-    onClick: fn(),
-    onToggle: fn(),
+  parameters: {
+    layout:"centered",
   },
+  tags: ["autodocs"],
+  argTypes: {},
+  args: {},
 } satisfies Meta<typeof ArticleCard>;
 
 export default meta;
@@ -27,11 +21,9 @@ export const Default: Story = {
   args: {
     id: "test",
     title: "기본 형태의 제목 영역",
-    summary: "기본 형태의 요약 영역",
     category: "category",
     publishedAt: "yyyy-mm-dd",
     source: "source",
-    imageUrl: "https://mdn.github.io/shared-assets/images/examples/balloon.jpg",
     isLiked: false,
   },
 };
@@ -40,12 +32,21 @@ export const Liked: Story = {
   args: {
     id: "test",
     title: "기본 형태의 제목 영역",
-    summary: "기본 형태의 요약 영역",
     category: "category",
     publishedAt: "yyyy-mm-dd",
     source: "source",
-    imageUrl: "https://mdn.github.io/shared-assets/images/examples/balloon.jpg",
     isLiked: true,
+  },
+};
 
+export const WithImage: Story = {
+  args: {
+    id: "test",
+    title: "기본 형태의 제목 영역",
+    category: "category",
+    publishedAt: "yyyy-mm-dd",
+    imageUrl: "https://mdn.github.io/shared-assets/images/examples/balloon.jpg",
+    source: "source",
+    isLiked: false,
   },
 };

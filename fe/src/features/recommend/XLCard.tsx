@@ -1,3 +1,4 @@
+// import { useState } from "react";
 import "./xlCard.css";
 import FavoriteFilled from "../../assets/icons/favorite_24dp_1F1F1F_FILL1_wght400_GRAD0_opsz24.svg?react";
 
@@ -21,10 +22,6 @@ export interface ArticleProps {
   readingTime?: string | number;
   /** 좋아요 여부 */
   isLiked: boolean;
-  /** 클릭 시 상세로 이동 */
-  onClick: () => void;
-  /** 클릭 시 좋아요 토글 */
-  onToggle: () => void;
 };
 
 
@@ -38,18 +35,31 @@ export const XLCard = ({
   imageUrl,
   readingTime,
   isLiked,
-  onClick,
-  onToggle,
 }: ArticleProps) => {
+
+  // const [isLikedState, setIsLikedState] = useState<boolean>(isLiked);
+
+  const toggleLike = () => {
+    // 좋아요 토글 로직 구현
+    // setIsLikedState(!isLikedState);
+    // console.log(`Article ${id} is now ${!isLikedState ? "liked" : "unliked"}`);
+  }
+
+  const handleNavigate = (id: string) => {
+    // 카드 클릭 시 상세 페이지로 이동하는 로직 구현
+    console.log(`Navigate to article ${id}`);
+  }
 
   return (
     <div className="article-card">
-      <div className="article-card-img">
-        <img
+      <div className="article-card-img" onClick={() => handleNavigate(id)}>
+        {imageUrl ? <img
           src={imageUrl}
           alt={`${title} image`} />
+          : <img src="/src/assets/images/Logo_pic.png" alt="no image" />}
         <button
           type="button"
+          onClick={toggleLike}
         >
           <FavoriteFilled className="icon" fill={isLiked ? "var(--color-error-900)" : "transparent"} />
         </button>
@@ -59,11 +69,11 @@ export const XLCard = ({
           <p className="category">{category}</p>
           <p>{publishedAt}</p>
           <p>{source}</p>
-          {readingTime && <p>{`${readingTime} min read`}</p> }
+          {readingTime && <p>{`${readingTime} min read`}</p>}
         </div>
         <div className="article-card-title">
-          <h2>{title}</h2>
-          <p>{summary}</p>
+          <h2 className="heading">{title}</h2>
+          <p className="summary">{summary}</p>
         </div>
       </div>
     </div>
