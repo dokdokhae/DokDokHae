@@ -1,56 +1,64 @@
-// import React from 'react';
-
-import { Button } from '../common/Button';
+import { useState } from "react";
 import './header.css';
-
-type User = {
-  name: string;
-};
+import SearchIcon from "../../assets/icons/search_24dp_1F1F1F_FILL0_wght400_GRAD0_opsz24.svg?react";
 
 export interface HeaderProps {
-  user?: User;
-  onLogin?: () => void;
-  onLogout?: () => void;
-  onCreateAccount?: () => void;
 }
 
-export const Header = ({ user, onLogin, onLogout, onCreateAccount }: HeaderProps) => (
-  <header>
-    <div className="storybook-header">
-      <div>
-        <svg width="32" height="32" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
-          <g fill="none" fillRule="evenodd">
-            <path
-              d="M10 0h12a10 10 0 0110 10v12a10 10 0 01-10 10H10A10 10 0 010 22V10A10 10 0 0110 0z"
-              fill="#FFF"
-            />
-            <path
-              d="M5.3 10.6l10.4 6v11.1l-10.4-6v-11zm11.4-6.2l9.7 5.5-9.7 5.6V4.4z"
-              fill="#555AB9"
-            />
-            <path
-              d="M27.2 10.6v11.2l-10.5 6V16.5l10.5-6zM15.7 4.4v11L6 10l9.7-5.5z"
-              fill="#91BAF8"
-            />
-          </g>
-        </svg>
-        <h1>Acme</h1>
+export const Header = ({ }: HeaderProps) => {
+  const [keyword, setKeyword] = useState<string>("");
+
+  const onClick = (targetPage: string) => {
+    // targetPage (마이페이지 / 메인페이지 / 로그아웃) 이동
+    console.log(`Navigate to ${targetPage}`);
+  };
+
+  const handleLogout = () => {
+    // 로그아웃 처리
+  };
+
+  const handleSearch = () => {
+    if (!keyword.trim()) return;
+    console.log("검색 요청:", keyword);
+    // 👉 이 부분에서 API 요청 or 라우터 이동 처리
+  };
+
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === "Enter") {
+      handleSearch();
+    }
+  };
+
+  return (
+    <header>
+      <div className="header">
+        <div className="header-logo" onClick={() => onClick('mainPage')}>
+          <img src="/favicon.png" alt="logo" />
+          <h3>독독해</h3>
+        </div>
+        <div className="header-search">
+          <label htmlFor="header-search-input" className="header-search-label">
+            <SearchIcon className="header-search-icon" />
+          </label>
+          <input
+            id="header-search-input"
+            className="header-search-input p1"
+            type="text"
+            value={keyword}
+            placeholder="Search"
+            onChange={(e) => setKeyword(e.target.value)}
+            onKeyDown={handleKeyDown}
+          />
+        </div>
+        <div className="header-buttons">
+          <button className="header-buttons-item" onClick={() => onClick('mypage')}>
+            <span className="p1">MyPage</span>
+          </button>
+          <button className="header-buttons-item" onClick={() => handleLogout}>
+            <span className="p1">Logout</span>
+          </button>
+        </div>
       </div>
-      <div>
-        {user ? (
-          <>
-            <span className="welcome">
-              Welcome, <b>{user.name}</b>!
-            </span>
-            <Button size="small" onClick={onLogout} label="Log out" />
-          </>
-        ) : (
-          <>
-            <Button size="small" onClick={onLogin} label="Log in" />
-            <Button primary size="small" onClick={onCreateAccount} label="Sign up" />
-          </>
-        )}
-      </div>
-    </div>
-  </header>
-);
+    </header>
+  )
+};

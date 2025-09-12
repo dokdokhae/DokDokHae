@@ -1,0 +1,34 @@
+.category-btn {
+    width: auto;
+    height: 25px;
+    padding: 0 10px;
+    border: none;
+    border-radius: 50px;
+}
+
+.category-btn.activated {
+    background: #f8f8f8;
+    color: black;
+    cursor: pointer;
+}
+
+.category-btn.deactivated {
+    background: #f8f8f87b;
+    color: #e4e4e4;
+    cursor: not-allowed;
+}
+
+.category-btn.activated:hover {
+    background: #cfcfcf;
+}
+
+.category-btn.selected {
+    background: var(--color-secondary-700);
+    color: white;
+    cursor: pointer;
+}
+
+.category-btn.selected:hover {
+    background: var(--color-secondary-800);
+}
+
