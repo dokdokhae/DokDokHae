@@ -9,14 +9,14 @@ from app.news.utils import categorize
 
 from dotenv import load_dotenv
 import os
+import json
 
 load_dotenv()
 def save_txt(articles_to_insert, filename="articles.txt"):
         with open(filename, "w", encoding="utf-8") as f:
             f.write(f"작성 시간: {datetime.now().isoformat()}\n\n")
-            for article in articles_to_insert:
-                f.write(pprint.pformat(article))
-                f.write("\n\n")
+            json.dump(articles_to_insert, f, ensure_ascii=False, indent=2)
+        f.write("\n")
 THE_GUARDIAN_API_KEY = settings.GUARDIAN_KEY
 
 class NewsService:

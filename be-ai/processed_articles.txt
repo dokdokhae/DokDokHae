@@ -1,0 +1,4599 @@
+[
+  {
+    "sentences": [
+      {
+        "text": "South Korea’s birthrate surged at its fastest pace in more than three decades in April, offering tentative signs of recovery in a country grappling with the world’s lowest fertility rate, official data showed.",
+        "tokens": [
+          {
+            "text": "South",
+            "lemma": "South",
+            "ner_tag": "GPE",
+            "dep_tag": "compound",
+            "head_token_text": "Korea"
+          },
+          {
+            "text": "Korea",
+            "lemma": "Korea",
+            "ner_tag": "GPE",
+            "dep_tag": "poss",
+            "head_token_text": "birthrate"
+          },
+          {
+            "text": "’s",
+            "lemma": "’s",
+            "ner_tag": "GPE",
+            "dep_tag": "case",
+            "head_token_text": "Korea"
+          },
+          {
+            "text": "birthrate",
+            "lemma": "birthrate",
+            "ner_tag": "0",
+            "dep_tag": "nsubj",
+            "head_token_text": "surged"
+          },
+          {
+            "text": "surged",
+            "lemma": "surge",
+            "ner_tag": "0",
+            "dep_tag": "ccomp",
+            "head_token_text": "showed"
+          },
+          {
+            "text": "at",
+            "lemma": "at",
+            "ner_tag": "0",
+            "dep_tag": "prep",
+            "head_token_text": "surged"
+          },
+          {
+            "text": "its",
+            "lemma": "its",
+            "ner_tag": "0",
+            "dep_tag": "poss",
+            "head_token_text": "pace"
+          },
+          {
+            "text": "fastest",
+            "lemma": "fast",
+            "ner_tag": "0",
+            "dep_tag": "amod",
+            "head_token_text": "pace"
+          },
+          {
+            "text": "pace",
+            "lemma": "pace",
+            "ner_tag": "0",
+            "dep_tag": "pobj",
+            "head_token_text": "at"
+          },
+          {
+            "text": "in",
+            "lemma": "in",
+            "ner_tag": "0",
+            "dep_tag": "prep",
+            "head_token_text": "surged"
+          },
+          {
+            "text": "more",
+            "lemma": "more",
+            "ner_tag": "DATE",
+            "dep_tag": "amod",
+            "head_token_text": "three"
+          },
+          {
+            "text": "than",
+            "lemma": "than",
+            "ner_tag": "DATE",
+            "dep_tag": "quantmod",
+            "head_token_text": "three"
+          },
+          {
+            "text": "three",
+            "lemma": "three",
+            "ner_tag": "DATE",
+            "dep_tag": "nummod",
+            "head_token_text": "decades"
+          },
+          {
+            "text": "decades",
+            "lemma": "decade",
+            "ner_tag": "DATE",
+            "dep_tag": "pobj",
+            "head_token_text": "in"
+          },
+          {
+            "text": "in",
+            "lemma": "in",
+            "ner_tag": "0",
+            "dep_tag": "prep",
+            "head_token_text": "surged"
+          },
+          {
+            "text": "April",
+            "lemma": "April",
+            "ner_tag": "DATE",
+            "dep_tag": "pobj",
+            "head_token_text": "in"
+          },
+          {
+            "text": ",",
+            "lemma": ",",
+            "ner_tag": "0",
+            "dep_tag": "punct",
+            "head_token_text": "surged"
+          },
+          {
+            "text": "offering",
+            "lemma": "offer",
+            "ner_tag": "0",
+            "dep_tag": "advcl",
+            "head_token_text": "surged"
+          },
+          {
+            "text": "tentative",
+            "lemma": "tentative",
+            "ner_tag": "0",
+            "dep_tag": "amod",
+            "head_token_text": "signs"
+          },
+          {
+            "text": "signs",
+            "lemma": "sign",
+            "ner_tag": "0",
+            "dep_tag": "dobj",
+            "head_token_text": "offering"
+          },
+          {
+            "text": "of",
+            "lemma": "of",
+            "ner_tag": "0",
+            "dep_tag": "prep",
+            "head_token_text": "signs"
+          },
+          {
+            "text": "recovery",
+            "lemma": "recovery",
+            "ner_tag": "0",
+            "dep_tag": "pobj",
+            "head_token_text": "of"
+          },
+          {
+            "text": "in",
+            "lemma": "in",
+            "ner_tag": "0",
+            "dep_tag": "prep",
+            "head_token_text": "offering"
+          },
+          {
+            "text": "a",
+            "lemma": "a",
+            "ner_tag": "0",
+            "dep_tag": "det",
+            "head_token_text": "country"
+          },
+          {
+            "text": "country",
+            "lemma": "country",
+            "ner_tag": "0",
+            "dep_tag": "pobj",
+            "head_token_text": "in"
+          },
+          {
+            "text": "grappling",
+            "lemma": "grapple",
+            "ner_tag": "0",
+            "dep_tag": "acl",
+            "head_token_text": "country"
+          },
+          {
+            "text": "with",
+            "lemma": "with",
+            "ner_tag": "0",
+            "dep_tag": "prep",
+            "head_token_text": "grappling"
+          },
+          {
+            "text": "the",
+            "lemma": "the",
+            "ner_tag": "0",
+            "dep_tag": "det",
+            "head_token_text": "world"
+          },
+          {
+            "text": "world",
+            "lemma": "world",
+            "ner_tag": "0",
+            "dep_tag": "poss",
+            "head_token_text": "rate"
+          },
+          {
+            "text": "’s",
+            "lemma": "’s",
+            "ner_tag": "0",
+            "dep_tag": "case",
+            "head_token_text": "world"
+          },
+          {
+            "text": "lowest",
+            "lemma": "low",
+            "ner_tag": "0",
+            "dep_tag": "amod",
+            "head_token_text": "rate"
+          },
+          {
+            "text": "fertility",
+            "lemma": "fertility",
+            "ner_tag": "0",
+            "dep_tag": "compound",
+            "head_token_text": "rate"
+          },
+          {
+            "text": "rate",
+            "lemma": "rate",
+            "ner_tag": "0",
+            "dep_tag": "pobj",
+            "head_token_text": "with"
+          },
+          {
+            "text": ",",
+            "lemma": ",",
+            "ner_tag": "0",
+            "dep_tag": "punct",
+            "head_token_text": "showed"
+          },
+          {
+            "text": "official",
+            "lemma": "official",
+            "ner_tag": "0",
+            "dep_tag": "amod",
+            "head_token_text": "data"
+          },
+          {
+            "text": "data",
+            "lemma": "datum",
+            "ner_tag": "0",
+            "dep_tag": "nsubj",
+            "head_token_text": "showed"
+          },
+          {
+            "text": "showed",
+            "lemma": "show",
+            "ner_tag": "0",
+            "dep_tag": "ROOT",
+            "head_token_text": "showed"
+          },
+          {
+            "text": ".",
+            "lemma": ".",
+            "ner_tag": "0",
+            "dep_tag": "punct",
+            "head_token_text": "showed"
+          }
+        ],
+        "translatioin": null,
+        "id": 0
+      },
+      {
+        "is_paragraph_end": true
+      },
+      {
+        "text": "The number of babies born in April reached 20,717, marking an 8.7% increase from the same month last year and the steepest monthly growth since April 1991, according to Statistics Korea.",
+        "tokens": [
+          {
+            "text": "The",
+            "lemma": "the",
+            "ner_tag": "0",
+            "dep_tag": "det",
+            "head_token_text": "number"
+          },
+          {
+            "text": "number",
+            "lemma": "number",
+            "ner_tag": "0",
+            "dep_tag": "nsubj",
+            "head_token_text": "reached"
+          },
+          {
+            "text": "of",
+            "lemma": "of",
+            "ner_tag": "0",
+            "dep_tag": "prep",
+            "head_token_text": "number"
+          },
+          {
+            "text": "babies",
+            "lemma": "baby",
+            "ner_tag": "0",
+            "dep_tag": "pobj",
+            "head_token_text": "of"
+          },
+          {
+            "text": "born",
+            "lemma": "bear",
+            "ner_tag": "0",
+            "dep_tag": "acl",
+            "head_token_text": "babies"
+          },
+          {
+            "text": "in",
+            "lemma": "in",
+            "ner_tag": "0",
+            "dep_tag": "prep",
+            "head_token_text": "born"
+          },
+          {
+            "text": "April",
+            "lemma": "April",
+            "ner_tag": "DATE",
+            "dep_tag": "pobj",
+            "head_token_text": "in"
+          },
+          {
+            "text": "reached",
+            "lemma": "reach",
+            "ner_tag": "0",
+            "dep_tag": "ROOT",
+            "head_token_text": "reached"
+          },
+          {
+            "text": "20,717",
+            "lemma": "20,717",
+            "ner_tag": "CARDINAL",
+            "dep_tag": "dobj",
+            "head_token_text": "reached"
+          },
+          {
+            "text": ",",
+            "lemma": ",",
+            "ner_tag": "0",
+            "dep_tag": "punct",
+            "head_token_text": "reached"
+          },
+          {
+            "text": "marking",
+            "lemma": "mark",
+            "ner_tag": "0",
+            "dep_tag": "advcl",
+            "head_token_text": "reached"
+          },
+          {
+            "text": "an",
+            "lemma": "an",
+            "ner_tag": "0",
+            "dep_tag": "det",
+            "head_token_text": "increase"
+          },
+          {
+            "text": "8.7",
+            "lemma": "8.7",
+            "ner_tag": "PERCENT",
+            "dep_tag": "nummod",
+            "head_token_text": "%"
+          },
+          {
+            "text": "%",
+            "lemma": "%",
+            "ner_tag": "PERCENT",
+            "dep_tag": "compound",
+            "head_token_text": "increase"
+          },
+          {
+            "text": "increase",
+            "lemma": "increase",
+            "ner_tag": "0",
+            "dep_tag": "dobj",
+            "head_token_text": "marking"
+          },
+          {
+            "text": "from",
+            "lemma": "from",
+            "ner_tag": "0",
+            "dep_tag": "prep",
+            "head_token_text": "increase"
+          },
+          {
+            "text": "the",
+            "lemma": "the",
+            "ner_tag": "DATE",
+            "dep_tag": "det",
+            "head_token_text": "month"
+          },
+          {
+            "text": "same",
+            "lemma": "same",
+            "ner_tag": "DATE",
+            "dep_tag": "amod",
+            "head_token_text": "month"
+          },
+          {
+            "text": "month",
+            "lemma": "month",
+            "ner_tag": "DATE",
+            "dep_tag": "pobj",
+            "head_token_text": "from"
+          },
+          {
+            "text": "last",
+            "lemma": "last",
+            "ner_tag": "DATE",
+            "dep_tag": "amod",
+            "head_token_text": "year"
+          },
+          {
+            "text": "year",
+            "lemma": "year",
+            "ner_tag": "DATE",
+            "dep_tag": "npadvmod",
+            "head_token_text": "month"
+          },
+          {
+            "text": "and",
+            "lemma": "and",
+            "ner_tag": "0",
+            "dep_tag": "cc",
+            "head_token_text": "increase"
+          },
+          {
+            "text": "the",
+            "lemma": "the",
+            "ner_tag": "0",
+            "dep_tag": "det",
+            "head_token_text": "growth"
+          },
+          {
+            "text": "steepest",
+            "lemma": "steep",
+            "ner_tag": "0",
+            "dep_tag": "amod",
+            "head_token_text": "growth"
+          },
+          {
+            "text": "monthly",
+            "lemma": "monthly",
+            "ner_tag": "DATE",
+            "dep_tag": "amod",
+            "head_token_text": "growth"
+          },
+          {
+            "text": "growth",
+            "lemma": "growth",
+            "ner_tag": "0",
+            "dep_tag": "conj",
+            "head_token_text": "increase"
+          },
+          {
+            "text": "since",
+            "lemma": "since",
+            "ner_tag": "0",
+            "dep_tag": "prep",
+            "head_token_text": "growth"
+          },
+          {
+            "text": "April",
+            "lemma": "April",
+            "ner_tag": "DATE",
+            "dep_tag": "pobj",
+            "head_token_text": "since"
+          },
+          {
+            "text": "1991",
+            "lemma": "1991",
+            "ner_tag": "DATE",
+            "dep_tag": "nummod",
+            "head_token_text": "April"
+          },
+          {
+            "text": ",",
+            "lemma": ",",
+            "ner_tag": "0",
+            "dep_tag": "punct",
+            "head_token_text": "reached"
+          },
+          {
+            "text": "according",
+            "lemma": "accord",
+            "ner_tag": "0",
+            "dep_tag": "prep",
+            "head_token_text": "reached"
+          },
+          {
+            "text": "to",
+            "lemma": "to",
+            "ner_tag": "0",
+            "dep_tag": "prep",
+            "head_token_text": "according"
+          },
+          {
+            "text": "Statistics",
+            "lemma": "Statistics",
+            "ner_tag": "GPE",
+            "dep_tag": "compound",
+            "head_token_text": "Korea"
+          },
+          {
+            "text": "Korea",
+            "lemma": "Korea",
+            "ner_tag": "GPE",
+            "dep_tag": "pobj",
+            "head_token_text": "to"
+          },
+          {
+            "text": ".",
+            "lemma": ".",
+            "ner_tag": "0",
+            "dep_tag": "punct",
+            "head_token_text": "reached"
+          }
+        ],
+        "translatioin": null,
+        "id": 1
+      },
+      {
+        "text": "<",
+        "tokens": [
+          {
+            "text": "<",
+            "lemma": "<",
+            "ner_tag": "0",
+            "dep_tag": "ROOT",
+            "head_token_text": "<"
+          }
+        ],
+        "translatioin": null,
+        "id": 2
+      },
+      {
+        "text": "PARAGRAPH_END>",
+        "tokens": [
+          {
+            "text": "PARAGRAPH_END",
+            "lemma": "PARAGRAPH_END",
+            "ner_tag": "0",
+            "dep_tag": "ROOT",
+            "head_token_text": "PARAGRAPH_END"
+          },
+          {
+            "text": ">",
+            "lemma": ">",
+            "ner_tag": "0",
+            "dep_tag": "punct",
+            "head_token_text": "PARAGRAPH_END"
+          }
+        ],
+        "translatioin": null,
+        "id": 3
+      },
+      {
+        "text": "The increase extends a positive trend that began last year, with births rising for 10 consecutive months.",
+        "tokens": [
+          {
+            "text": "The",
+            "lemma": "the",
+            "ner_tag": "0",
+            "dep_tag": "det",
+            "head_token_text": "increase"
+          },
+          {
+            "text": "increase",
+            "lemma": "increase",
+            "ner_tag": "0",
+            "dep_tag": "nsubj",
+            "head_token_text": "extends"
+          },
+          {
+            "text": "extends",
+            "lemma": "extend",
+            "ner_tag": "0",
+            "dep_tag": "ROOT",
+            "head_token_text": "extends"
+          },
+          {
+            "text": "a",
+            "lemma": "a",
+            "ner_tag": "0",
+            "dep_tag": "det",
+            "head_token_text": "trend"
+          },
+          {
+            "text": "positive",
+            "lemma": "positive",
+            "ner_tag": "0",
+            "dep_tag": "amod",
+            "head_token_text": "trend"
+          },
+          {
+            "text": "trend",
+            "lemma": "trend",
+            "ner_tag": "0",
+            "dep_tag": "dobj",
+            "head_token_text": "extends"
+          },
+          {
+            "text": "that",
+            "lemma": "that",
+            "ner_tag": "0",
+            "dep_tag": "nsubj",
+            "head_token_text": "began"
+          },
+          {
+            "text": "began",
+            "lemma": "begin",
+            "ner_tag": "0",
+            "dep_tag": "relcl",
+            "head_token_text": "trend"
+          },
+          {
+            "text": "last",
+            "lemma": "last",
+            "ner_tag": "DATE",
+            "dep_tag": "amod",
+            "head_token_text": "year"
+          },
+          {
+            "text": "year",
+            "lemma": "year",
+            "ner_tag": "DATE",
+            "dep_tag": "npadvmod",
+            "head_token_text": "began"
+          },
+          {
+            "text": ",",
+            "lemma": ",",
+            "ner_tag": "0",
+            "dep_tag": "punct",
+            "head_token_text": "extends"
+          },
+          {
+            "text": "with",
+            "lemma": "with",
+            "ner_tag": "0",
+            "dep_tag": "prep",
+            "head_token_text": "extends"
+          },
+          {
+            "text": "births",
+            "lemma": "birth",
+            "ner_tag": "0",
+            "dep_tag": "nsubj",
+            "head_token_text": "rising"
+          },
+          {
+            "text": "rising",
+            "lemma": "rise",
+            "ner_tag": "0",
+            "dep_tag": "pcomp",
+            "head_token_text": "with"
+          },
+          {
+            "text": "for",
+            "lemma": "for",
+            "ner_tag": "0",
+            "dep_tag": "prep",
+            "head_token_text": "rising"
+          },
+          {
+            "text": "10",
+            "lemma": "10",
+            "ner_tag": "DATE",
+            "dep_tag": "nummod",
+            "head_token_text": "months"
+          },
+          {
+            "text": "consecutive",
+            "lemma": "consecutive",
+            "ner_tag": "DATE",
+            "dep_tag": "amod",
+            "head_token_text": "months"
+          },
+          {
+            "text": "months",
+            "lemma": "month",
+            "ner_tag": "DATE",
+            "dep_tag": "pobj",
+            "head_token_text": "for"
+          },
+          {
+            "text": ".",
+            "lemma": ".",
+            "ner_tag": "0",
+            "dep_tag": "punct",
+            "head_token_text": "extends"
+          }
+        ],
+        "translatioin": null,
+        "id": 4
+      },
+      {
+        "is_paragraph_end": true
+      },
+      {
+        "text": "“The rise in births appears to be influenced by increased marriages since last year, growth in the population of women in their early 30s, and various birth promotion policies,” a Statistics Korea official said.",
+        "tokens": [
+          {
+            "text": "“",
+            "lemma": "\"",
+            "ner_tag": "0",
+            "dep_tag": "punct",
+            "head_token_text": "said"
+          },
+          {
+            "text": "The",
+            "lemma": "the",
+            "ner_tag": "0",
+            "dep_tag": "det",
+            "head_token_text": "rise"
+          },
+          {
+            "text": "rise",
+            "lemma": "rise",
+            "ner_tag": "0",
+            "dep_tag": "nsubj",
+            "head_token_text": "appears"
+          },
+          {
+            "text": "in",
+            "lemma": "in",
+            "ner_tag": "0",
+            "dep_tag": "prep",
+            "head_token_text": "rise"
+          },
+          {
+            "text": "births",
+            "lemma": "birth",
+            "ner_tag": "0",
+            "dep_tag": "pobj",
+            "head_token_text": "in"
+          },
+          {
+            "text": "appears",
+            "lemma": "appear",
+            "ner_tag": "0",
+            "dep_tag": "ccomp",
+            "head_token_text": "said"
+          },
+          {
+            "text": "to",
+            "lemma": "to",
+            "ner_tag": "0",
+            "dep_tag": "aux",
+            "head_token_text": "influenced"
+          },
+          {
+            "text": "be",
+            "lemma": "be",
+            "ner_tag": "0",
+            "dep_tag": "auxpass",
+            "head_token_text": "influenced"
+          },
+          {
+            "text": "influenced",
+            "lemma": "influence",
+            "ner_tag": "0",
+            "dep_tag": "xcomp",
+            "head_token_text": "appears"
+          },
+          {
+            "text": "by",
+            "lemma": "by",
+            "ner_tag": "0",
+            "dep_tag": "agent",
+            "head_token_text": "influenced"
+          },
+          {
+            "text": "increased",
+            "lemma": "increase",
+            "ner_tag": "0",
+            "dep_tag": "amod",
+            "head_token_text": "marriages"
+          },
+          {
+            "text": "marriages",
+            "lemma": "marriage",
+            "ner_tag": "0",
+            "dep_tag": "pobj",
+            "head_token_text": "by"
+          },
+          {
+            "text": "since",
+            "lemma": "since",
+            "ner_tag": "0",
+            "dep_tag": "prep",
+            "head_token_text": "influenced"
+          },
+          {
+            "text": "last",
+            "lemma": "last",
+            "ner_tag": "DATE",
+            "dep_tag": "amod",
+            "head_token_text": "year"
+          },
+          {
+            "text": "year",
+            "lemma": "year",
+            "ner_tag": "DATE",
+            "dep_tag": "pobj",
+            "head_token_text": "since"
+          },
+          {
+            "text": ",",
+            "lemma": ",",
+            "ner_tag": "0",
+            "dep_tag": "punct",
+            "head_token_text": "said"
+          },
+          {
+            "text": "growth",
+            "lemma": "growth",
+            "ner_tag": "0",
+            "dep_tag": "prep",
+            "head_token_text": ","
+          },
+          {
+            "text": "in",
+            "lemma": "in",
+            "ner_tag": "0",
+            "dep_tag": "prep",
+            "head_token_text": "growth"
+          },
+          {
+            "text": "the",
+            "lemma": "the",
+            "ner_tag": "0",
+            "dep_tag": "det",
+            "head_token_text": "population"
+          },
+          {
+            "text": "population",
+            "lemma": "population",
+            "ner_tag": "0",
+            "dep_tag": "pobj",
+            "head_token_text": "in"
+          },
+          {
+            "text": "of",
+            "lemma": "of",
+            "ner_tag": "0",
+            "dep_tag": "prep",
+            "head_token_text": "population"
+          },
+          {
+            "text": "women",
+            "lemma": "woman",
+            "ner_tag": "0",
+            "dep_tag": "pobj",
+            "head_token_text": "of"
+          },
+          {
+            "text": "in",
+            "lemma": "in",
+            "ner_tag": "0",
+            "dep_tag": "prep",
+            "head_token_text": "growth"
+          },
+          {
+            "text": "their",
+            "lemma": "their",
+            "ner_tag": "DATE",
+            "dep_tag": "poss",
+            "head_token_text": "30s"
+          },
+          {
+            "text": "early",
+            "lemma": "early",
+            "ner_tag": "DATE",
+            "dep_tag": "amod",
+            "head_token_text": "30s"
+          },
+          {
+            "text": "30s",
+            "lemma": "30",
+            "ner_tag": "DATE",
+            "dep_tag": "pobj",
+            "head_token_text": "in"
+          },
+          {
+            "text": ",",
+            "lemma": ",",
+            "ner_tag": "0",
+            "dep_tag": "punct",
+            "head_token_text": "growth"
+          },
+          {
+            "text": "and",
+            "lemma": "and",
+            "ner_tag": "0",
+            "dep_tag": "cc",
+            "head_token_text": "growth"
+          },
+          {
+            "text": "various",
+            "lemma": "various",
+            "ner_tag": "0",
+            "dep_tag": "amod",
+            "head_token_text": "policies"
+          },
+          {
+            "text": "birth",
+            "lemma": "birth",
+            "ner_tag": "0",
+            "dep_tag": "compound",
+            "head_token_text": "promotion"
+          },
+          {
+            "text": "promotion",
+            "lemma": "promotion",
+            "ner_tag": "0",
+            "dep_tag": "compound",
+            "head_token_text": "policies"
+          },
+          {
+            "text": "policies",
+            "lemma": "policy",
+            "ner_tag": "0",
+            "dep_tag": "conj",
+            "head_token_text": "growth"
+          },
+          {
+            "text": ",",
+            "lemma": ",",
+            "ner_tag": "0",
+            "dep_tag": "punct",
+            "head_token_text": "said"
+          },
+          {
+            "text": "”",
+            "lemma": "\"",
+            "ner_tag": "0",
+            "dep_tag": "punct",
+            "head_token_text": "said"
+          },
+          {
+            "text": "a",
+            "lemma": "a",
+            "ner_tag": "0",
+            "dep_tag": "det",
+            "head_token_text": "official"
+          },
+          {
+            "text": "Statistics",
+            "lemma": "Statistics",
+            "ner_tag": "ORG",
+            "dep_tag": "compound",
+            "head_token_text": "Korea"
+          },
+          {
+            "text": "Korea",
+            "lemma": "Korea",
+            "ner_tag": "ORG",
+            "dep_tag": "compound",
+            "head_token_text": "official"
+          },
+          {
+            "text": "official",
+            "lemma": "official",
+            "ner_tag": "0",
+            "dep_tag": "nsubj",
+            "head_token_text": "said"
+          },
+          {
+            "text": "said",
+            "lemma": "say",
+            "ner_tag": "0",
+            "dep_tag": "ROOT",
+            "head_token_text": "said"
+          },
+          {
+            "text": ".",
+            "lemma": ".",
+            "ner_tag": "0",
+            "dep_tag": "punct",
+            "head_token_text": "said"
+          }
+        ],
+        "translatioin": null,
+        "id": 5
+      },
+      {
+        "is_paragraph_end": true
+      },
+      {
+        "text": "April saw 18,921 couples marry, a 4.9% increase year-on-year and the 13th consecutive month of marriage growth.",
+        "tokens": [
+          {
+            "text": "April",
+            "lemma": "April",
+            "ner_tag": "DATE",
+            "dep_tag": "npadvmod",
+            "head_token_text": "saw"
+          },
+          {
+            "text": "saw",
+            "lemma": "see",
+            "ner_tag": "0",
+            "dep_tag": "ROOT",
+            "head_token_text": "saw"
+          },
+          {
+            "text": "18,921",
+            "lemma": "18,921",
+            "ner_tag": "CARDINAL",
+            "dep_tag": "nummod",
+            "head_token_text": "couples"
+          },
+          {
+            "text": "couples",
+            "lemma": "couple",
+            "ner_tag": "0",
+            "dep_tag": "nsubj",
+            "head_token_text": "marry"
+          },
+          {
+            "text": "marry",
+            "lemma": "marry",
+            "ner_tag": "0",
+            "dep_tag": "ccomp",
+            "head_token_text": "saw"
+          },
+          {
+            "text": ",",
+            "lemma": ",",
+            "ner_tag": "0",
+            "dep_tag": "punct",
+            "head_token_text": "saw"
+          },
+          {
+            "text": "a",
+            "lemma": "a",
+            "ner_tag": "0",
+            "dep_tag": "det",
+            "head_token_text": "increase"
+          },
+          {
+            "text": "4.9",
+            "lemma": "4.9",
+            "ner_tag": "PERCENT",
+            "dep_tag": "nummod",
+            "head_token_text": "%"
+          },
+          {
+            "text": "%",
+            "lemma": "%",
+            "ner_tag": "PERCENT",
+            "dep_tag": "compound",
+            "head_token_text": "increase"
+          },
+          {
+            "text": "increase",
+            "lemma": "increase",
+            "ner_tag": "0",
+            "dep_tag": "nmod",
+            "head_token_text": "year"
+          },
+          {
+            "text": "year",
+            "lemma": "year",
+            "ner_tag": "DATE",
+            "dep_tag": "npadvmod",
+            "head_token_text": "saw"
+          },
+          {
+            "text": "-",
+            "lemma": "-",
+            "ner_tag": "DATE",
+            "dep_tag": "punct",
+            "head_token_text": "year"
+          },
+          {
+            "text": "on",
+            "lemma": "on",
+            "ner_tag": "DATE",
+            "dep_tag": "prep",
+            "head_token_text": "year"
+          },
+          {
+            "text": "-",
+            "lemma": "-",
+            "ner_tag": "DATE",
+            "dep_tag": "punct",
+            "head_token_text": "on"
+          },
+          {
+            "text": "year",
+            "lemma": "year",
+            "ner_tag": "DATE",
+            "dep_tag": "pobj",
+            "head_token_text": "on"
+          },
+          {
+            "text": "and",
+            "lemma": "and",
+            "ner_tag": "0",
+            "dep_tag": "cc",
+            "head_token_text": "year"
+          },
+          {
+            "text": "the",
+            "lemma": "the",
+            "ner_tag": "DATE",
+            "dep_tag": "det",
+            "head_token_text": "month"
+          },
+          {
+            "text": "13th",
+            "lemma": "13th",
+            "ner_tag": "DATE",
+            "dep_tag": "amod",
+            "head_token_text": "month"
+          },
+          {
+            "text": "consecutive",
+            "lemma": "consecutive",
+            "ner_tag": "DATE",
+            "dep_tag": "amod",
+            "head_token_text": "month"
+          },
+          {
+            "text": "month",
+            "lemma": "month",
+            "ner_tag": "DATE",
+            "dep_tag": "conj",
+            "head_token_text": "year"
+          },
+          {
+            "text": "of",
+            "lemma": "of",
+            "ner_tag": "0",
+            "dep_tag": "prep",
+            "head_token_text": "month"
+          },
+          {
+            "text": "marriage",
+            "lemma": "marriage",
+            "ner_tag": "0",
+            "dep_tag": "compound",
+            "head_token_text": "growth"
+          },
+          {
+            "text": "growth",
+            "lemma": "growth",
+            "ner_tag": "0",
+            "dep_tag": "pobj",
+            "head_token_text": "of"
+          },
+          {
+            "text": ".",
+            "lemma": ".",
+            "ner_tag": "0",
+            "dep_tag": "punct",
+            "head_token_text": "saw"
+          }
+        ],
+        "translatioin": null,
+        "id": 6
+      },
+      {
+        "text": "<PARAGRAPH_END> Related: South Korea thinktank suggests girls start school earlier to raise birthrate <PARAGRAPH_END> South Korea’s strong correlation between marriage and childbirth, with few children born outside marriage, tends to make wedding figures a key indicator for future birth trends.",
+        "tokens": [
+          {
+            "text": "<",
+            "lemma": "<",
+            "ner_tag": "0",
+            "dep_tag": "dep",
+            "head_token_text": "Related"
+          },
+          {
+            "text": "PARAGRAPH_END",
+            "lemma": "PARAGRAPH_END",
+            "ner_tag": "0",
+            "dep_tag": "npadvmod",
+            "head_token_text": "Related"
+          },
+          {
+            "text": ">",
+            "lemma": ">",
+            "ner_tag": "0",
+            "dep_tag": "dep",
+            "head_token_text": "PARAGRAPH_END"
+          },
+          {
+            "text": "Related",
+            "lemma": "relate",
+            "ner_tag": "0",
+            "dep_tag": "ccomp",
+            "head_token_text": "suggests"
+          },
+          {
+            "text": ":",
+            "lemma": ":",
+            "ner_tag": "0",
+            "dep_tag": "punct",
+            "head_token_text": "Related"
+          },
+          {
+            "text": "South",
+            "lemma": "South",
+            "ner_tag": "GPE",
+            "dep_tag": "compound",
+            "head_token_text": "Korea"
+          },
+          {
+            "text": "Korea",
+            "lemma": "Korea",
+            "ner_tag": "GPE",
+            "dep_tag": "compound",
+            "head_token_text": "thinktank"
+          },
+          {
+            "text": "thinktank",
+            "lemma": "thinktank",
+            "ner_tag": "0",
+            "dep_tag": "nsubj",
+            "head_token_text": "suggests"
+          },
+          {
+            "text": "suggests",
+            "lemma": "suggest",
+            "ner_tag": "0",
+            "dep_tag": "ROOT",
+            "head_token_text": "suggests"
+          },
+          {
+            "text": "girls",
+            "lemma": "girl",
+            "ner_tag": "0",
+            "dep_tag": "nsubj",
+            "head_token_text": "start"
+          },
+          {
+            "text": "start",
+            "lemma": "start",
+            "ner_tag": "0",
+            "dep_tag": "ccomp",
+            "head_token_text": "suggests"
+          },
+          {
+            "text": "school",
+            "lemma": "school",
+            "ner_tag": "0",
+            "dep_tag": "dobj",
+            "head_token_text": "start"
+          },
+          {
+            "text": "earlier",
+            "lemma": "early",
+            "ner_tag": "0",
+            "dep_tag": "advmod",
+            "head_token_text": "start"
+          },
+          {
+            "text": "to",
+            "lemma": "to",
+            "ner_tag": "0",
+            "dep_tag": "aux",
+            "head_token_text": "raise"
+          },
+          {
+            "text": "raise",
+            "lemma": "raise",
+            "ner_tag": "0",
+            "dep_tag": "advcl",
+            "head_token_text": "start"
+          },
+          {
+            "text": "birthrate",
+            "lemma": "birthrate",
+            "ner_tag": "0",
+            "dep_tag": "amod",
+            "head_token_text": "correlation"
+          },
+          {
+            "text": "<",
+            "lemma": "<",
+            "ner_tag": "0",
+            "dep_tag": "nmod",
+            "head_token_text": "correlation"
+          },
+          {
+            "text": "PARAGRAPH_END",
+            "lemma": "PARAGRAPH_END",
+            "ner_tag": "0",
+            "dep_tag": "nmod",
+            "head_token_text": "correlation"
+          },
+          {
+            "text": ">",
+            "lemma": ">",
+            "ner_tag": "0",
+            "dep_tag": "nmod",
+            "head_token_text": "PARAGRAPH_END"
+          },
+          {
+            "text": "South",
+            "lemma": "South",
+            "ner_tag": "GPE",
+            "dep_tag": "compound",
+            "head_token_text": "Korea"
+          },
+          {
+            "text": "Korea",
+            "lemma": "Korea",
+            "ner_tag": "GPE",
+            "dep_tag": "poss",
+            "head_token_text": "correlation"
+          },
+          {
+            "text": "’s",
+            "lemma": "’s",
+            "ner_tag": "GPE",
+            "dep_tag": "case",
+            "head_token_text": "Korea"
+          },
+          {
+            "text": "strong",
+            "lemma": "strong",
+            "ner_tag": "0",
+            "dep_tag": "amod",
+            "head_token_text": "correlation"
+          },
+          {
+            "text": "correlation",
+            "lemma": "correlation",
+            "ner_tag": "0",
+            "dep_tag": "dobj",
+            "head_token_text": "raise"
+          },
+          {
+            "text": "between",
+            "lemma": "between",
+            "ner_tag": "0",
+            "dep_tag": "prep",
+            "head_token_text": "correlation"
+          },
+          {
+            "text": "marriage",
+            "lemma": "marriage",
+            "ner_tag": "0",
+            "dep_tag": "pobj",
+            "head_token_text": "between"
+          },
+          {
+            "text": "and",
+            "lemma": "and",
+            "ner_tag": "0",
+            "dep_tag": "cc",
+            "head_token_text": "marriage"
+          },
+          {
+            "text": "childbirth",
+            "lemma": "childbirth",
+            "ner_tag": "0",
+            "dep_tag": "conj",
+            "head_token_text": "marriage"
+          },
+          {
+            "text": ",",
+            "lemma": ",",
+            "ner_tag": "0",
+            "dep_tag": "punct",
+            "head_token_text": "correlation"
+          },
+          {
+            "text": "with",
+            "lemma": "with",
+            "ner_tag": "0",
+            "dep_tag": "prep",
+            "head_token_text": "raise"
+          },
+          {
+            "text": "few",
+            "lemma": "few",
+            "ner_tag": "0",
+            "dep_tag": "amod",
+            "head_token_text": "children"
+          },
+          {
+            "text": "children",
+            "lemma": "child",
+            "ner_tag": "0",
+            "dep_tag": "pobj",
+            "head_token_text": "with"
+          },
+          {
+            "text": "born",
+            "lemma": "bear",
+            "ner_tag": "0",
+            "dep_tag": "acl",
+            "head_token_text": "children"
+          },
+          {
+            "text": "outside",
+            "lemma": "outside",
+            "ner_tag": "0",
+            "dep_tag": "prep",
+            "head_token_text": "born"
+          },
+          {
+            "text": "marriage",
+            "lemma": "marriage",
+            "ner_tag": "0",
+            "dep_tag": "pobj",
+            "head_token_text": "outside"
+          },
+          {
+            "text": ",",
+            "lemma": ",",
+            "ner_tag": "0",
+            "dep_tag": "punct",
+            "head_token_text": "suggests"
+          },
+          {
+            "text": "tends",
+            "lemma": "tend",
+            "ner_tag": "0",
+            "dep_tag": "conj",
+            "head_token_text": "suggests"
+          },
+          {
+            "text": "to",
+            "lemma": "to",
+            "ner_tag": "0",
+            "dep_tag": "aux",
+            "head_token_text": "make"
+          },
+          {
+            "text": "make",
+            "lemma": "make",
+            "ner_tag": "0",
+            "dep_tag": "xcomp",
+            "head_token_text": "tends"
+          },
+          {
+            "text": "wedding",
+            "lemma": "wedding",
+            "ner_tag": "0",
+            "dep_tag": "compound",
+            "head_token_text": "figures"
+          },
+          {
+            "text": "figures",
+            "lemma": "figure",
+            "ner_tag": "0",
+            "dep_tag": "nsubj",
+            "head_token_text": "indicator"
+          },
+          {
+            "text": "a",
+            "lemma": "a",
+            "ner_tag": "0",
+            "dep_tag": "det",
+            "head_token_text": "indicator"
+          },
+          {
+            "text": "key",
+            "lemma": "key",
+            "ner_tag": "0",
+            "dep_tag": "amod",
+            "head_token_text": "indicator"
+          },
+          {
+            "text": "indicator",
+            "lemma": "indicator",
+            "ner_tag": "0",
+            "dep_tag": "ccomp",
+            "head_token_text": "make"
+          },
+          {
+            "text": "for",
+            "lemma": "for",
+            "ner_tag": "0",
+            "dep_tag": "prep",
+            "head_token_text": "indicator"
+          },
+          {
+            "text": "future",
+            "lemma": "future",
+            "ner_tag": "0",
+            "dep_tag": "amod",
+            "head_token_text": "trends"
+          },
+          {
+            "text": "birth",
+            "lemma": "birth",
+            "ner_tag": "0",
+            "dep_tag": "compound",
+            "head_token_text": "trends"
+          },
+          {
+            "text": "trends",
+            "lemma": "trend",
+            "ner_tag": "0",
+            "dep_tag": "pobj",
+            "head_token_text": "for"
+          },
+          {
+            "text": ".",
+            "lemma": ".",
+            "ner_tag": "0",
+            "dep_tag": "punct",
+            "head_token_text": "suggests"
+          }
+        ],
+        "translatioin": null,
+        "id": 7
+      },
+      {
+        "text": "<",
+        "tokens": [
+          {
+            "text": "<",
+            "lemma": "<",
+            "ner_tag": "0",
+            "dep_tag": "ROOT",
+            "head_token_text": "<"
+          }
+        ],
+        "translatioin": null,
+        "id": 8
+      },
+      {
+        "text": "PARAGRAPH_END>",
+        "tokens": [
+          {
+            "text": "PARAGRAPH_END",
+            "lemma": "PARAGRAPH_END",
+            "ner_tag": "0",
+            "dep_tag": "ROOT",
+            "head_token_text": "PARAGRAPH_END"
+          },
+          {
+            "text": ">",
+            "lemma": ">",
+            "ner_tag": "0",
+            "dep_tag": "punct",
+            "head_token_text": "PARAGRAPH_END"
+          }
+        ],
+        "translatioin": null,
+        "id": 9
+      },
+      {
+        "text": "The so-called “echo boomers” might also be contributing.",
+        "tokens": [
+          {
+            "text": "The",
+            "lemma": "the",
+            "ner_tag": "0",
+            "dep_tag": "det",
+            "head_token_text": "boomers"
+          },
+          {
+            "text": "so",
+            "lemma": "so",
+            "ner_tag": "0",
+            "dep_tag": "advmod",
+            "head_token_text": "called"
+          },
+          {
+            "text": "-",
+            "lemma": "-",
+            "ner_tag": "0",
+            "dep_tag": "punct",
+            "head_token_text": "called"
+          },
+          {
+            "text": "called",
+            "lemma": "call",
+            "ner_tag": "0",
+            "dep_tag": "amod",
+            "head_token_text": "boomers"
+          },
+          {
+            "text": "“",
+            "lemma": "\"",
+            "ner_tag": "0",
+            "dep_tag": "punct",
+            "head_token_text": "boomers"
+          },
+          {
+            "text": "echo",
+            "lemma": "echo",
+            "ner_tag": "0",
+            "dep_tag": "compound",
+            "head_token_text": "boomers"
+          },
+          {
+            "text": "boomers",
+            "lemma": "boomer",
+            "ner_tag": "0",
+            "dep_tag": "nsubj",
+            "head_token_text": "contributing"
+          },
+          {
+            "text": "”",
+            "lemma": "\"",
+            "ner_tag": "0",
+            "dep_tag": "punct",
+            "head_token_text": "boomers"
+          },
+          {
+            "text": "might",
+            "lemma": "might",
+            "ner_tag": "0",
+            "dep_tag": "aux",
+            "head_token_text": "contributing"
+          },
+          {
+            "text": "also",
+            "lemma": "also",
+            "ner_tag": "0",
+            "dep_tag": "advmod",
+            "head_token_text": "contributing"
+          },
+          {
+            "text": "be",
+            "lemma": "be",
+            "ner_tag": "0",
+            "dep_tag": "aux",
+            "head_token_text": "contributing"
+          },
+          {
+            "text": "contributing",
+            "lemma": "contribute",
+            "ner_tag": "0",
+            "dep_tag": "ROOT",
+            "head_token_text": "contributing"
+          },
+          {
+            "text": ".",
+            "lemma": ".",
+            "ner_tag": "0",
+            "dep_tag": "punct",
+            "head_token_text": "contributing"
+          }
+        ],
+        "translatioin": null,
+        "id": 10
+      },
+      {
+        "text": "The large cohort born between 1991 and 1995 is now aged 29-34 and entering prime marriage and childbearing years.",
+        "tokens": [
+          {
+            "text": "The",
+            "lemma": "the",
+            "ner_tag": "0",
+            "dep_tag": "det",
+            "head_token_text": "cohort"
+          },
+          {
+            "text": "large",
+            "lemma": "large",
+            "ner_tag": "0",
+            "dep_tag": "amod",
+            "head_token_text": "cohort"
+          },
+          {
+            "text": "cohort",
+            "lemma": "cohort",
+            "ner_tag": "0",
+            "dep_tag": "nsubj",
+            "head_token_text": "is"
+          },
+          {
+            "text": "born",
+            "lemma": "bear",
+            "ner_tag": "0",
+            "dep_tag": "acl",
+            "head_token_text": "cohort"
+          },
+          {
+            "text": "between",
+            "lemma": "between",
+            "ner_tag": "DATE",
+            "dep_tag": "prep",
+            "head_token_text": "born"
+          },
+          {
+            "text": "1991",
+            "lemma": "1991",
+            "ner_tag": "DATE",
+            "dep_tag": "pobj",
+            "head_token_text": "between"
+          },
+          {
+            "text": "and",
+            "lemma": "and",
+            "ner_tag": "DATE",
+            "dep_tag": "cc",
+            "head_token_text": "1991"
+          },
+          {
+            "text": "1995",
+            "lemma": "1995",
+            "ner_tag": "DATE",
+            "dep_tag": "conj",
+            "head_token_text": "1991"
+          },
+          {
+            "text": "is",
+            "lemma": "be",
+            "ner_tag": "0",
+            "dep_tag": "ROOT",
+            "head_token_text": "is"
+          },
+          {
+            "text": "now",
+            "lemma": "now",
+            "ner_tag": "0",
+            "dep_tag": "advmod",
+            "head_token_text": "is"
+          },
+          {
+            "text": "aged",
+            "lemma": "aged",
+            "ner_tag": "0",
+            "dep_tag": "acomp",
+            "head_token_text": "is"
+          },
+          {
+            "text": "29",
+            "lemma": "29",
+            "ner_tag": "DATE",
+            "dep_tag": "npadvmod",
+            "head_token_text": "aged"
+          },
+          {
+            "text": "-",
+            "lemma": "-",
+            "ner_tag": "DATE",
+            "dep_tag": "punct",
+            "head_token_text": "34"
+          },
+          {
+            "text": "34",
+            "lemma": "34",
+            "ner_tag": "DATE",
+            "dep_tag": "prep",
+            "head_token_text": "29"
+          },
+          {
+            "text": "and",
+            "lemma": "and",
+            "ner_tag": "0",
+            "dep_tag": "cc",
+            "head_token_text": "aged"
+          },
+          {
+            "text": "entering",
+            "lemma": "enter",
+            "ner_tag": "0",
+            "dep_tag": "conj",
+            "head_token_text": "aged"
+          },
+          {
+            "text": "prime",
+            "lemma": "prime",
+            "ner_tag": "0",
+            "dep_tag": "amod",
+            "head_token_text": "marriage"
+          },
+          {
+            "text": "marriage",
+            "lemma": "marriage",
+            "ner_tag": "0",
+            "dep_tag": "dobj",
+            "head_token_text": "entering"
+          },
+          {
+            "text": "and",
+            "lemma": "and",
+            "ner_tag": "0",
+            "dep_tag": "cc",
+            "head_token_text": "marriage"
+          },
+          {
+            "text": "childbearing",
+            "lemma": "childbearing",
+            "ner_tag": "0",
+            "dep_tag": "compound",
+            "head_token_text": "years"
+          },
+          {
+            "text": "years",
+            "lemma": "year",
+            "ner_tag": "DATE",
+            "dep_tag": "conj",
+            "head_token_text": "marriage"
+          },
+          {
+            "text": ".",
+            "lemma": ".",
+            "ner_tag": "0",
+            "dep_tag": "punct",
+            "head_token_text": "is"
+          }
+        ],
+        "translatioin": null,
+        "id": 11
+      },
+      {
+        "text": "Data shows that women aged 30-34 increased from 1.51 million in 2020 to 1.65 million in May this year.",
+        "tokens": [
+          {
+            "text": "Data",
+            "lemma": "datum",
+            "ner_tag": "0",
+            "dep_tag": "nsubj",
+            "head_token_text": "shows"
+          },
+          {
+            "text": "shows",
+            "lemma": "show",
+            "ner_tag": "0",
+            "dep_tag": "ROOT",
+            "head_token_text": "shows"
+          },
+          {
+            "text": "that",
+            "lemma": "that",
+            "ner_tag": "0",
+            "dep_tag": "mark",
+            "head_token_text": "increased"
+          },
+          {
+            "text": "women",
+            "lemma": "woman",
+            "ner_tag": "0",
+            "dep_tag": "nsubj",
+            "head_token_text": "increased"
+          },
+          {
+            "text": "aged",
+            "lemma": "age",
+            "ner_tag": "0",
+            "dep_tag": "acl",
+            "head_token_text": "women"
+          },
+          {
+            "text": "30",
+            "lemma": "30",
+            "ner_tag": "CARDINAL",
+            "dep_tag": "npadvmod",
+            "head_token_text": "aged"
+          },
+          {
+            "text": "-",
+            "lemma": "-",
+            "ner_tag": "CARDINAL",
+            "dep_tag": "punct",
+            "head_token_text": "34"
+          },
+          {
+            "text": "34",
+            "lemma": "34",
+            "ner_tag": "CARDINAL",
+            "dep_tag": "prep",
+            "head_token_text": "30"
+          },
+          {
+            "text": "increased",
+            "lemma": "increase",
+            "ner_tag": "0",
+            "dep_tag": "ccomp",
+            "head_token_text": "shows"
+          },
+          {
+            "text": "from",
+            "lemma": "from",
+            "ner_tag": "0",
+            "dep_tag": "prep",
+            "head_token_text": "increased"
+          },
+          {
+            "text": "1.51",
+            "lemma": "1.51",
+            "ner_tag": "CARDINAL",
+            "dep_tag": "compound",
+            "head_token_text": "million"
+          },
+          {
+            "text": "million",
+            "lemma": "million",
+            "ner_tag": "CARDINAL",
+            "dep_tag": "pobj",
+            "head_token_text": "from"
+          },
+          {
+            "text": "in",
+            "lemma": "in",
+            "ner_tag": "0",
+            "dep_tag": "prep",
+            "head_token_text": "increased"
+          },
+          {
+            "text": "2020",
+            "lemma": "2020",
+            "ner_tag": "DATE",
+            "dep_tag": "pobj",
+            "head_token_text": "in"
+          },
+          {
+            "text": "to",
+            "lemma": "to",
+            "ner_tag": "0",
+            "dep_tag": "prep",
+            "head_token_text": "increased"
+          },
+          {
+            "text": "1.65",
+            "lemma": "1.65",
+            "ner_tag": "CARDINAL",
+            "dep_tag": "compound",
+            "head_token_text": "million"
+          },
+          {
+            "text": "million",
+            "lemma": "million",
+            "ner_tag": "CARDINAL",
+            "dep_tag": "pobj",
+            "head_token_text": "to"
+          },
+          {
+            "text": "in",
+            "lemma": "in",
+            "ner_tag": "0",
+            "dep_tag": "prep",
+            "head_token_text": "increased"
+          },
+          {
+            "text": "May",
+            "lemma": "May",
+            "ner_tag": "DATE",
+            "dep_tag": "pobj",
+            "head_token_text": "in"
+          },
+          {
+            "text": "this",
+            "lemma": "this",
+            "ner_tag": "DATE",
+            "dep_tag": "det",
+            "head_token_text": "year"
+          },
+          {
+            "text": "year",
+            "lemma": "year",
+            "ner_tag": "DATE",
+            "dep_tag": "npadvmod",
+            "head_token_text": "increased"
+          },
+          {
+            "text": ".",
+            "lemma": ".",
+            "ner_tag": "0",
+            "dep_tag": "punct",
+            "head_token_text": "shows"
+          }
+        ],
+        "translatioin": null,
+        "id": 12
+      },
+      {
+        "is_paragraph_end": true
+      },
+      {
+        "text": "However, officials remain cautious about the sustainability of the trend.",
+        "tokens": [
+          {
+            "text": "However",
+            "lemma": "however",
+            "ner_tag": "0",
+            "dep_tag": "advmod",
+            "head_token_text": "remain"
+          },
+          {
+            "text": ",",
+            "lemma": ",",
+            "ner_tag": "0",
+            "dep_tag": "punct",
+            "head_token_text": "remain"
+          },
+          {
+            "text": "officials",
+            "lemma": "official",
+            "ner_tag": "0",
+            "dep_tag": "nsubj",
+            "head_token_text": "remain"
+          },
+          {
+            "text": "remain",
+            "lemma": "remain",
+            "ner_tag": "0",
+            "dep_tag": "ROOT",
+            "head_token_text": "remain"
+          },
+          {
+            "text": "cautious",
+            "lemma": "cautious",
+            "ner_tag": "0",
+            "dep_tag": "acomp",
+            "head_token_text": "remain"
+          },
+          {
+            "text": "about",
+            "lemma": "about",
+            "ner_tag": "0",
+            "dep_tag": "prep",
+            "head_token_text": "cautious"
+          },
+          {
+            "text": "the",
+            "lemma": "the",
+            "ner_tag": "0",
+            "dep_tag": "det",
+            "head_token_text": "sustainability"
+          },
+          {
+            "text": "sustainability",
+            "lemma": "sustainability",
+            "ner_tag": "0",
+            "dep_tag": "pobj",
+            "head_token_text": "about"
+          },
+          {
+            "text": "of",
+            "lemma": "of",
+            "ner_tag": "0",
+            "dep_tag": "prep",
+            "head_token_text": "sustainability"
+          },
+          {
+            "text": "the",
+            "lemma": "the",
+            "ner_tag": "0",
+            "dep_tag": "det",
+            "head_token_text": "trend"
+          },
+          {
+            "text": "trend",
+            "lemma": "trend",
+            "ner_tag": "0",
+            "dep_tag": "pobj",
+            "head_token_text": "of"
+          },
+          {
+            "text": ".",
+            "lemma": ".",
+            "ner_tag": "0",
+            "dep_tag": "punct",
+            "head_token_text": "remain"
+          }
+        ],
+        "translatioin": null,
+        "id": 13
+      },
+      {
+        "text": "The country’s total fertility rate – or the average number of babies a woman is expected to have in her lifetime – remains at a crisis level of 0.75, well below the 2.1 needed to maintain population stability without large-scale immigration.",
+        "tokens": [
+          {
+            "text": "The",
+            "lemma": "the",
+            "ner_tag": "0",
+            "dep_tag": "det",
+            "head_token_text": "country"
+          },
+          {
+            "text": "country",
+            "lemma": "country",
+            "ner_tag": "0",
+            "dep_tag": "poss",
+            "head_token_text": "rate"
+          },
+          {
+            "text": "’s",
+            "lemma": "’s",
+            "ner_tag": "0",
+            "dep_tag": "case",
+            "head_token_text": "country"
+          },
+          {
+            "text": "total",
+            "lemma": "total",
+            "ner_tag": "0",
+            "dep_tag": "amod",
+            "head_token_text": "rate"
+          },
+          {
+            "text": "fertility",
+            "lemma": "fertility",
+            "ner_tag": "0",
+            "dep_tag": "compound",
+            "head_token_text": "rate"
+          },
+          {
+            "text": "rate",
+            "lemma": "rate",
+            "ner_tag": "0",
+            "dep_tag": "nsubjpass",
+            "head_token_text": "expected"
+          },
+          {
+            "text": "–",
+            "lemma": "–",
+            "ner_tag": "0",
+            "dep_tag": "punct",
+            "head_token_text": "rate"
+          },
+          {
+            "text": "or",
+            "lemma": "or",
+            "ner_tag": "0",
+            "dep_tag": "cc",
+            "head_token_text": "rate"
+          },
+          {
+            "text": "the",
+            "lemma": "the",
+            "ner_tag": "0",
+            "dep_tag": "det",
+            "head_token_text": "number"
+          },
+          {
+            "text": "average",
+            "lemma": "average",
+            "ner_tag": "0",
+            "dep_tag": "amod",
+            "head_token_text": "number"
+          },
+          {
+            "text": "number",
+            "lemma": "number",
+            "ner_tag": "0",
+            "dep_tag": "conj",
+            "head_token_text": "rate"
+          },
+          {
+            "text": "of",
+            "lemma": "of",
+            "ner_tag": "0",
+            "dep_tag": "prep",
+            "head_token_text": "number"
+          },
+          {
+            "text": "babies",
+            "lemma": "baby",
+            "ner_tag": "0",
+            "dep_tag": "pobj",
+            "head_token_text": "of"
+          },
+          {
+            "text": "a",
+            "lemma": "a",
+            "ner_tag": "0",
+            "dep_tag": "det",
+            "head_token_text": "woman"
+          },
+          {
+            "text": "woman",
+            "lemma": "woman",
+            "ner_tag": "0",
+            "dep_tag": "nsubjpass",
+            "head_token_text": "expected"
+          },
+          {
+            "text": "is",
+            "lemma": "be",
+            "ner_tag": "0",
+            "dep_tag": "auxpass",
+            "head_token_text": "expected"
+          },
+          {
+            "text": "expected",
+            "lemma": "expect",
+            "ner_tag": "0",
+            "dep_tag": "ROOT",
+            "head_token_text": "expected"
+          },
+          {
+            "text": "to",
+            "lemma": "to",
+            "ner_tag": "0",
+            "dep_tag": "aux",
+            "head_token_text": "have"
+          },
+          {
+            "text": "have",
+            "lemma": "have",
+            "ner_tag": "0",
+            "dep_tag": "xcomp",
+            "head_token_text": "expected"
+          },
+          {
+            "text": "in",
+            "lemma": "in",
+            "ner_tag": "0",
+            "dep_tag": "prep",
+            "head_token_text": "have"
+          },
+          {
+            "text": "her",
+            "lemma": "her",
+            "ner_tag": "0",
+            "dep_tag": "poss",
+            "head_token_text": "lifetime"
+          },
+          {
+            "text": "lifetime",
+            "lemma": "lifetime",
+            "ner_tag": "0",
+            "dep_tag": "pobj",
+            "head_token_text": "in"
+          },
+          {
+            "text": "–",
+            "lemma": "–",
+            "ner_tag": "0",
+            "dep_tag": "punct",
+            "head_token_text": "expected"
+          },
+          {
+            "text": "remains",
+            "lemma": "remain",
+            "ner_tag": "0",
+            "dep_tag": "conj",
+            "head_token_text": "expected"
+          },
+          {
+            "text": "at",
+            "lemma": "at",
+            "ner_tag": "0",
+            "dep_tag": "prep",
+            "head_token_text": "remains"
+          },
+          {
+            "text": "a",
+            "lemma": "a",
+            "ner_tag": "0",
+            "dep_tag": "det",
+            "head_token_text": "level"
+          },
+          {
+            "text": "crisis",
+            "lemma": "crisis",
+            "ner_tag": "0",
+            "dep_tag": "compound",
+            "head_token_text": "level"
+          },
+          {
+            "text": "level",
+            "lemma": "level",
+            "ner_tag": "0",
+            "dep_tag": "pobj",
+            "head_token_text": "at"
+          },
+          {
+            "text": "of",
+            "lemma": "of",
+            "ner_tag": "0",
+            "dep_tag": "prep",
+            "head_token_text": "level"
+          },
+          {
+            "text": "0.75",
+            "lemma": "0.75",
+            "ner_tag": "CARDINAL",
+            "dep_tag": "pobj",
+            "head_token_text": "of"
+          },
+          {
+            "text": ",",
+            "lemma": ",",
+            "ner_tag": "0",
+            "dep_tag": "punct",
+            "head_token_text": "0.75"
+          },
+          {
+            "text": "well",
+            "lemma": "well",
+            "ner_tag": "0",
+            "dep_tag": "advmod",
+            "head_token_text": "below"
+          },
+          {
+            "text": "below",
+            "lemma": "below",
+            "ner_tag": "0",
+            "dep_tag": "prep",
+            "head_token_text": "level"
+          },
+          {
+            "text": "the",
+            "lemma": "the",
+            "ner_tag": "0",
+            "dep_tag": "det",
+            "head_token_text": "2.1"
+          },
+          {
+            "text": "2.1",
+            "lemma": "2.1",
+            "ner_tag": "CARDINAL",
+            "dep_tag": "pobj",
+            "head_token_text": "below"
+          },
+          {
+            "text": "needed",
+            "lemma": "need",
+            "ner_tag": "0",
+            "dep_tag": "acl",
+            "head_token_text": "2.1"
+          },
+          {
+            "text": "to",
+            "lemma": "to",
+            "ner_tag": "0",
+            "dep_tag": "aux",
+            "head_token_text": "maintain"
+          },
+          {
+            "text": "maintain",
+            "lemma": "maintain",
+            "ner_tag": "0",
+            "dep_tag": "advcl",
+            "head_token_text": "needed"
+          },
+          {
+            "text": "population",
+            "lemma": "population",
+            "ner_tag": "0",
+            "dep_tag": "compound",
+            "head_token_text": "stability"
+          },
+          {
+            "text": "stability",
+            "lemma": "stability",
+            "ner_tag": "0",
+            "dep_tag": "dobj",
+            "head_token_text": "maintain"
+          },
+          {
+            "text": "without",
+            "lemma": "without",
+            "ner_tag": "0",
+            "dep_tag": "prep",
+            "head_token_text": "maintain"
+          },
+          {
+            "text": "large",
+            "lemma": "large",
+            "ner_tag": "0",
+            "dep_tag": "amod",
+            "head_token_text": "scale"
+          },
+          {
+            "text": "-",
+            "lemma": "-",
+            "ner_tag": "0",
+            "dep_tag": "punct",
+            "head_token_text": "scale"
+          },
+          {
+            "text": "scale",
+            "lemma": "scale",
+            "ner_tag": "0",
+            "dep_tag": "compound",
+            "head_token_text": "immigration"
+          },
+          {
+            "text": "immigration",
+            "lemma": "immigration",
+            "ner_tag": "0",
+            "dep_tag": "pobj",
+            "head_token_text": "without"
+          },
+          {
+            "text": ".",
+            "lemma": ".",
+            "ner_tag": "0",
+            "dep_tag": "punct",
+            "head_token_text": "expected"
+          }
+        ],
+        "translatioin": null,
+        "id": 14
+      },
+      {
+        "is_paragraph_end": true
+      },
+      {
+        "text": "A recent United Nations report classified South Korea among nations experiencing “ultra-low fertility”, calculating a 0.1% probability that the country will recover to sustainable birthrates within three decades.",
+        "tokens": [
+          {
+            "text": "A",
+            "lemma": "a",
+            "ner_tag": "0",
+            "dep_tag": "det",
+            "head_token_text": "report"
+          },
+          {
+            "text": "recent",
+            "lemma": "recent",
+            "ner_tag": "0",
+            "dep_tag": "amod",
+            "head_token_text": "report"
+          },
+          {
+            "text": "United",
+            "lemma": "United",
+            "ner_tag": "ORG",
+            "dep_tag": "compound",
+            "head_token_text": "Nations"
+          },
+          {
+            "text": "Nations",
+            "lemma": "Nations",
+            "ner_tag": "ORG",
+            "dep_tag": "compound",
+            "head_token_text": "report"
+          },
+          {
+            "text": "report",
+            "lemma": "report",
+            "ner_tag": "0",
+            "dep_tag": "nsubj",
+            "head_token_text": "classified"
+          },
+          {
+            "text": "classified",
+            "lemma": "classify",
+            "ner_tag": "0",
+            "dep_tag": "ROOT",
+            "head_token_text": "classified"
+          },
+          {
+            "text": "South",
+            "lemma": "South",
+            "ner_tag": "GPE",
+            "dep_tag": "compound",
+            "head_token_text": "Korea"
+          },
+          {
+            "text": "Korea",
+            "lemma": "Korea",
+            "ner_tag": "GPE",
+            "dep_tag": "dobj",
+            "head_token_text": "classified"
+          },
+          {
+            "text": "among",
+            "lemma": "among",
+            "ner_tag": "0",
+            "dep_tag": "prep",
+            "head_token_text": "classified"
+          },
+          {
+            "text": "nations",
+            "lemma": "nation",
+            "ner_tag": "0",
+            "dep_tag": "pobj",
+            "head_token_text": "among"
+          },
+          {
+            "text": "experiencing",
+            "lemma": "experience",
+            "ner_tag": "0",
+            "dep_tag": "acl",
+            "head_token_text": "nations"
+          },
+          {
+            "text": "“",
+            "lemma": "\"",
+            "ner_tag": "0",
+            "dep_tag": "punct",
+            "head_token_text": "fertility"
+          },
+          {
+            "text": "ultra",
+            "lemma": "ultra",
+            "ner_tag": "0",
+            "dep_tag": "amod",
+            "head_token_text": "fertility"
+          },
+          {
+            "text": "-",
+            "lemma": "-",
+            "ner_tag": "0",
+            "dep_tag": "amod",
+            "head_token_text": "fertility"
+          },
+          {
+            "text": "low",
+            "lemma": "low",
+            "ner_tag": "0",
+            "dep_tag": "amod",
+            "head_token_text": "fertility"
+          },
+          {
+            "text": "fertility",
+            "lemma": "fertility",
+            "ner_tag": "0",
+            "dep_tag": "dobj",
+            "head_token_text": "experiencing"
+          },
+          {
+            "text": "”",
+            "lemma": "\"",
+            "ner_tag": "0",
+            "dep_tag": "punct",
+            "head_token_text": "experiencing"
+          },
+          {
+            "text": ",",
+            "lemma": ",",
+            "ner_tag": "0",
+            "dep_tag": "punct",
+            "head_token_text": "classified"
+          },
+          {
+            "text": "calculating",
+            "lemma": "calculate",
+            "ner_tag": "0",
+            "dep_tag": "advcl",
+            "head_token_text": "classified"
+          },
+          {
+            "text": "a",
+            "lemma": "a",
+            "ner_tag": "0",
+            "dep_tag": "det",
+            "head_token_text": "probability"
+          },
+          {
+            "text": "0.1",
+            "lemma": "0.1",
+            "ner_tag": "PERCENT",
+            "dep_tag": "nummod",
+            "head_token_text": "%"
+          },
+          {
+            "text": "%",
+            "lemma": "%",
+            "ner_tag": "PERCENT",
+            "dep_tag": "compound",
+            "head_token_text": "probability"
+          },
+          {
+            "text": "probability",
+            "lemma": "probability",
+            "ner_tag": "0",
+            "dep_tag": "dobj",
+            "head_token_text": "calculating"
+          },
+          {
+            "text": "that",
+            "lemma": "that",
+            "ner_tag": "0",
+            "dep_tag": "mark",
+            "head_token_text": "recover"
+          },
+          {
+            "text": "the",
+            "lemma": "the",
+            "ner_tag": "0",
+            "dep_tag": "det",
+            "head_token_text": "country"
+          },
+          {
+            "text": "country",
+            "lemma": "country",
+            "ner_tag": "0",
+            "dep_tag": "nsubj",
+            "head_token_text": "recover"
+          },
+          {
+            "text": "will",
+            "lemma": "will",
+            "ner_tag": "0",
+            "dep_tag": "aux",
+            "head_token_text": "recover"
+          },
+          {
+            "text": "recover",
+            "lemma": "recover",
+            "ner_tag": "0",
+            "dep_tag": "relcl",
+            "head_token_text": "probability"
+          },
+          {
+            "text": "to",
+            "lemma": "to",
+            "ner_tag": "0",
+            "dep_tag": "prep",
+            "head_token_text": "recover"
+          },
+          {
+            "text": "sustainable",
+            "lemma": "sustainable",
+            "ner_tag": "0",
+            "dep_tag": "amod",
+            "head_token_text": "birthrates"
+          },
+          {
+            "text": "birthrates",
+            "lemma": "birthrate",
+            "ner_tag": "0",
+            "dep_tag": "pobj",
+            "head_token_text": "to"
+          },
+          {
+            "text": "within",
+            "lemma": "within",
+            "ner_tag": "0",
+            "dep_tag": "prep",
+            "head_token_text": "recover"
+          },
+          {
+            "text": "three",
+            "lemma": "three",
+            "ner_tag": "DATE",
+            "dep_tag": "nummod",
+            "head_token_text": "decades"
+          },
+          {
+            "text": "decades",
+            "lemma": "decade",
+            "ner_tag": "DATE",
+            "dep_tag": "pobj",
+            "head_token_text": "within"
+          },
+          {
+            "text": ".",
+            "lemma": ".",
+            "ner_tag": "0",
+            "dep_tag": "punct",
+            "head_token_text": "classified"
+          }
+        ],
+        "translatioin": null,
+        "id": 15
+      },
+      {
+        "is_paragraph_end": true
+      },
+      {
+        "text": "In recent years, authorities at all levels and even large corporations have launched aggressive campaigns to reverse the demographic decline, ranging from generous cash handouts to dating programmes.",
+        "tokens": [
+          {
+            "text": "In",
+            "lemma": "in",
+            "ner_tag": "0",
+            "dep_tag": "prep",
+            "head_token_text": "launched"
+          },
+          {
+            "text": "recent",
+            "lemma": "recent",
+            "ner_tag": "DATE",
+            "dep_tag": "amod",
+            "head_token_text": "years"
+          },
+          {
+            "text": "years",
+            "lemma": "year",
+            "ner_tag": "DATE",
+            "dep_tag": "pobj",
+            "head_token_text": "In"
+          },
+          {
+            "text": ",",
+            "lemma": ",",
+            "ner_tag": "0",
+            "dep_tag": "punct",
+            "head_token_text": "launched"
+          },
+          {
+            "text": "authorities",
+            "lemma": "authority",
+            "ner_tag": "0",
+            "dep_tag": "nsubj",
+            "head_token_text": "launched"
+          },
+          {
+            "text": "at",
+            "lemma": "at",
+            "ner_tag": "0",
+            "dep_tag": "prep",
+            "head_token_text": "authorities"
+          },
+          {
+            "text": "all",
+            "lemma": "all",
+            "ner_tag": "0",
+            "dep_tag": "det",
+            "head_token_text": "levels"
+          },
+          {
+            "text": "levels",
+            "lemma": "level",
+            "ner_tag": "0",
+            "dep_tag": "pobj",
+            "head_token_text": "at"
+          },
+          {
+            "text": "and",
+            "lemma": "and",
+            "ner_tag": "0",
+            "dep_tag": "cc",
+            "head_token_text": "authorities"
+          },
+          {
+            "text": "even",
+            "lemma": "even",
+            "ner_tag": "0",
+            "dep_tag": "advmod",
+            "head_token_text": "large"
+          },
+          {
+            "text": "large",
+            "lemma": "large",
+            "ner_tag": "0",
+            "dep_tag": "amod",
+            "head_token_text": "corporations"
+          },
+          {
+            "text": "corporations",
+            "lemma": "corporation",
+            "ner_tag": "0",
+            "dep_tag": "conj",
+            "head_token_text": "authorities"
+          },
+          {
+            "text": "have",
+            "lemma": "have",
+            "ner_tag": "0",
+            "dep_tag": "aux",
+            "head_token_text": "launched"
+          },
+          {
+            "text": "launched",
+            "lemma": "launch",
+            "ner_tag": "0",
+            "dep_tag": "ROOT",
+            "head_token_text": "launched"
+          },
+          {
+            "text": "aggressive",
+            "lemma": "aggressive",
+            "ner_tag": "0",
+            "dep_tag": "amod",
+            "head_token_text": "campaigns"
+          },
+          {
+            "text": "campaigns",
+            "lemma": "campaign",
+            "ner_tag": "0",
+            "dep_tag": "dobj",
+            "head_token_text": "launched"
+          },
+          {
+            "text": "to",
+            "lemma": "to",
+            "ner_tag": "0",
+            "dep_tag": "aux",
+            "head_token_text": "reverse"
+          },
+          {
+            "text": "reverse",
+            "lemma": "reverse",
+            "ner_tag": "0",
+            "dep_tag": "acl",
+            "head_token_text": "campaigns"
+          },
+          {
+            "text": "the",
+            "lemma": "the",
+            "ner_tag": "0",
+            "dep_tag": "det",
+            "head_token_text": "decline"
+          },
+          {
+            "text": "demographic",
+            "lemma": "demographic",
+            "ner_tag": "0",
+            "dep_tag": "amod",
+            "head_token_text": "decline"
+          },
+          {
+            "text": "decline",
+            "lemma": "decline",
+            "ner_tag": "0",
+            "dep_tag": "dobj",
+            "head_token_text": "reverse"
+          },
+          {
+            "text": ",",
+            "lemma": ",",
+            "ner_tag": "0",
+            "dep_tag": "punct",
+            "head_token_text": "launched"
+          },
+          {
+            "text": "ranging",
+            "lemma": "range",
+            "ner_tag": "0",
+            "dep_tag": "advcl",
+            "head_token_text": "launched"
+          },
+          {
+            "text": "from",
+            "lemma": "from",
+            "ner_tag": "0",
+            "dep_tag": "prep",
+            "head_token_text": "ranging"
+          },
+          {
+            "text": "generous",
+            "lemma": "generous",
+            "ner_tag": "0",
+            "dep_tag": "amod",
+            "head_token_text": "handouts"
+          },
+          {
+            "text": "cash",
+            "lemma": "cash",
+            "ner_tag": "0",
+            "dep_tag": "compound",
+            "head_token_text": "handouts"
+          },
+          {
+            "text": "handouts",
+            "lemma": "handout",
+            "ner_tag": "0",
+            "dep_tag": "pobj",
+            "head_token_text": "from"
+          },
+          {
+            "text": "to",
+            "lemma": "to",
+            "ner_tag": "0",
+            "dep_tag": "prep",
+            "head_token_text": "ranging"
+          },
+          {
+            "text": "dating",
+            "lemma": "date",
+            "ner_tag": "0",
+            "dep_tag": "amod",
+            "head_token_text": "programmes"
+          },
+          {
+            "text": "programmes",
+            "lemma": "programme",
+            "ner_tag": "0",
+            "dep_tag": "pobj",
+            "head_token_text": "to"
+          },
+          {
+            "text": ".",
+            "lemma": ".",
+            "ner_tag": "0",
+            "dep_tag": "punct",
+            "head_token_text": "launched"
+          }
+        ],
+        "translatioin": null,
+        "id": 16
+      },
+      {
+        "text": "<PARAGRAPH_END> Experts attribute South Korea’s demographic crisis to a variety of factors, including soaring housing costs, intense educational competition, demanding work culture, and changing attitudes towards marriage and family life among younger generations.",
+        "tokens": [
+          {
+            "text": "<",
+            "lemma": "<",
+            "ner_tag": "0",
+            "dep_tag": "dep",
+            "head_token_text": "attribute"
+          },
+          {
+            "text": "PARAGRAPH_END",
+            "lemma": "PARAGRAPH_END",
+            "ner_tag": "0",
+            "dep_tag": "nmod",
+            "head_token_text": "Experts"
+          },
+          {
+            "text": ">",
+            "lemma": ">",
+            "ner_tag": "0",
+            "dep_tag": "nmod",
+            "head_token_text": "Experts"
+          },
+          {
+            "text": "Experts",
+            "lemma": "expert",
+            "ner_tag": "0",
+            "dep_tag": "nsubj",
+            "head_token_text": "attribute"
+          },
+          {
+            "text": "attribute",
+            "lemma": "attribute",
+            "ner_tag": "0",
+            "dep_tag": "ROOT",
+            "head_token_text": "attribute"
+          },
+          {
+            "text": "South",
+            "lemma": "South",
+            "ner_tag": "GPE",
+            "dep_tag": "compound",
+            "head_token_text": "Korea"
+          },
+          {
+            "text": "Korea",
+            "lemma": "Korea",
+            "ner_tag": "GPE",
+            "dep_tag": "poss",
+            "head_token_text": "crisis"
+          },
+          {
+            "text": "’s",
+            "lemma": "’s",
+            "ner_tag": "GPE",
+            "dep_tag": "case",
+            "head_token_text": "Korea"
+          },
+          {
+            "text": "demographic",
+            "lemma": "demographic",
+            "ner_tag": "0",
+            "dep_tag": "amod",
+            "head_token_text": "crisis"
+          },
+          {
+            "text": "crisis",
+            "lemma": "crisis",
+            "ner_tag": "0",
+            "dep_tag": "dobj",
+            "head_token_text": "attribute"
+          },
+          {
+            "text": "to",
+            "lemma": "to",
+            "ner_tag": "0",
+            "dep_tag": "prep",
+            "head_token_text": "attribute"
+          },
+          {
+            "text": "a",
+            "lemma": "a",
+            "ner_tag": "0",
+            "dep_tag": "det",
+            "head_token_text": "variety"
+          },
+          {
+            "text": "variety",
+            "lemma": "variety",
+            "ner_tag": "0",
+            "dep_tag": "pobj",
+            "head_token_text": "to"
+          },
+          {
+            "text": "of",
+            "lemma": "of",
+            "ner_tag": "0",
+            "dep_tag": "prep",
+            "head_token_text": "variety"
+          },
+          {
+            "text": "factors",
+            "lemma": "factor",
+            "ner_tag": "0",
+            "dep_tag": "pobj",
+            "head_token_text": "of"
+          },
+          {
+            "text": ",",
+            "lemma": ",",
+            "ner_tag": "0",
+            "dep_tag": "punct",
+            "head_token_text": "variety"
+          },
+          {
+            "text": "including",
+            "lemma": "include",
+            "ner_tag": "0",
+            "dep_tag": "prep",
+            "head_token_text": "variety"
+          },
+          {
+            "text": "soaring",
+            "lemma": "soar",
+            "ner_tag": "0",
+            "dep_tag": "amod",
+            "head_token_text": "costs"
+          },
+          {
+            "text": "housing",
+            "lemma": "housing",
+            "ner_tag": "0",
+            "dep_tag": "compound",
+            "head_token_text": "costs"
+          },
+          {
+            "text": "costs",
+            "lemma": "cost",
+            "ner_tag": "0",
+            "dep_tag": "pobj",
+            "head_token_text": "including"
+          },
+          {
+            "text": ",",
+            "lemma": ",",
+            "ner_tag": "0",
+            "dep_tag": "punct",
+            "head_token_text": "costs"
+          },
+          {
+            "text": "intense",
+            "lemma": "intense",
+            "ner_tag": "0",
+            "dep_tag": "amod",
+            "head_token_text": "competition"
+          },
+          {
+            "text": "educational",
+            "lemma": "educational",
+            "ner_tag": "0",
+            "dep_tag": "amod",
+            "head_token_text": "competition"
+          },
+          {
+            "text": "competition",
+            "lemma": "competition",
+            "ner_tag": "0",
+            "dep_tag": "conj",
+            "head_token_text": "costs"
+          },
+          {
+            "text": ",",
+            "lemma": ",",
+            "ner_tag": "0",
+            "dep_tag": "punct",
+            "head_token_text": "costs"
+          },
+          {
+            "text": "demanding",
+            "lemma": "demand",
+            "ner_tag": "0",
+            "dep_tag": "acl",
+            "head_token_text": "costs"
+          },
+          {
+            "text": "work",
+            "lemma": "work",
+            "ner_tag": "0",
+            "dep_tag": "compound",
+            "head_token_text": "culture"
+          },
+          {
+            "text": "culture",
+            "lemma": "culture",
+            "ner_tag": "0",
+            "dep_tag": "dobj",
+            "head_token_text": "demanding"
+          },
+          {
+            "text": ",",
+            "lemma": ",",
+            "ner_tag": "0",
+            "dep_tag": "punct",
+            "head_token_text": "demanding"
+          },
+          {
+            "text": "and",
+            "lemma": "and",
+            "ner_tag": "0",
+            "dep_tag": "cc",
+            "head_token_text": "demanding"
+          },
+          {
+            "text": "changing",
+            "lemma": "change",
+            "ner_tag": "0",
+            "dep_tag": "conj",
+            "head_token_text": "demanding"
+          },
+          {
+            "text": "attitudes",
+            "lemma": "attitude",
+            "ner_tag": "0",
+            "dep_tag": "dobj",
+            "head_token_text": "changing"
+          },
+          {
+            "text": "towards",
+            "lemma": "towards",
+            "ner_tag": "0",
+            "dep_tag": "prep",
+            "head_token_text": "attitudes"
+          },
+          {
+            "text": "marriage",
+            "lemma": "marriage",
+            "ner_tag": "0",
+            "dep_tag": "nmod",
+            "head_token_text": "life"
+          },
+          {
+            "text": "and",
+            "lemma": "and",
+            "ner_tag": "0",
+            "dep_tag": "cc",
+            "head_token_text": "marriage"
+          },
+          {
+            "text": "family",
+            "lemma": "family",
+            "ner_tag": "0",
+            "dep_tag": "conj",
+            "head_token_text": "marriage"
+          },
+          {
+            "text": "life",
+            "lemma": "life",
+            "ner_tag": "0",
+            "dep_tag": "pobj",
+            "head_token_text": "towards"
+          },
+          {
+            "text": "among",
+            "lemma": "among",
+            "ner_tag": "0",
+            "dep_tag": "prep",
+            "head_token_text": "changing"
+          },
+          {
+            "text": "younger",
+            "lemma": "young",
+            "ner_tag": "0",
+            "dep_tag": "amod",
+            "head_token_text": "generations"
+          },
+          {
+            "text": "generations",
+            "lemma": "generation",
+            "ner_tag": "0",
+            "dep_tag": "pobj",
+            "head_token_text": "among"
+          },
+          {
+            "text": ".",
+            "lemma": ".",
+            "ner_tag": "0",
+            "dep_tag": "punct",
+            "head_token_text": "attribute"
+          }
+        ],
+        "translatioin": null,
+        "id": 17
+      },
+      {
+        "text": "<PARAGRAPH_END> Women are also increasingly delaying or forgoing childbirth due to career concerns and the burden of traditional gender roles.",
+        "tokens": [
+          {
+            "text": "<",
+            "lemma": "<",
+            "ner_tag": "0",
+            "dep_tag": "dep",
+            "head_token_text": "delaying"
+          },
+          {
+            "text": "PARAGRAPH_END",
+            "lemma": "PARAGRAPH_END",
+            "ner_tag": "0",
+            "dep_tag": "nmod",
+            "head_token_text": "Women"
+          },
+          {
+            "text": ">",
+            "lemma": ">",
+            "ner_tag": "0",
+            "dep_tag": "dep",
+            "head_token_text": "PARAGRAPH_END"
+          },
+          {
+            "text": "Women",
+            "lemma": "woman",
+            "ner_tag": "0",
+            "dep_tag": "nsubj",
+            "head_token_text": "delaying"
+          },
+          {
+            "text": "are",
+            "lemma": "be",
+            "ner_tag": "0",
+            "dep_tag": "aux",
+            "head_token_text": "delaying"
+          },
+          {
+            "text": "also",
+            "lemma": "also",
+            "ner_tag": "0",
+            "dep_tag": "advmod",
+            "head_token_text": "delaying"
+          },
+          {
+            "text": "increasingly",
+            "lemma": "increasingly",
+            "ner_tag": "0",
+            "dep_tag": "advmod",
+            "head_token_text": "delaying"
+          },
+          {
+            "text": "delaying",
+            "lemma": "delay",
+            "ner_tag": "0",
+            "dep_tag": "ROOT",
+            "head_token_text": "delaying"
+          },
+          {
+            "text": "or",
+            "lemma": "or",
+            "ner_tag": "0",
+            "dep_tag": "cc",
+            "head_token_text": "delaying"
+          },
+          {
+            "text": "forgoing",
+            "lemma": "forgo",
+            "ner_tag": "0",
+            "dep_tag": "amod",
+            "head_token_text": "childbirth"
+          },
+          {
+            "text": "childbirth",
+            "lemma": "childbirth",
+            "ner_tag": "0",
+            "dep_tag": "conj",
+            "head_token_text": "delaying"
+          },
+          {
+            "text": "due",
+            "lemma": "due",
+            "ner_tag": "0",
+            "dep_tag": "amod",
+            "head_token_text": "childbirth"
+          },
+          {
+            "text": "to",
+            "lemma": "to",
+            "ner_tag": "0",
+            "dep_tag": "pcomp",
+            "head_token_text": "due"
+          },
+          {
+            "text": "career",
+            "lemma": "career",
+            "ner_tag": "0",
+            "dep_tag": "compound",
+            "head_token_text": "concerns"
+          },
+          {
+            "text": "concerns",
+            "lemma": "concern",
+            "ner_tag": "0",
+            "dep_tag": "pobj",
+            "head_token_text": "due"
+          },
+          {
+            "text": "and",
+            "lemma": "and",
+            "ner_tag": "0",
+            "dep_tag": "cc",
+            "head_token_text": "concerns"
+          },
+          {
+            "text": "the",
+            "lemma": "the",
+            "ner_tag": "0",
+            "dep_tag": "det",
+            "head_token_text": "burden"
+          },
+          {
+            "text": "burden",
+            "lemma": "burden",
+            "ner_tag": "0",
+            "dep_tag": "conj",
+            "head_token_text": "concerns"
+          },
+          {
+            "text": "of",
+            "lemma": "of",
+            "ner_tag": "0",
+            "dep_tag": "prep",
+            "head_token_text": "burden"
+          },
+          {
+            "text": "traditional",
+            "lemma": "traditional",
+            "ner_tag": "0",
+            "dep_tag": "amod",
+            "head_token_text": "roles"
+          },
+          {
+            "text": "gender",
+            "lemma": "gender",
+            "ner_tag": "0",
+            "dep_tag": "compound",
+            "head_token_text": "roles"
+          },
+          {
+            "text": "roles",
+            "lemma": "role",
+            "ner_tag": "0",
+            "dep_tag": "pobj",
+            "head_token_text": "of"
+          },
+          {
+            "text": ".",
+            "lemma": ".",
+            "ner_tag": "0",
+            "dep_tag": "punct",
+            "head_token_text": "delaying"
+          }
+        ],
+        "translatioin": null,
+        "id": 18
+      },
+      {
+        "text": "<PARAGRAPH_END> President Lee Jae Myung, elected last month, has made demographic recovery a cornerstone of his new administration.",
+        "tokens": [
+          {
+            "text": "<",
+            "lemma": "<",
+            "ner_tag": "0",
+            "dep_tag": "dep",
+            "head_token_text": "made"
+          },
+          {
+            "text": "PARAGRAPH_END",
+            "lemma": "PARAGRAPH_END",
+            "ner_tag": "0",
+            "dep_tag": "nmod",
+            "head_token_text": "Myung"
+          },
+          {
+            "text": ">",
+            "lemma": ">",
+            "ner_tag": "0",
+            "dep_tag": "dep",
+            "head_token_text": "PARAGRAPH_END"
+          },
+          {
+            "text": "President",
+            "lemma": "President",
+            "ner_tag": "0",
+            "dep_tag": "compound",
+            "head_token_text": "Myung"
+          },
+          {
+            "text": "Lee",
+            "lemma": "Lee",
+            "ner_tag": "PERSON",
+            "dep_tag": "compound",
+            "head_token_text": "Myung"
+          },
+          {
+            "text": "Jae",
+            "lemma": "Jae",
+            "ner_tag": "PERSON",
+            "dep_tag": "compound",
+            "head_token_text": "Myung"
+          },
+          {
+            "text": "Myung",
+            "lemma": "Myung",
+            "ner_tag": "PERSON",
+            "dep_tag": "nsubj",
+            "head_token_text": "made"
+          },
+          {
+            "text": ",",
+            "lemma": ",",
+            "ner_tag": "0",
+            "dep_tag": "punct",
+            "head_token_text": "Myung"
+          },
+          {
+            "text": "elected",
+            "lemma": "elect",
+            "ner_tag": "0",
+            "dep_tag": "acl",
+            "head_token_text": "Myung"
+          },
+          {
+            "text": "last",
+            "lemma": "last",
+            "ner_tag": "DATE",
+            "dep_tag": "amod",
+            "head_token_text": "month"
+          },
+          {
+            "text": "month",
+            "lemma": "month",
+            "ner_tag": "DATE",
+            "dep_tag": "npadvmod",
+            "head_token_text": "elected"
+          },
+          {
+            "text": ",",
+            "lemma": ",",
+            "ner_tag": "0",
+            "dep_tag": "punct",
+            "head_token_text": "Myung"
+          },
+          {
+            "text": "has",
+            "lemma": "have",
+            "ner_tag": "0",
+            "dep_tag": "aux",
+            "head_token_text": "made"
+          },
+          {
+            "text": "made",
+            "lemma": "make",
+            "ner_tag": "0",
+            "dep_tag": "ROOT",
+            "head_token_text": "made"
+          },
+          {
+            "text": "demographic",
+            "lemma": "demographic",
+            "ner_tag": "0",
+            "dep_tag": "amod",
+            "head_token_text": "recovery"
+          },
+          {
+            "text": "recovery",
+            "lemma": "recovery",
+            "ner_tag": "0",
+            "dep_tag": "dobj",
+            "head_token_text": "made"
+          },
+          {
+            "text": "a",
+            "lemma": "a",
+            "ner_tag": "0",
+            "dep_tag": "det",
+            "head_token_text": "cornerstone"
+          },
+          {
+            "text": "cornerstone",
+            "lemma": "cornerstone",
+            "ner_tag": "0",
+            "dep_tag": "oprd",
+            "head_token_text": "made"
+          },
+          {
+            "text": "of",
+            "lemma": "of",
+            "ner_tag": "0",
+            "dep_tag": "prep",
+            "head_token_text": "cornerstone"
+          },
+          {
+            "text": "his",
+            "lemma": "his",
+            "ner_tag": "0",
+            "dep_tag": "poss",
+            "head_token_text": "administration"
+          },
+          {
+            "text": "new",
+            "lemma": "new",
+            "ner_tag": "0",
+            "dep_tag": "amod",
+            "head_token_text": "administration"
+          },
+          {
+            "text": "administration",
+            "lemma": "administration",
+            "ner_tag": "0",
+            "dep_tag": "pobj",
+            "head_token_text": "of"
+          },
+          {
+            "text": ".",
+            "lemma": ".",
+            "ner_tag": "0",
+            "dep_tag": "punct",
+            "head_token_text": "made"
+          }
+        ],
+        "translatioin": null,
+        "id": 19
+      },
+      {
+        "text": "<",
+        "tokens": [
+          {
+            "text": "<",
+            "lemma": "<",
+            "ner_tag": "0",
+            "dep_tag": "ROOT",
+            "head_token_text": "<"
+          }
+        ],
+        "translatioin": null,
+        "id": 20
+      },
+      {
+        "text": "PARAGRAPH_END>",
+        "tokens": [
+          {
+            "text": "PARAGRAPH_END",
+            "lemma": "PARAGRAPH_END",
+            "ner_tag": "0",
+            "dep_tag": "ROOT",
+            "head_token_text": "PARAGRAPH_END"
+          },
+          {
+            "text": ">",
+            "lemma": ">",
+            "ner_tag": "0",
+            "dep_tag": "punct",
+            "head_token_text": "PARAGRAPH_END"
+          }
+        ],
+        "translatioin": null,
+        "id": 21
+      },
+      {
+        "text": "His proposals include providing all newlywed couples with 100m won (£53,800) loans with debt forgiveness based on the number of children born, expanding child allowances to age 18, and implementing family-friendly tax reforms modelled on France’s family quotient system, which lowers taxes for families by adjusting for the number of children in the household.",
+        "tokens": [
+          {
+            "text": "His",
+            "lemma": "his",
+            "ner_tag": "0",
+            "dep_tag": "poss",
+            "head_token_text": "proposals"
+          },
+          {
+            "text": "proposals",
+            "lemma": "proposal",
+            "ner_tag": "0",
+            "dep_tag": "nsubj",
+            "head_token_text": "include"
+          },
+          {
+            "text": "include",
+            "lemma": "include",
+            "ner_tag": "0",
+            "dep_tag": "ROOT",
+            "head_token_text": "include"
+          },
+          {
+            "text": "providing",
+            "lemma": "provide",
+            "ner_tag": "0",
+            "dep_tag": "xcomp",
+            "head_token_text": "include"
+          },
+          {
+            "text": "all",
+            "lemma": "all",
+            "ner_tag": "0",
+            "dep_tag": "det",
+            "head_token_text": "couples"
+          },
+          {
+            "text": "newlywed",
+            "lemma": "newlywed",
+            "ner_tag": "0",
+            "dep_tag": "amod",
+            "head_token_text": "couples"
+          },
+          {
+            "text": "couples",
+            "lemma": "couple",
+            "ner_tag": "0",
+            "dep_tag": "dobj",
+            "head_token_text": "providing"
+          },
+          {
+            "text": "with",
+            "lemma": "with",
+            "ner_tag": "0",
+            "dep_tag": "prep",
+            "head_token_text": "providing"
+          },
+          {
+            "text": "100",
+            "lemma": "100",
+            "ner_tag": "QUANTITY",
+            "dep_tag": "nsubjpass",
+            "head_token_text": "won"
+          },
+          {
+            "text": "m",
+            "lemma": "m",
+            "ner_tag": "QUANTITY",
+            "dep_tag": "auxpass",
+            "head_token_text": "won"
+          },
+          {
+            "text": "won",
+            "lemma": "win",
+            "ner_tag": "QUANTITY",
+            "dep_tag": "pcomp",
+            "head_token_text": "with"
+          },
+          {
+            "text": "(",
+            "lemma": "(",
+            "ner_tag": "0",
+            "dep_tag": "punct",
+            "head_token_text": "won"
+          },
+          {
+            "text": "£",
+            "lemma": "£",
+            "ner_tag": "0",
+            "dep_tag": "nmod",
+            "head_token_text": "53,800"
+          },
+          {
+            "text": "53,800",
+            "lemma": "53,800",
+            "ner_tag": "MONEY",
+            "dep_tag": "appos",
+            "head_token_text": "won"
+          },
+          {
+            "text": ")",
+            "lemma": ")",
+            "ner_tag": "0",
+            "dep_tag": "punct",
+            "head_token_text": "won"
+          },
+          {
+            "text": "loans",
+            "lemma": "loan",
+            "ner_tag": "0",
+            "dep_tag": "pobj",
+            "head_token_text": "with"
+          },
+          {
+            "text": "with",
+            "lemma": "with",
+            "ner_tag": "0",
+            "dep_tag": "prep",
+            "head_token_text": "loans"
+          },
+          {
+            "text": "debt",
+            "lemma": "debt",
+            "ner_tag": "0",
+            "dep_tag": "compound",
+            "head_token_text": "forgiveness"
+          },
+          {
+            "text": "forgiveness",
+            "lemma": "forgiveness",
+            "ner_tag": "0",
+            "dep_tag": "pobj",
+            "head_token_text": "with"
+          },
+          {
+            "text": "based",
+            "lemma": "base",
+            "ner_tag": "0",
+            "dep_tag": "acl",
+            "head_token_text": "loans"
+          },
+          {
+            "text": "on",
+            "lemma": "on",
+            "ner_tag": "0",
+            "dep_tag": "prep",
+            "head_token_text": "based"
+          },
+          {
+            "text": "the",
+            "lemma": "the",
+            "ner_tag": "0",
+            "dep_tag": "det",
+            "head_token_text": "number"
+          },
+          {
+            "text": "number",
+            "lemma": "number",
+            "ner_tag": "0",
+            "dep_tag": "pobj",
+            "head_token_text": "on"
+          },
+          {
+            "text": "of",
+            "lemma": "of",
+            "ner_tag": "0",
+            "dep_tag": "prep",
+            "head_token_text": "number"
+          },
+          {
+            "text": "children",
+            "lemma": "child",
+            "ner_tag": "0",
+            "dep_tag": "pobj",
+            "head_token_text": "of"
+          },
+          {
+            "text": "born",
+            "lemma": "bear",
+            "ner_tag": "0",
+            "dep_tag": "acl",
+            "head_token_text": "children"
+          },
+          {
+            "text": ",",
+            "lemma": ",",
+            "ner_tag": "0",
+            "dep_tag": "punct",
+            "head_token_text": "providing"
+          },
+          {
+            "text": "expanding",
+            "lemma": "expand",
+            "ner_tag": "0",
+            "dep_tag": "conj",
+            "head_token_text": "providing"
+          },
+          {
+            "text": "child",
+            "lemma": "child",
+            "ner_tag": "0",
+            "dep_tag": "compound",
+            "head_token_text": "allowances"
+          },
+          {
+            "text": "allowances",
+            "lemma": "allowance",
+            "ner_tag": "0",
+            "dep_tag": "dobj",
+            "head_token_text": "expanding"
+          },
+          {
+            "text": "to",
+            "lemma": "to",
+            "ner_tag": "0",
+            "dep_tag": "prep",
+            "head_token_text": "expanding"
+          },
+          {
+            "text": "age",
+            "lemma": "age",
+            "ner_tag": "DATE",
+            "dep_tag": "pobj",
+            "head_token_text": "to"
+          },
+          {
+            "text": "18",
+            "lemma": "18",
+            "ner_tag": "DATE",
+            "dep_tag": "nummod",
+            "head_token_text": "age"
+          },
+          {
+            "text": ",",
+            "lemma": ",",
+            "ner_tag": "0",
+            "dep_tag": "punct",
+            "head_token_text": "expanding"
+          },
+          {
+            "text": "and",
+            "lemma": "and",
+            "ner_tag": "0",
+            "dep_tag": "cc",
+            "head_token_text": "expanding"
+          },
+          {
+            "text": "implementing",
+            "lemma": "implement",
+            "ner_tag": "0",
+            "dep_tag": "conj",
+            "head_token_text": "expanding"
+          },
+          {
+            "text": "family",
+            "lemma": "family",
+            "ner_tag": "0",
+            "dep_tag": "npadvmod",
+            "head_token_text": "friendly"
+          },
+          {
+            "text": "-",
+            "lemma": "-",
+            "ner_tag": "0",
+            "dep_tag": "punct",
+            "head_token_text": "friendly"
+          },
+          {
+            "text": "friendly",
+            "lemma": "friendly",
+            "ner_tag": "0",
+            "dep_tag": "amod",
+            "head_token_text": "reforms"
+          },
+          {
+            "text": "tax",
+            "lemma": "tax",
+            "ner_tag": "0",
+            "dep_tag": "compound",
+            "head_token_text": "reforms"
+          },
+          {
+            "text": "reforms",
+            "lemma": "reform",
+            "ner_tag": "0",
+            "dep_tag": "dobj",
+            "head_token_text": "implementing"
+          },
+          {
+            "text": "modelled",
+            "lemma": "model",
+            "ner_tag": "0",
+            "dep_tag": "acl",
+            "head_token_text": "reforms"
+          },
+          {
+            "text": "on",
+            "lemma": "on",
+            "ner_tag": "0",
+            "dep_tag": "prep",
+            "head_token_text": "modelled"
+          },
+          {
+            "text": "France",
+            "lemma": "France",
+            "ner_tag": "GPE",
+            "dep_tag": "poss",
+            "head_token_text": "system"
+          },
+          {
+            "text": "’s",
+            "lemma": "’s",
+            "ner_tag": "0",
+            "dep_tag": "case",
+            "head_token_text": "France"
+          },
+          {
+            "text": "family",
+            "lemma": "family",
+            "ner_tag": "0",
+            "dep_tag": "compound",
+            "head_token_text": "system"
+          },
+          {
+            "text": "quotient",
+            "lemma": "quotient",
+            "ner_tag": "0",
+            "dep_tag": "compound",
+            "head_token_text": "system"
+          },
+          {
+            "text": "system",
+            "lemma": "system",
+            "ner_tag": "0",
+            "dep_tag": "pobj",
+            "head_token_text": "on"
+          },
+          {
+            "text": ",",
+            "lemma": ",",
+            "ner_tag": "0",
+            "dep_tag": "punct",
+            "head_token_text": "system"
+          },
+          {
+            "text": "which",
+            "lemma": "which",
+            "ner_tag": "0",
+            "dep_tag": "nsubj",
+            "head_token_text": "lowers"
+          },
+          {
+            "text": "lowers",
+            "lemma": "lower",
+            "ner_tag": "0",
+            "dep_tag": "relcl",
+            "head_token_text": "system"
+          },
+          {
+            "text": "taxes",
+            "lemma": "taxis",
+            "ner_tag": "0",
+            "dep_tag": "dobj",
+            "head_token_text": "lowers"
+          },
+          {
+            "text": "for",
+            "lemma": "for",
+            "ner_tag": "0",
+            "dep_tag": "prep",
+            "head_token_text": "lowers"
+          },
+          {
+            "text": "families",
+            "lemma": "family",
+            "ner_tag": "0",
+            "dep_tag": "pobj",
+            "head_token_text": "for"
+          },
+          {
+            "text": "by",
+            "lemma": "by",
+            "ner_tag": "0",
+            "dep_tag": "prep",
+            "head_token_text": "lowers"
+          },
+          {
+            "text": "adjusting",
+            "lemma": "adjust",
+            "ner_tag": "0",
+            "dep_tag": "pcomp",
+            "head_token_text": "by"
+          },
+          {
+            "text": "for",
+            "lemma": "for",
+            "ner_tag": "0",
+            "dep_tag": "prep",
+            "head_token_text": "adjusting"
+          },
+          {
+            "text": "the",
+            "lemma": "the",
+            "ner_tag": "0",
+            "dep_tag": "det",
+            "head_token_text": "number"
+          },
+          {
+            "text": "number",
+            "lemma": "number",
+            "ner_tag": "0",
+            "dep_tag": "pobj",
+            "head_token_text": "for"
+          },
+          {
+            "text": "of",
+            "lemma": "of",
+            "ner_tag": "0",
+            "dep_tag": "prep",
+            "head_token_text": "number"
+          },
+          {
+            "text": "children",
+            "lemma": "child",
+            "ner_tag": "0",
+            "dep_tag": "pobj",
+            "head_token_text": "of"
+          },
+          {
+            "text": "in",
+            "lemma": "in",
+            "ner_tag": "0",
+            "dep_tag": "prep",
+            "head_token_text": "children"
+          },
+          {
+            "text": "the",
+            "lemma": "the",
+            "ner_tag": "0",
+            "dep_tag": "det",
+            "head_token_text": "household"
+          },
+          {
+            "text": "household",
+            "lemma": "household",
+            "ner_tag": "0",
+            "dep_tag": "pobj",
+            "head_token_text": "in"
+          },
+          {
+            "text": ".",
+            "lemma": ".",
+            "ner_tag": "0",
+            "dep_tag": "punct",
+            "head_token_text": "include"
+          }
+        ],
+        "translatioin": null,
+        "id": 22
+      },
+      {
+        "text": "<PARAGRAPH_END> Experts have questioned whether financial incentives alone can reverse the demographic decline.",
+        "tokens": [
+          {
+            "text": "<",
+            "lemma": "<",
+            "ner_tag": "0",
+            "dep_tag": "dep",
+            "head_token_text": "questioned"
+          },
+          {
+            "text": "PARAGRAPH_END",
+            "lemma": "PARAGRAPH_END",
+            "ner_tag": "0",
+            "dep_tag": "nmod",
+            "head_token_text": "Experts"
+          },
+          {
+            "text": ">",
+            "lemma": ">",
+            "ner_tag": "0",
+            "dep_tag": "dep",
+            "head_token_text": "PARAGRAPH_END"
+          },
+          {
+            "text": "Experts",
+            "lemma": "expert",
+            "ner_tag": "0",
+            "dep_tag": "nsubj",
+            "head_token_text": "questioned"
+          },
+          {
+            "text": "have",
+            "lemma": "have",
+            "ner_tag": "0",
+            "dep_tag": "aux",
+            "head_token_text": "questioned"
+          },
+          {
+            "text": "questioned",
+            "lemma": "question",
+            "ner_tag": "0",
+            "dep_tag": "ROOT",
+            "head_token_text": "questioned"
+          },
+          {
+            "text": "whether",
+            "lemma": "whether",
+            "ner_tag": "0",
+            "dep_tag": "mark",
+            "head_token_text": "reverse"
+          },
+          {
+            "text": "financial",
+            "lemma": "financial",
+            "ner_tag": "0",
+            "dep_tag": "amod",
+            "head_token_text": "incentives"
+          },
+          {
+            "text": "incentives",
+            "lemma": "incentive",
+            "ner_tag": "0",
+            "dep_tag": "nsubj",
+            "head_token_text": "reverse"
+          },
+          {
+            "text": "alone",
+            "lemma": "alone",
+            "ner_tag": "0",
+            "dep_tag": "advmod",
+            "head_token_text": "incentives"
+          },
+          {
+            "text": "can",
+            "lemma": "can",
+            "ner_tag": "0",
+            "dep_tag": "aux",
+            "head_token_text": "reverse"
+          },
+          {
+            "text": "reverse",
+            "lemma": "reverse",
+            "ner_tag": "0",
+            "dep_tag": "ccomp",
+            "head_token_text": "questioned"
+          },
+          {
+            "text": "the",
+            "lemma": "the",
+            "ner_tag": "0",
+            "dep_tag": "det",
+            "head_token_text": "decline"
+          },
+          {
+            "text": "demographic",
+            "lemma": "demographic",
+            "ner_tag": "0",
+            "dep_tag": "amod",
+            "head_token_text": "decline"
+          },
+          {
+            "text": "decline",
+            "lemma": "decline",
+            "ner_tag": "0",
+            "dep_tag": "dobj",
+            "head_token_text": "reverse"
+          },
+          {
+            "text": ".",
+            "lemma": ".",
+            "ner_tag": "0",
+            "dep_tag": "punct",
+            "head_token_text": "questioned"
+          }
+        ],
+        "translatioin": null,
+        "id": 23
+      },
+      {
+        "text": "<PARAGRAPH_END> Hong Sok-chul, an economist at Seoul National University, told local media that while the government’s policies appeared aimed at reducing costs related to marriage and childbearing, he had doubts about whether this would lead to a birthrate rebound.",
+        "tokens": [
+          {
+            "text": "<",
+            "lemma": "<",
+            "ner_tag": "0",
+            "dep_tag": "nsubj",
+            "head_token_text": "told"
+          },
+          {
+            "text": "PARAGRAPH_END",
+            "lemma": "PARAGRAPH_END",
+            "ner_tag": "0",
+            "dep_tag": "nsubj",
+            "head_token_text": "told"
+          },
+          {
+            "text": ">",
+            "lemma": ">",
+            "ner_tag": "0",
+            "dep_tag": "dep",
+            "head_token_text": "PARAGRAPH_END"
+          },
+          {
+            "text": "Hong",
+            "lemma": "Hong",
+            "ner_tag": "PERSON",
+            "dep_tag": "compound",
+            "head_token_text": "chul"
+          },
+          {
+            "text": "Sok",
+            "lemma": "Sok",
+            "ner_tag": "PERSON",
+            "dep_tag": "compound",
+            "head_token_text": "chul"
+          },
+          {
+            "text": "-",
+            "lemma": "-",
+            "ner_tag": "PERSON",
+            "dep_tag": "punct",
+            "head_token_text": "chul"
+          },
+          {
+            "text": "chul",
+            "lemma": "chul",
+            "ner_tag": "PERSON",
+            "dep_tag": "nsubj",
+            "head_token_text": "told"
+          },
+          {
+            "text": ",",
+            "lemma": ",",
+            "ner_tag": "0",
+            "dep_tag": "punct",
+            "head_token_text": "chul"
+          },
+          {
+            "text": "an",
+            "lemma": "an",
+            "ner_tag": "0",
+            "dep_tag": "det",
+            "head_token_text": "economist"
+          },
+          {
+            "text": "economist",
+            "lemma": "economist",
+            "ner_tag": "0",
+            "dep_tag": "appos",
+            "head_token_text": "chul"
+          },
+          {
+            "text": "at",
+            "lemma": "at",
+            "ner_tag": "0",
+            "dep_tag": "prep",
+            "head_token_text": "economist"
+          },
+          {
+            "text": "Seoul",
+            "lemma": "Seoul",
+            "ner_tag": "ORG",
+            "dep_tag": "compound",
+            "head_token_text": "University"
+          },
+          {
+            "text": "National",
+            "lemma": "National",
+            "ner_tag": "ORG",
+            "dep_tag": "compound",
+            "head_token_text": "University"
+          },
+          {
+            "text": "University",
+            "lemma": "University",
+            "ner_tag": "ORG",
+            "dep_tag": "pobj",
+            "head_token_text": "at"
+          },
+          {
+            "text": ",",
+            "lemma": ",",
+            "ner_tag": "0",
+            "dep_tag": "punct",
+            "head_token_text": "chul"
+          },
+          {
+            "text": "told",
+            "lemma": "tell",
+            "ner_tag": "0",
+            "dep_tag": "ccomp",
+            "head_token_text": "had"
+          },
+          {
+            "text": "local",
+            "lemma": "local",
+            "ner_tag": "0",
+            "dep_tag": "amod",
+            "head_token_text": "media"
+          },
+          {
+            "text": "media",
+            "lemma": "medium",
+            "ner_tag": "0",
+            "dep_tag": "dobj",
+            "head_token_text": "told"
+          },
+          {
+            "text": "that",
+            "lemma": "that",
+            "ner_tag": "0",
+            "dep_tag": "mark",
+            "head_token_text": "aimed"
+          },
+          {
+            "text": "while",
+            "lemma": "while",
+            "ner_tag": "0",
+            "dep_tag": "mark",
+            "head_token_text": "appeared"
+          },
+          {
+            "text": "the",
+            "lemma": "the",
+            "ner_tag": "0",
+            "dep_tag": "det",
+            "head_token_text": "government"
+          },
+          {
+            "text": "government",
+            "lemma": "government",
+            "ner_tag": "0",
+            "dep_tag": "poss",
+            "head_token_text": "policies"
+          },
+          {
+            "text": "’s",
+            "lemma": "’s",
+            "ner_tag": "0",
+            "dep_tag": "case",
+            "head_token_text": "government"
+          },
+          {
+            "text": "policies",
+            "lemma": "policy",
+            "ner_tag": "0",
+            "dep_tag": "nsubj",
+            "head_token_text": "appeared"
+          },
+          {
+            "text": "appeared",
+            "lemma": "appeared",
+            "ner_tag": "0",
+            "dep_tag": "auxpass",
+            "head_token_text": "aimed"
+          },
+          {
+            "text": "aimed",
+            "lemma": "aim",
+            "ner_tag": "0",
+            "dep_tag": "ccomp",
+            "head_token_text": "told"
+          },
+          {
+            "text": "at",
+            "lemma": "at",
+            "ner_tag": "0",
+            "dep_tag": "prep",
+            "head_token_text": "aimed"
+          },
+          {
+            "text": "reducing",
+            "lemma": "reduce",
+            "ner_tag": "0",
+            "dep_tag": "pcomp",
+            "head_token_text": "at"
+          },
+          {
+            "text": "costs",
+            "lemma": "cost",
+            "ner_tag": "0",
+            "dep_tag": "dobj",
+            "head_token_text": "reducing"
+          },
+          {
+            "text": "related",
+            "lemma": "relate",
+            "ner_tag": "0",
+            "dep_tag": "acl",
+            "head_token_text": "costs"
+          },
+          {
+            "text": "to",
+            "lemma": "to",
+            "ner_tag": "0",
+            "dep_tag": "prep",
+            "head_token_text": "related"
+          },
+          {
+            "text": "marriage",
+            "lemma": "marriage",
+            "ner_tag": "0",
+            "dep_tag": "pobj",
+            "head_token_text": "to"
+          },
+          {
+            "text": "and",
+            "lemma": "and",
+            "ner_tag": "0",
+            "dep_tag": "cc",
+            "head_token_text": "marriage"
+          },
+          {
+            "text": "childbearing",
+            "lemma": "childbearing",
+            "ner_tag": "0",
+            "dep_tag": "conj",
+            "head_token_text": "marriage"
+          },
+          {
+            "text": ",",
+            "lemma": ",",
+            "ner_tag": "0",
+            "dep_tag": "punct",
+            "head_token_text": "had"
+          },
+          {
+            "text": "he",
+            "lemma": "he",
+            "ner_tag": "0",
+            "dep_tag": "nsubj",
+            "head_token_text": "had"
+          },
+          {
+            "text": "had",
+            "lemma": "have",
+            "ner_tag": "0",
+            "dep_tag": "ROOT",
+            "head_token_text": "had"
+          },
+          {
+            "text": "doubts",
+            "lemma": "doubt",
+            "ner_tag": "0",
+            "dep_tag": "dobj",
+            "head_token_text": "had"
+          },
+          {
+            "text": "about",
+            "lemma": "about",
+            "ner_tag": "0",
+            "dep_tag": "prep",
+            "head_token_text": "doubts"
+          },
+          {
+            "text": "whether",
+            "lemma": "whether",
+            "ner_tag": "0",
+            "dep_tag": "mark",
+            "head_token_text": "lead"
+          },
+          {
+            "text": "this",
+            "lemma": "this",
+            "ner_tag": "0",
+            "dep_tag": "nsubj",
+            "head_token_text": "lead"
+          },
+          {
+            "text": "would",
+            "lemma": "would",
+            "ner_tag": "0",
+            "dep_tag": "aux",
+            "head_token_text": "lead"
+          },
+          {
+            "text": "lead",
+            "lemma": "lead",
+            "ner_tag": "0",
+            "dep_tag": "pcomp",
+            "head_token_text": "about"
+          },
+          {
+            "text": "to",
+            "lemma": "to",
+            "ner_tag": "0",
+            "dep_tag": "prep",
+            "head_token_text": "lead"
+          },
+          {
+            "text": "a",
+            "lemma": "a",
+            "ner_tag": "0",
+            "dep_tag": "det",
+            "head_token_text": "rebound"
+          },
+          {
+            "text": "birthrate",
+            "lemma": "birthrate",
+            "ner_tag": "0",
+            "dep_tag": "amod",
+            "head_token_text": "rebound"
+          },
+          {
+            "text": "rebound",
+            "lemma": "rebound",
+            "ner_tag": "0",
+            "dep_tag": "pobj",
+            "head_token_text": "to"
+          },
+          {
+            "text": ".",
+            "lemma": ".",
+            "ner_tag": "0",
+            "dep_tag": "punct",
+            "head_token_text": "had"
+          }
+        ],
+        "translatioin": null,
+        "id": 24
+      },
+      {
+        "is_paragraph_end": true
+      },
+      {
+        "text": "“There needs to be effort to solve structural social problems,” he said.",
+        "tokens": [
+          {
+            "text": "“",
+            "lemma": "\"",
+            "ner_tag": "0",
+            "dep_tag": "punct",
+            "head_token_text": "said"
+          },
+          {
+            "text": "There",
+            "lemma": "there",
+            "ner_tag": "0",
+            "dep_tag": "expl",
+            "head_token_text": "needs"
+          },
+          {
+            "text": "needs",
+            "lemma": "need",
+            "ner_tag": "0",
+            "dep_tag": "ccomp",
+            "head_token_text": "said"
+          },
+          {
+            "text": "to",
+            "lemma": "to",
+            "ner_tag": "0",
+            "dep_tag": "aux",
+            "head_token_text": "be"
+          },
+          {
+            "text": "be",
+            "lemma": "be",
+            "ner_tag": "0",
+            "dep_tag": "xcomp",
+            "head_token_text": "needs"
+          },
+          {
+            "text": "effort",
+            "lemma": "effort",
+            "ner_tag": "0",
+            "dep_tag": "attr",
+            "head_token_text": "be"
+          },
+          {
+            "text": "to",
+            "lemma": "to",
+            "ner_tag": "0",
+            "dep_tag": "aux",
+            "head_token_text": "solve"
+          },
+          {
+            "text": "solve",
+            "lemma": "solve",
+            "ner_tag": "0",
+            "dep_tag": "acl",
+            "head_token_text": "effort"
+          },
+          {
+            "text": "structural",
+            "lemma": "structural",
+            "ner_tag": "0",
+            "dep_tag": "amod",
+            "head_token_text": "problems"
+          },
+          {
+            "text": "social",
+            "lemma": "social",
+            "ner_tag": "0",
+            "dep_tag": "amod",
+            "head_token_text": "problems"
+          },
+          {
+            "text": "problems",
+            "lemma": "problem",
+            "ner_tag": "0",
+            "dep_tag": "dobj",
+            "head_token_text": "solve"
+          },
+          {
+            "text": ",",
+            "lemma": ",",
+            "ner_tag": "0",
+            "dep_tag": "punct",
+            "head_token_text": "said"
+          },
+          {
+            "text": "”",
+            "lemma": "\"",
+            "ner_tag": "0",
+            "dep_tag": "punct",
+            "head_token_text": "said"
+          },
+          {
+            "text": "he",
+            "lemma": "he",
+            "ner_tag": "0",
+            "dep_tag": "nsubj",
+            "head_token_text": "said"
+          },
+          {
+            "text": "said",
+            "lemma": "say",
+            "ner_tag": "0",
+            "dep_tag": "ROOT",
+            "head_token_text": "said"
+          },
+          {
+            "text": ".",
+            "lemma": ".",
+            "ner_tag": "0",
+            "dep_tag": "punct",
+            "head_token_text": "said"
+          }
+        ],
+        "translatioin": null,
+        "id": 25
+      }
+    ],
+    "status": "processed"
+  }
+]
