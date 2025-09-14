@@ -20,7 +20,7 @@ export const InterestPage: React.FC = () => {
 
   return (
     <div style={{
-      minHeight: '100vh',
+      minHeight: '90vh',
       backgroundColor: '#ffffff',
       display: 'flex',
       alignItems: 'center',
