@@ -15,7 +15,7 @@ import ssafy.dokdokhae.member.domain.Member;
 
 @RestController
 @RequiredArgsConstructor
-@RequestMapping("/api/v1/biz/articles")
+@RequestMapping("/api/biz/v1/articles")
 public class ArticleRateController implements ArticleRateControllerDocs {
 	private final ArticleLikeService articleLikeService;
 	private final ArticleRepository articleRepository;
