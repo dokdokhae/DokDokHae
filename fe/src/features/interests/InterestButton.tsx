@@ -1,12 +1,13 @@
 import React from 'react';
 import './InterestButton.css';
 import BusinessIcon from '../../assets/icons/business.svg?react';
-import EntertainmentIcon from '../../assets/icons/entertainment.svg?react';
-import GeneralIcon from '../../assets/icons/general.svg?react';
-import HealthIcon from '../../assets/icons/health.svg?react';
-import SportsIcon from '../../assets/icons/sports.svg?react';
+import PoliticsIcon from '../../assets/icons/politics.svg?react';
 import ScienceIcon from '../../assets/icons/science.svg?react';
-import TechnologyIcon from '../../assets/icons/technology.svg?react';
+import EntertainmentIcon from '../../assets/icons/entertainment.svg?react';
+import SportsIcon from '../../assets/icons/sports.svg?react';
+import LifestyleIcon from '../../assets/icons/lifestyle.svg?react';
+import SocietyIcon from '../../assets/icons/society.svg?react';
+import OpinionIcon from '../../assets/icons/opinion.svg?react';
 
 export interface InterestButtonProps {
   /** 관심사 제목 */
@@ -14,7 +15,7 @@ export interface InterestButtonProps {
   /** 관심사 설명 */
   description: string;
   /** 관심사 카테고리 */
-  category: 'business' | 'entertainment' | 'general' | 'health' | 'sports' | 'science' | 'technology';
+  category: 'politics' | 'business' | 'science-tech' | 'culture' | 'sports' | 'lifestyle' | 'society' | 'opinion';
   /** 선택된 상태 */
   selected?: boolean;
   /** 클릭 핸들러 */
@@ -31,20 +32,22 @@ export const InterestButton: React.FC<InterestButtonProps> = ({
 }) => {
   const getIcon = () => {
     switch (category) {
+      case 'politics':
+        return <PoliticsIcon />;
       case 'business':
         return <BusinessIcon />;
-      case 'entertainment':
+      case 'science-tech':
+        return <ScienceIcon />;
+      case 'culture':
         return <EntertainmentIcon />;
-      case 'general':
-        return <GeneralIcon />;
-      case 'health':
-        return <HealthIcon />;
       case 'sports':
         return <SportsIcon />;
-      case 'science':
-        return <ScienceIcon />;
-      case 'technology':
-        return <TechnologyIcon />;
+      case 'lifestyle':
+        return <LifestyleIcon />;
+      case 'society':
+        return <SocietyIcon />;
+      case 'opinion':
+        return <OpinionIcon />;
       default:
         return <BusinessIcon />;
     }
