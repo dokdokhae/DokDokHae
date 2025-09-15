@@ -64,7 +64,12 @@
   /* 겉 선은 검정색 */
   stroke-width: 60;
   transition: all 0.2s ease;
+}
 
+.article-card-img .liked {
+  width: 24px;
+  height: 24px;
+  stroke: none;
 }
 
 .article-card-content {

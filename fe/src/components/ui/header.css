@@ -4,9 +4,11 @@
   justify-content: space-between;
   align-items: center;
   border-bottom: 1px solid rgba(0, 0, 0, 0.1);
-  padding: 0 24px;
   height: 80px;
-  width: 1440px;
+  /* 헤더 넘쳐서 40px 줄임 */
+  width: 1400px;
+  margin: 0 auto;
+  
 }
 
 .header-logo {

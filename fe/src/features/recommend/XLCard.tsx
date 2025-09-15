@@ -14,17 +14,17 @@ export const XLCard = ({
   author,
   urlToImage,
   readTime,
-  isLike: isLiked,
+  isLike,
   isRead
 }: ArticleProps) => {
 
   // const [isLikedState, setIsLikedState] = useState<boolean>(isLiked);
 
-  const toggleLike = () => {
-    // 좋아요 토글 로직 구현
-    // setIsLikedState(!isLikedState);
-    // console.log(`Article ${id} is now ${!isLikedState ? "liked" : "unliked"}`);
+  const LikeToggle = (e: React.MouseEvent<HTMLButtonElement>) => {
+    e.stopPropagation(); // 이미지로 이벤트 전파 차단
+    console.log(`Toggle like for article ${articleId}`);
   }
+
 
   const handleNavigate = () => {
     // 카드 클릭 시 상세 페이지로 이동하는 로직 구현
@@ -40,9 +40,11 @@ export const XLCard = ({
           : <img src="/src/assets/images/Logo_pic.png" alt="no image" />}
         <button
           type="button"
-          onClick={toggleLike}
+          onClick={LikeToggle}
         >
-          <FavoriteFilled className="icon" fill={isLiked ? "var(--color-error-900)" : "transparent"} />
+          <FavoriteFilled
+            className={`icon ${isLike ? "liked" : ""}`}
+            fill={isLike ? "var(--color-error-900)" : "transparent"} />
         </button>
       </div>
       <div className="article-card-XL-content">

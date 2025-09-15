@@ -67,6 +67,12 @@
   transition: all 0.2s ease;
 }
 
+.article-card-XL-img .liked {
+  width: 24px;
+  height: 24px;
+  stroke: none;
+}
+
 .article-card-XL-content {
   /* 오토레이아웃 */
   display: flex;
