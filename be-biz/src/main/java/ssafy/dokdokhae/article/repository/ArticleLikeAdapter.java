@@ -17,7 +17,7 @@ public class ArticleLikeAdapter {
 	private final ArticleLikeRepository articleLikeRepository;
 
 	@Transactional
-	public void createLike(Member member, Article article) {
+	public void likeArticle(Member member, Article article) {
 		articleLikeRepository.findByMemberIdAndArticleId(member.getId(), article.getId())
 			.ifPresent(like -> {
 				throw new BizException(ARTICLE_ALREADY_LIKED);
@@ -25,5 +25,13 @@ public class ArticleLikeAdapter {
 
 		ArticleLike articleLike = new ArticleLike(member, article);
 		articleLikeRepository.save(articleLike);
+	}
+
+	@Transactional
+	public void unlikeArticle(Member member, Article article) {
+		ArticleLike articleLike = articleLikeRepository.findByMemberIdAndArticleId(member.getId(), article.getId())
+			.orElseThrow(() -> new BizException(ARTICLE_LIKE_NOT_FOUND));
+
+		articleLikeRepository.delete(articleLike);
 	}
 }

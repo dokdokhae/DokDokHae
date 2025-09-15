@@ -34,7 +34,8 @@ public enum BizErrorCode implements ErrorCode {
 	 * 기사(C000)
 	 */
 	ARTICLE_NOT_FOUND(NOT_FOUND, "C001", "기사를 찾을 수 없습니다"),
-	ARTICLE_ALREADY_LIKED(CONFLICT, "C002", "이미 '좋아요'를 누른 게시글입니다."),
+	ARTICLE_ALREADY_LIKED(CONFLICT, "C002", "이미 좋아요를 누른 게시글입니다."),
+	ARTICLE_LIKE_NOT_FOUND(NOT_FOUND, "C003", "좋아요를 누르지 않은 게시글입니다."),
 	
 	/**
 	 * ETC(Z000)
