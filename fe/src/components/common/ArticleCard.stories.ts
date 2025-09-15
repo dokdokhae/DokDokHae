@@ -19,34 +19,34 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   args: {
-    id: "test",
+    articleId: 123,
     title: "기본 형태의 제목 영역",
     category: "category",
     publishedAt: "yyyy-mm-dd",
-    source: "source",
-    isLiked: false,
+    author: "source",
+    isLike: false,
   },
 };
 
 export const Liked: Story = {
   args: {
-    id: "test",
+    articleId: 1,
     title: "기본 형태의 제목 영역",
     category: "category",
     publishedAt: "yyyy-mm-dd",
-    source: "source",
-    isLiked: true,
+    author: "source",
+    isLike: true,
   },
 };
 
 export const WithImage: Story = {
   args: {
-    id: "test",
+    articleId: 33,
     title: "기본 형태의 제목 영역",
     category: "category",
     publishedAt: "yyyy-mm-dd",
-    imageUrl: "https://mdn.github.io/shared-assets/images/examples/balloon.jpg",
-    source: "source",
-    isLiked: false,
+    urlToImage: "https://mdn.github.io/shared-assets/images/examples/balloon.jpg",
+    author: "source",
+    isLike: false,
   },
 };

@@ -1,4 +1,4 @@
-.article-card {
+.article-card-XL {
   /* 오토레이아웃 */
   display: flex;
   flex-direction: row;
@@ -18,7 +18,7 @@
   flex-grow: 0;
 }
 
-.article-card-img {
+.article-card-XL-img {
 
   position: relative;
   display: flex;
@@ -43,12 +43,13 @@
   cursor: pointer;
 }
 
-.article-card-img img {
-  width: 100%;
+.article-card-XL-img img {
+  min-width: 100%;
+  min-height: 100%;
   object-fit: cover;
 }
 
-.article-card-img button {
+.article-card-XL-img button {
   position: absolute;
   right: 18px;
   top: 18px;
@@ -57,7 +58,7 @@
   cursor: pointer;
 }
 
-.article-card-img .icon {
+.article-card-XL-img .icon {
   width: 24px;
   height: 24px;
   stroke: #000000;
@@ -66,7 +67,13 @@
   transition: all 0.2s ease;
 }
 
-.article-card-content {
+.article-card-XL-img .liked {
+  width: 24px;
+  height: 24px;
+  stroke: none;
+}
+
+.article-card-XL-content {
   /* 오토레이아웃 */
   display: flex;
   flex-direction: column;
@@ -78,7 +85,7 @@
   width: 640px;
 }
 
-.article-card-info {
+.article-card-XL-info {
   /* 정보 */
 
   /* 오토레이아웃 */
@@ -120,7 +127,7 @@
 
 }
 
-.article-card-title {
+.article-card-XL-title {
   /* 중추제목 */
 
   /* 오토레이아웃 */
@@ -142,13 +149,13 @@
 
 }
 
-.article-card-title .heading {
+.article-card-XL-title .heading {
   max-height: 230px;
   /* width: 100%; */
   overflow: auto;
 }
 
-.article-card-title .summary {
+.article-card-XL-title .summary {
   width: 100%;
   /* 2줄 이상일 때 ... 표시 */
   overflow: hidden;

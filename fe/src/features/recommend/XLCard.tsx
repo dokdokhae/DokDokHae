@@ -1,79 +1,62 @@
 // import { useState } from "react";
 import "./xlCard.css";
 import FavoriteFilled from "../../assets/icons/favorite_24dp_1F1F1F_FILL1_wght400_GRAD0_opsz24.svg?react";
+import type { ArticleProps } from "../../components/common/ArticleCard";
 
-
-export interface ArticleProps {
-  /** 고유 ID */
-  id: string;
-  /** 기사의 제목 */
-  title: string;
-  /** 요약 */
-  summary?: string;
-  /** 카테고리 */
-  category: "category" | "business" | "entertainment" | "general" | "health" | "science" | "sports" | "technology";
-  /** 발행일 */
-  publishedAt: string;
-  /** 신문사 */
-  source: string;
-  /** 대표 이미지 */
-  imageUrl?: string;
-  /** 읽는 데 거리는 시간 (분) */
-  readingTime?: string | number;
-  /** 좋아요 여부 */
-  isLiked: boolean;
-};
 
 
 export const XLCard = ({
-  id,
+  articleId,
   title,
-  summary,
+  description,
   category,
   publishedAt,
-  source,
-  imageUrl,
-  readingTime,
-  isLiked,
+  author,
+  urlToImage,
+  readTime,
+  isLike,
+  isRead
 }: ArticleProps) => {
 
   // const [isLikedState, setIsLikedState] = useState<boolean>(isLiked);
 
-  const toggleLike = () => {
-    // 좋아요 토글 로직 구현
-    // setIsLikedState(!isLikedState);
-    // console.log(`Article ${id} is now ${!isLikedState ? "liked" : "unliked"}`);
+  const LikeToggle = (e: React.MouseEvent<HTMLButtonElement>) => {
+    e.stopPropagation(); // 이미지로 이벤트 전파 차단
+    console.log(`Toggle like for article ${articleId}`);
   }
 
-  const handleNavigate = (id: string) => {
+
+  const handleNavigate = () => {
     // 카드 클릭 시 상세 페이지로 이동하는 로직 구현
-    console.log(`Navigate to article ${id}`);
+    console.log(`Navigate to article ${articleId} ${isRead ? '(읽음)' : ''}`);
   }
 
   return (
-    <div className="article-card">
-      <div className="article-card-img" onClick={() => handleNavigate(id)}>
-        {imageUrl ? <img
-          src={imageUrl}
+    <div className="article-card-XL">
+      <div className="article-card-XL-img" onClick={() => handleNavigate()}>
+        {urlToImage ? <img
+          src={urlToImage}
           alt={`${title} image`} />
           : <img src="/src/assets/images/Logo_pic.png" alt="no image" />}
         <button
           type="button"
-          onClick={toggleLike}
+          onClick={LikeToggle}
         >
-          <FavoriteFilled className="icon" fill={isLiked ? "var(--color-error-900)" : "transparent"} />
+          <FavoriteFilled
+            className={`icon ${isLike ? "liked" : ""}`}
+            fill={isLike ? "var(--color-error-900)" : "transparent"} />
         </button>
       </div>
-      <div className="article-card-content">
-        <div className="article-card-info">
+      <div className="article-card-XL-content">
+        <div className="article-card-XL-info">
           <p className="category">{category}</p>
           <p>{publishedAt}</p>
-          <p>{source}</p>
-          {readingTime && <p>{`${readingTime} min read`}</p>}
+          <p>{author}</p>
+          {readTime && <p>{`${readTime} min read`}</p>}
         </div>
-        <div className="article-card-title">
+        <div className="article-card-XL-title">
           <h2 className="heading">{title}</h2>
-          <p className="summary">{summary}</p>
+          <p className="summary">{description}</p>
         </div>
       </div>
     </div>
