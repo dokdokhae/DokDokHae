@@ -1,6 +1,5 @@
-import React from 'react';
+// import React from 'react';
 
-// App 컴포넌트입니다.
 function App() {
   return (
     <div>

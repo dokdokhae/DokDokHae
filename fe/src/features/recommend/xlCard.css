@@ -1,0 +1,167 @@
+.article-card-XL {
+  /* 오토레이아웃 */
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  padding: 0px;
+
+  width: 1280px;
+  height: 426px;
+
+  /* overflow: hidden; */
+
+  background: #FFFFFF;
+
+  /* 내부 오토레이아웃 */
+  flex: none;
+  order: 0;
+  flex-grow: 0;
+}
+
+.article-card-XL-img {
+
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  /* 중추이미지 */
+
+  width: 640px;
+  height: 100%;
+
+  border-radius: 12px;
+  box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.1);
+
+  /* 내부 오토레이아웃 */
+  flex: none;
+  order: 0;
+  flex-grow: 0;
+
+  overflow: hidden;
+
+  cursor: pointer;
+}
+
+.article-card-XL-img img {
+  min-width: 100%;
+  min-height: 100%;
+  object-fit: cover;
+}
+
+.article-card-XL-img button {
+  position: absolute;
+  right: 18px;
+  top: 18px;
+  border: 0;
+  background-color: transparent;
+  cursor: pointer;
+}
+
+.article-card-XL-img .icon {
+  width: 24px;
+  height: 24px;
+  stroke: #000000;
+  /* 겉 선은 검정색 */
+  stroke-width: 60;
+  transition: all 0.2s ease;
+}
+
+.article-card-XL-img .liked {
+  width: 24px;
+  height: 24px;
+  stroke: none;
+}
+
+.article-card-XL-content {
+  /* 오토레이아웃 */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 50px;
+  gap: 20px;
+
+  width: 640px;
+}
+
+.article-card-XL-info {
+  /* 정보 */
+
+  /* 오토레이아웃 */
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 0px;
+  gap: 10px;
+
+  max-width: 100%;
+  height: 33px;
+
+
+  /* 내부 오토레이아웃 */
+  flex: none;
+  order: -1;
+  flex-grow: 0;
+
+}
+
+.category {
+  /* Tag */
+
+  /* 오토레이아웃 */
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 0 10px;
+
+  width: auto;
+  height: 100%;
+
+  background: #EEEEEE;
+
+  /* 내부 오토레이아웃 */
+  flex: none;
+  order: -1;
+  flex-grow: 0;
+
+}
+
+.article-card-XL-title {
+  /* 중추제목 */
+
+  /* 오토레이아웃 */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 0px;
+  gap: 10px;
+
+  width: 100%;
+
+  cursor: pointer;
+
+  /* 내부 오토레이아웃 */
+  flex: none;
+  order: 1;
+  flex-grow: 0;
+
+}
+
+.article-card-XL-title .heading {
+  max-height: 230px;
+  /* width: 100%; */
+  overflow: auto;
+}
+
+.article-card-XL-title .summary {
+  width: 100%;
+  /* 2줄 이상일 때 ... 표시 */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  /* 줄 높이와 폰트 크기에 따라 height 조정 가능 */
+}

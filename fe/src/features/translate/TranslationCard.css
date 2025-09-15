@@ -1,0 +1,148 @@
+/* ===== 카드 ===== */
+.tc-card {
+  width: 620px;
+  background-color: var(--color-neutral-light-300);
+  border: 1px solid var(--color-neutral-light-500);
+  border-radius: 12px;
+  padding: 28px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  margin-bottom: 16px;
+}
+.tc-card:last-child { margin-bottom: 0; }
+
+/* ===== 헤더 ===== */
+.tc-header {
+  display: flex; align-items: center; gap: 8px; margin-bottom: 16px;
+}
+.tc-label {
+  font-size: var(--font-size-h4);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-neutral-dark-900);
+  line-height: 1;
+}
+.tc-header-right { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+
+/* ===== 정보 버튼 ===== */
+.tc-info-btn {
+  width: 20px; height: 20px; border: none; background: none; cursor: pointer; padding: 0;
+  display: flex; align-items: center; justify-content: center; border-radius: 50%;
+}
+.tc-info-icon { width: 16px; height: 16px; fill: var(--color-neutral-dark-600); }
+.tc-info-btn:hover .tc-info-icon { fill: var(--color-neutral-dark-900); }
+
+/* ===== 북마크 ===== */
+.tc-bookmark {
+  width: 28px; height: 28px; border: none; background: none; cursor: pointer; padding: 0;
+  display: flex; align-items: center; justify-content: center; transition: all .2s; border-radius: 4px;
+}
+.tc-bookmark__icon { width: 20px; height: 20px; stroke: var(--color-neutral-dark-900); stroke-width: 60; fill: transparent; transition: all .2s; }
+.tc-bookmark.is-active .tc-bookmark__icon,
+.tc-bookmark__icon.is-active { stroke: var(--color-neutral-dark-900); fill: var(--color-primary-900); }
+
+/* ===== 원문 ===== */
+.tc-original { margin-bottom: 16px; }
+.tc-original-container { 
+  position: relative; 
+}
+.tc-original-container--analyzed { 
+  padding: 20px 0px 0px 0px; 
+}
+.tc-original-text {
+  font-size: var(--font-size-p1);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-neutral-dark-900);
+  line-height: 1.75;
+  word-break: break-word;
+  margin: 0;
+  position: relative;
+  z-index: 1;
+}
+
+/* ===== 괄호(경계) 문자 ===== */
+.tc-boundary {
+  color: var(--color-neutral-dark-700);
+  font-weight: var(--font-weight-medium);
+  padding: 0 2px;
+}
+
+/* ===== 문법 하이라이트 공통 ===== */
+.tc-grammar {
+  position: relative;
+  margin: 10px 0px;
+  border-radius: 3px;
+  font-weight: var(--font-weight-semibold);
+  transition: all .2s ease;
+  display: inline-flex;
+  align-items: center;
+  line-height: 1.75;
+}
+.tc-grammar__text { position: relative; z-index: 1; }
+
+/* 라벨 뱃지(항상 보임) */
+.tc-grammar__badge {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: -18px;
+  font-size: 10px;
+  line-height: 1;
+  padding: 2px 4px;
+  border-radius: 3px;
+  white-space: nowrap;
+  background: var(--color-neutral-dark-800);
+  color: #fff;
+  z-index: 2;
+}
+/* 타입별 색상 */
+.tc-grammar--subject {
+  background-color: rgba(59,130,246,.15);
+  border-bottom: 2px solid var(--color-primary-600);
+  color: var(--color-primary-800);
+}
+.tc-grammar--verb {
+  background-color: rgba(239,68,68,.15);
+  border-bottom: 2px solid var(--color-error-600);
+  color: var(--color-error-800);
+}
+.tc-grammar--object {
+  background-color: rgba(34,197,94,.15);
+  border-bottom: 2px solid var(--color-success-600);
+  color: var(--color-success-800);
+}
+.tc-grammar--complement {
+  background-color: rgba(251,191,36,.15);
+  border-bottom: 2px solid #f59e0b;
+  color: #d97706;
+}
+.tc-grammar--adverbial {
+  background-color: rgba(14,165,233,.15);
+  border-bottom: 2px solid #0ea5e9;
+  color: #0284c7;
+}
+.tc-grammar--modifier {
+  background-color: rgba(168,85,247,.15);
+  border-bottom: 2px solid #a855f7;
+  color: #7c3aed;
+}
+
+/* ===== 수식 화살표 ===== */
+.tc-modifier-arrow { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; }
+.tc-arrow-path {
+  stroke: var(--color-neutral-dark-600);
+  stroke-width: 2;
+  fill: none;
+  stroke-dasharray: 5,3;
+  opacity: .85;
+}
+.tc-modifier-arrow marker polygon { fill: var(--color-neutral-dark-600); }
+/* ===== 입력 ===== */
+.tc-input-container { position: relative; }
+.tc-input {
+  width: 100%; min-height: 60px; padding: 16px 20px; background: #fff;
+  border: 2px solid var(--color-neutral-light-400); border-radius: 8px;
+  font-size: var(--font-size-p1); color: var(--color-neutral-dark-800);
+  line-height: 1.5; resize: vertical; transition: border-color .2s; font-family: inherit; box-sizing: border-box;
+}
+.tc-input::placeholder { color: var(--color-neutral-dark-500); }
+.tc-input:hover { border-color: var(--color-neutral-dark-400); }
+.tc-input-counter { position: absolute; right: 0; font-size: var(--font-size-p2); font-weight: var(--font-weight-medium); color: var(--color-neutral-dark-600); }

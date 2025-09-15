@@ -1,0 +1,69 @@
+.dropdown-container {
+    position: relative;
+    display: inline-block;
+    width: 83px;
+    height: 30px;
+}
+
+.dropdown-button {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    background: #ffffff;
+    border: 1px solid #e4e4e4;
+    border-radius: 6px;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.dropdown-button.open {
+    border-radius: 6px 6px 0px 0px;
+    border-bottom: 0;
+}
+
+.dropdown-button:hover {
+    background-color: var(--color-neutral-light-400);
+    cursor: pointer;
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: #ffffff;
+    border: 1px solid #e4e4e4;
+    border-top: 0;
+    border-radius: 0px 0px 6px 6px;
+    display: none;
+    z-index: 1;
+    width: 81px;
+    max-height: 200px;
+    overflow-y: auto;
+
+    /* 애니메이션 관련 */
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: max-height 0.25s ease, opacity 0.25s ease;
+
+}
+
+.dropdown-menu.open {
+    display: block;
+    opacity: 1;
+    max-height: 200px;
+    /* 필요에 따라 조정 */
+}
+
+.dropdown-item {
+    display: flex;
+    height: 30px;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.dropdown-item:hover {
+
+    background-color: var(--color-neutral-light-400);
+}

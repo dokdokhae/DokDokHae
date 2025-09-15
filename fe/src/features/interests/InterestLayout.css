@@ -1,0 +1,56 @@
+.interest-layout {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.interest-layout__container {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 20px 0;
+}
+
+.interest-layout__scroll {
+  display: flex;
+  gap: 16px;
+  min-width: max-content;
+  padding: 0 10px;
+}
+
+/* 스크롤바 스타일링 */
+.interest-layout__container::-webkit-scrollbar {
+  height: 8px;
+}
+
+.interest-layout__container::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+.interest-layout__container::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 4px;
+}
+
+.interest-layout__container::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+/* 반응형 디자인 */
+@media (max-width: 1280px) {
+  .interest-layout {
+    padding: 0 16px;
+  }
+}
+
+@media (max-width: 768px) {
+  .interest-layout {
+    padding: 0 12px;
+  }
+  
+  .interest-layout__scroll {
+    gap: 12px;
+  }
+}
