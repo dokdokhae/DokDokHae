@@ -16,7 +16,7 @@ import lombok.NoArgsConstructor;
 import ssafy.dokdokhae.common.domain.BaseEntity;
 
 @Entity
-@Table(name = "member")
+@Table(name = "MEMBER")
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
