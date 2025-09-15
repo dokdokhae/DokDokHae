@@ -31,12 +31,12 @@ export const Selected: Story = {
   args: {
     title: '기술',
     description: "IT / AI / 기계",
-    category: 'technology',
+    category: 'science-tech',
     selected: true,
   },
 };
 
-// 7개 관심사 카테고리
+// 8개 관심사 카테고리
 export const Business: Story = {
   args: {
     title: '경제',
@@ -46,38 +46,38 @@ export const Business: Story = {
   },
 };
 
-export const Entertainment: Story = {
+export const Culture: Story = {
   args: {
     title: '연예',
     description: "드라마 / 음악 / 영화",
-    category: 'entertainment',
+    category: 'culture',
     selected: false,
   },
 };
 
-export const General: Story = {
+export const Politics: Story = {
   args: {
-    title: '시사',
+    title: '정치',
     description: "정치 / 사건 / 사회 이슈",
-    category: 'general',
+    category: 'politics',
     selected: false,
   },
 };
 
-export const Health: Story = {
+export const Lifestyle: Story = {
   args: {
-    title: '건강',
-    description: "질병 / 감염병 / 헬스케어",
-    category: 'health',
+    title: '라이프스타일',
+    description: "건강 / 여행 / 패션",
+    category: 'lifestyle',
     selected: false,
   },
 };
 
-export const Science: Story = {
+export const ScienceTech: Story = {
   args: {
-    title: '과학',
+    title: '과학기술',
     description: "수학 / 화학 / 지구과학",
-    category: 'science',
+    category: 'science-tech',
     selected: false,
   },
 };
@@ -91,11 +91,20 @@ export const Sports: Story = {
   },
 };
 
-export const Technology: Story = {
+export const Society: Story = {
   args: {
-    title: '기술',
-    description: "IT / AI / 기계",
-    category: 'technology',
+    title: '사회',
+    description: "사회 이슈 / 복지 / 교육",
+    category: 'society',
+    selected: false,
+  },
+};
+
+export const Opinion: Story = {
+  args: {
+    title: '의견',
+    description: "칼럼 / 사설 / 논평",
+    category: 'opinion',
     selected: false,
   },
 };
