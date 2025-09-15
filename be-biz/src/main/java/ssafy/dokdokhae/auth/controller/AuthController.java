@@ -1,6 +1,5 @@
 package ssafy.dokdokhae.auth.controller;
 
-import java.security.Principal;
 import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Value;
@@ -21,7 +20,7 @@ import ssafy.dokdokhae.member.domain.Member;
 
 @RestController
 @RequiredArgsConstructor
-@RequestMapping("/api/v1/auth")
+@RequestMapping("/api/v1/biz/auth")
 public class AuthController implements AuthControllerDocs {
 	private static final String REFRESH_COOKIE_KEY_PROPERTY = "${JWT.REFRESH-COOKIE-KEY}";
 	private static final String PREFIX = "Bearer ";

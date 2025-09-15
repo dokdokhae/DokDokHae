@@ -41,6 +41,6 @@ public class GlobalExceptionHandler {
 	public ResponseEntity<ApiErrorResponse> handleException(Exception ex) {
 		log.error("[{}] {}", ex.getClass().getName(), ex.getMessage());
 		return ResponseEntity.status(INTERNAL_SERVER_ERROR)
-			.body(ApiErrorResponse.of(UNDEFINED_ERROR, ex.getMessage()));
+			.body(ApiErrorResponse.of(UNDEFINED_ERROR));
 	}
 }

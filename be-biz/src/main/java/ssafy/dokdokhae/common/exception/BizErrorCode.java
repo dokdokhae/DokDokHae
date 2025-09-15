@@ -28,7 +28,13 @@ public enum BizErrorCode implements ErrorCode {
 	 * 회원(B000)
 	 */
 	MEMBER_NOT_FOUND(NOT_FOUND, "B001", "회원을 찾을 수 없습니다."),
-	
+
+
+	/**
+	 * 기사(C000)
+	 */
+	ARTICLE_NOT_FOUND(NOT_FOUND, "C001", "기사를 찾을 수 없습니다"),
+	ARTICLE_ALREADY_LIKED(CONFLICT, "C002", "이미 '좋아요'를 누른 게시글입니다."),
 	
 	/**
 	 * ETC(Z000)

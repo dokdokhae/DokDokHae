@@ -1,0 +1,29 @@
+package ssafy.dokdokhae.article.repository;
+
+import static ssafy.dokdokhae.common.exception.BizErrorCode.*;
+
+import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
+
+import lombok.RequiredArgsConstructor;
+import ssafy.dokdokhae.article.domain.Article;
+import ssafy.dokdokhae.article.domain.ArticleLike;
+import ssafy.dokdokhae.common.exception.BizException;
+import ssafy.dokdokhae.member.domain.Member;
+
+@Repository
+@RequiredArgsConstructor
+public class ArticleLikeAdapter {
+	private final ArticleLikeRepository articleLikeRepository;
+
+	@Transactional
+	public void createLike(Member member, Article article) {
+		articleLikeRepository.findByMemberIdAndArticleId(member.getId(), article.getId())
+			.ifPresent(like -> {
+				throw new BizException(ARTICLE_ALREADY_LIKED);
+			});
+
+		ArticleLike articleLike = new ArticleLike(member, article);
+		articleLikeRepository.save(articleLike);
+	}
+}
