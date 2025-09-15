@@ -136,7 +136,7 @@ const articleList: ArticleProps[] = [
     },
 ];
 
-const LikeListPage = () => {
+const RecommendPage = () => {
 
     return (
         <div
@@ -169,4 +169,4 @@ const LikeListPage = () => {
     )
 }
 
-export default LikeListPage;
+export default RecommendPage;
