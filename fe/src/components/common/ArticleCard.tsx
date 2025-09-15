@@ -13,8 +13,8 @@ export interface ArticleProps {
   category: "category" | "Politics" | "Business" | "Science & Tech" | "Culture" | "Sports" | "Lifestyle" | "Society" | "Opinion";
   /** 발행일 */
   publishedAt: string;
-  /** 신문사 */
-  author: string;
+  // /** 신문사 */
+  // author: string;
   /** 원문 url */
   url?: string;
   /** 대표 이미지 */
@@ -33,7 +33,7 @@ export const ArticleCard = ({
   title,
   category,
   publishedAt,
-  author,
+  // author,
   urlToImage,
   readTime,
   isLike,
@@ -72,7 +72,7 @@ export const ArticleCard = ({
         <div className="article-card-info">
           <p className="category">{category}</p>
           <p>{publishedAt}</p>
-          <p>{author}</p>
+          {/* <p>{author}</p> */}
           {readTime && <p><TimeIcon className="icon" />{`${readTime} min`}</p>}
         </div>
         <div className="article-card-title">
