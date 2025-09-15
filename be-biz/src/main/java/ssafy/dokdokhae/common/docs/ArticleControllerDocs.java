@@ -1,0 +1,16 @@
+package ssafy.dokdokhae.common.docs;
+
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import ssafy.dokdokhae.common.response.ApiSuccessResponse;
+import ssafy.dokdokhae.member.domain.Member;
+
+@Tag(name = "Article API", description = "뉴스 기사 관련 API")
+public interface ArticleControllerDocs {
+
+	@Operation(summary = "뉴스 기사 좋아요", description = "사용자가 특정 뉴스 기사에 좋아요를 누릅니다.")
+	ApiSuccessResponse<Void> likeArticle(Member member, String articleId);
+
+	@Operation(summary = "뉴스 기사 좋아요 취소", description = "사용자가 눌렀던 좋아요를 취소합니다.")
+	ApiSuccessResponse<Void> unlikeArticle(Member member, String articleId);
+}

@@ -16,6 +16,11 @@ public class ArticleLikeService {
 
 	public void likeArticle(Member member, String articleId) {
 		Article article = articleAdapter.findById(articleId);
-		articleLikeAdapter.createLike(member, article);
+		articleLikeAdapter.likeArticle(member, article);
+	}
+
+	public void unlikeArticle(Member member, String articleId) {
+		Article article = articleAdapter.findById(articleId);
+		articleLikeAdapter.unlikeArticle(member, article);
 	}
 }
