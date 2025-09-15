@@ -1,5 +1,4 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { fn } from 'storybook/test';
 
 import { Category } from './Category';
 
@@ -13,7 +12,7 @@ const meta = {
     argTypes: {
         state: { control: 'radio', options: ['activated', 'deactivated', 'selected'] },
     },
-    args: { onClick: fn() },
+    args: {},
 }   satisfies Meta<typeof Category>;
 
 export default meta;

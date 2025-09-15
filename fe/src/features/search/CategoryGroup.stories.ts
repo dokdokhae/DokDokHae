@@ -18,8 +18,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
     args: {
-        title: "Category",
-        categories: [
+        categoryStates: [
             { item: "Politics", state: "selected" },
             { item: "Business", state: "selected" },
             { item: "Science & Tech", state: "activated" },
@@ -28,6 +27,10 @@ export const Default: Story = {
             { item: "Lifestyle", state: "activated" },
             { item: "Society", state: "activated" },
             { item: "Opinion", state: "deactivated" },
-        ]
+        ],
+        onSelect: (item: string) => { 
+            // You can add custom logic here if needed
+            console.log(`Selected category: ${item}`);
+        }
     }
 };
