@@ -1,6 +1,11 @@
 import React, { useState } from 'react';
 import './TranslationCard.css';
-import BookmarkIcon from '../../assets/icons/bookmark_fill.svg?react';
+import type { NewsToken } from './news';
+import { NewsVoca } from './NewsVoca';
+import { AnalyzedText } from './AnalyzedText';
+import { ModifierArrows } from './ModifierArrows';
+import { TranslationInput } from './TranslationInput';
+import { CardHeader } from './CardHeader';
 
 /** 문장 내 문법 요소 정의 */
 export interface GrammarAnalysis {
@@ -45,6 +50,7 @@ export interface TranslationCardProps {
   isBookmarked?: boolean;
   maxCharCount?: number;
   grammarAnalysis?: GrammarAnalysis[];
+  tokens?: NewsToken[];
   onToggleBookmark?: () => void;
   onTranslationChange?: (text: string) => void;
   onHintClick?: () => void;
@@ -60,6 +66,7 @@ export const TranslationCard: React.FC<TranslationCardProps> = ({
   isBookmarked = false,
   maxCharCount = 200,
   grammarAnalysis = [],
+  tokens = [],
   onToggleBookmark,
   onTranslationChange,
   onHintClick,
@@ -67,63 +74,40 @@ export const TranslationCard: React.FC<TranslationCardProps> = ({
 }) => {
   const [inputValue, setInputValue] = useState(translatedText);
   const [showHint, setShowHint] = useState(false);
+  const [vocaPopover, setVocaPopover] = useState<{
+    top: number;
+    left: number;
+    token: NewsToken;
+  } | null>(null);
 
-  // ===== 화살표 위치 재계산 =====
+  // TODO: 실제 스크랩된 단어 목록은 외부 상태(e.g., Recoil, Redux)로 관리해야 합니다.
+  const [scrappedWords, setScrappedWords] = useState<Set<string>>(new Set());
+
+  // 디버깅: tokens 확인
   React.useEffect(() => {
-    if (!showHint) return;
+    console.log('TranslationCard tokens:', tokens);
+    console.log('TranslationCard originalText:', originalText);
+  }, [tokens, originalText]);
 
-    const updateArrowPositions = () => {
-      const modifierConnections = grammarAnalysis
-        .map((analysis, index) => ({ ...analysis, index }))
-        .filter((a) => a.type === 'modifier' && a.modifies !== undefined);
-
-      modifierConnections.forEach((modifier) => {
-        const modifierElement = document.getElementById(
-          `grammar-element-${modifier.index}`
-        );
-        const targetElement = document.getElementById(
-          `grammar-element-${modifier.modifies}`
-        );
-        const arrowPath = document.querySelector(
-          `[data-modifier="${modifier.index}"][data-target="${modifier.modifies}"]`
-        ) as SVGPathElement | null;
-
-        if (modifierElement && targetElement && arrowPath) {
-          const containerRect =
-            modifierElement.closest('.tc-original-container')?.getBoundingClientRect();
-          const modifierRect = modifierElement.getBoundingClientRect();
-          const targetRect = targetElement.getBoundingClientRect();
-
-          if (containerRect) {
-            // 컨테이너 기준 상대 좌표
-            const modifierX =
-              modifierRect.left - containerRect.left + modifierRect.width / 2;
-            const modifierY = modifierRect.top - containerRect.top - 8;
-            const targetX = targetRect.left - containerRect.left + targetRect.width / 2;
-            const targetY = targetRect.top - containerRect.top - 8;
-
-            // 단순한 2차 베지어
-            const controlY = Math.min(modifierY, targetY) - 20;
-            const pathData = `M ${modifierX} ${modifierY} Q ${(modifierX + targetX) / 2} ${controlY} ${targetX} ${targetY}`;
-
-            arrowPath.setAttribute('d', pathData);
-          }
-        }
-      });
+  // ===== 팝업 외부 클릭 시 닫기 =====
+  React.useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      const popoverElement = document.querySelector('.news-voca');
+      // 팝업이 열려 있고, 클릭된 영역이 팝업 외부일 때 닫기
+      if (vocaPopover && popoverElement && !popoverElement.contains(event.target as Node)) {
+        setVocaPopover(null);
+      }
     };
 
-    // 초기 위치 설정 + 리사이즈 대응
-    setTimeout(updateArrowPositions, 80);
-    window.addEventListener('resize', updateArrowPositions);
-    return () => window.removeEventListener('resize', updateArrowPositions);
-  }, [showHint, grammarAnalysis]);
+    document.addEventListener('click', handleClickOutside);
+    return () => {
+      document.removeEventListener('click', handleClickOutside);
+    };
+  }, [vocaPopover]);
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
-    const newValue = e.target.value;
-    if (newValue.length <= maxCharCount) {
-      setInputValue(newValue);
-      onTranslationChange?.(newValue);
-    }
+  const handleTranslationChange = (text: string) => {
+    setInputValue(text);
+    onTranslationChange?.(text);
   };
 
   const handleHintClick = () => {
@@ -131,245 +115,112 @@ export const TranslationCard: React.FC<TranslationCardProps> = ({
     onHintClick?.();
   };
 
-  const getLabel = () => (type === 'title' ? 'Title' : `Sentence ${sentenceNumber || 'n'}`);
-  const currentCharCount = inputValue.length;
+  const handleTokenClick = (
+    token: NewsToken,
+    event: React.MouseEvent<HTMLSpanElement>,
+  ) => {
+    event.stopPropagation(); // 이벤트 버블링 중단
 
-  // ===== 그룹(관계절 등) 범위 계산 =====
-  const computeGroups = React.useCallback(() => {
-    const groups: Record<
-      string,
-      { start: number; end: number }
-    > = {};
+    // 이미 같은 토큰 팝업이 열려있으면 닫기
+    if (vocaPopover?.token === token) {
+      setVocaPopover(null);
+      return;
+    }
 
-    grammarAnalysis.forEach((a) => {
-      if (!a.groupId) return;
-      if (!groups[a.groupId]) {
-        groups[a.groupId] = { start: a.start, end: a.end };
+    const rect = event.currentTarget.getBoundingClientRect();
+    // 기준 컨테이너를 .tc-card로 변경
+    const containerRect = event.currentTarget.closest('.tc-card')
+      ?.getBoundingClientRect();
+
+    if (containerRect) {
+      // 팝업 크기 고려하여 위치 계산
+      const popupWidth = 320;
+      const popupHeight = 200; // 대략적인 높이
+      
+      // 기본 위치: 토큰 아래쪽
+      let top = rect.bottom - containerRect.top + 8;
+      let left = rect.left - containerRect.left + rect.width / 2 - popupWidth / 2;
+      
+      // 컨테이너 경계 체크 및 조정
+      if (top + popupHeight > containerRect.height) {
+        // 아래쪽 공간이 부족하면 위쪽에 표시
+        top = rect.top - containerRect.top - popupHeight - 8;
+      }
+      
+      if (left < 0) {
+        left = 8;
+      } else if (left + popupWidth > containerRect.width) {
+        left = containerRect.width - popupWidth - 8;
+      }
+
+      setVocaPopover({
+        top,
+        left,
+        token,
+      });
+    }
+  };
+
+  const handleScrapWord = (token: NewsToken) => {
+    // TODO: 실제 단어 스크랩 API 호출 로직으로 대체해야 합니다.
+    console.log('Scrapping word:', token.lemma);
+    setScrappedWords((prev) => {
+      const newSet = new Set(prev);
+      if (newSet.has(token.lemma)) {
+        newSet.delete(token.lemma);
       } else {
-        groups[a.groupId].start = Math.min(groups[a.groupId].start, a.start);
-        groups[a.groupId].end = Math.max(groups[a.groupId].end, a.end);
+        newSet.add(token.lemma);
       }
+      return newSet;
     });
-
-    return groups;
-  }, [grammarAnalysis]);
-
-  // ===== 원문에 하이라이트 + 괄호 출력 =====
-  const renderAnalyzedText = () => {
-    if (!showHint || grammarAnalysis.length === 0) {
-      return <span>{originalText}</span>;
-    }
-
-    const groups = computeGroups();
-    const parts: React.ReactElement[] = [];
-    let cursor = 0;
-
-    // 위치 기준 정렬
-    const items = [...grammarAnalysis]
-      .map((a, i) => ({ ...a, index: i }))
-      .sort((a, b) => a.start - b.start);
-
-    // 그룹 경계들을 미리 표기: groupId로 묶인 범위에 bracket 출력
-    const groupBoundaries: { pos: number; type: 'open' | 'close' }[] = [];
-    Object.values(groups).forEach(({ start, end }) => {
-      groupBoundaries.push({ pos: start, type: 'open' });
-      groupBoundaries.push({ pos: end, type: 'close' });
-    });
-
-    // 단일 요소의 boundary(전치사구 등)도 경계로 추가
-    const singleBoundaries: { pos: number; type: 'open' | 'close'; style: 'paren' | 'bracket' }[] = [];
-    items.forEach((it) => {
-      if (it.boundary) {
-        singleBoundaries.push({ pos: it.start, type: 'open', style: it.boundary });
-        singleBoundaries.push({ pos: it.end, type: 'close', style: it.boundary });
-      }
-    });
-
-    // 특정 위치에 출력할 괄호 모음 생성
-    const opensAt: Record<number, string[]> = {};
-    const closesAt: Record<number, string[]> = {};
-    groupBoundaries.forEach((b) => {
-      const ch = b.type === 'open' ? '[' : ']';
-      (b.type === 'open' ? opensAt : closesAt)[b.pos] = [
-        ...((b.type === 'open' ? opensAt : closesAt)[b.pos] || []),
-        ch,
-      ];
-    });
-    singleBoundaries.forEach((b) => {
-      const ch = b.style === 'paren' ? (b.type === 'open' ? '(' : ')') : (b.type === 'open' ? '[' : ']');
-      (b.type === 'open' ? opensAt : closesAt)[b.pos] = [
-        ...((b.type === 'open' ? opensAt : closesAt)[b.pos] || []),
-        ch,
-      ];
-    });
-
-    const pushPlain = (to: number) => {
-      if (cursor < to) {
-        parts.push(<span key={`plain-${cursor}`}>{originalText.slice(cursor, to)}</span>);
-        cursor = to;
-      }
-    };
-
-    items.forEach((it) => {
-      // 앞쪽 일반 텍스트 및 앞 괄호
-      pushPlain(it.start);
-
-      // 열리는 괄호들 출력
-      (opensAt[it.start] || []).forEach((ch, idx) => {
-        parts.push(
-          <span key={`open-${it.start}-${idx}`} className="tc-boundary">
-            {ch}
-          </span>
-        );
-      });
-
-      // 해당 문법 덩어리
-      const text = originalText.slice(it.start, it.end);
-      parts.push(
-        <span
-          key={`grammar-${it.index}`}
-          id={`grammar-element-${it.index}`}
-          className={`tc-grammar tc-grammar--${it.type}`}
-          data-index={it.index}
-        >
-          <span className="tc-grammar__text">{text}</span>
-          {it.badge !== 'none' && (
-            <span
-              className={`tc-grammar__badge ${
-                it.badge === 'above' ? 'tc-grammar__badge--above' : 'tc-grammar__badge--below'
-              }`}
-            >
-              {it.label}
-            </span>
-          )}
-        </span>
-      );
-
-      // 뒤 괄호들 출력
-      (closesAt[it.end] || []).forEach((ch, idx) => {
-        parts.push(
-          <span key={`close-${it.end}-${idx}`} className="tc-boundary">
-            {ch}
-          </span>
-        );
-      });
-
-      cursor = it.end;
-    });
-
-    // 잔여 텍스트
-    if (cursor < originalText.length) {
-      parts.push(<span key="plain-tail">{originalText.slice(cursor)}</span>);
-    }
-
-    return <>{parts}</>;
   };
 
-  // ===== 수식 관계 화살표 =====
-  const renderModifierArrows = () => {
-    if (!showHint || grammarAnalysis.length === 0) return null;
-
-    const modifierConnections = grammarAnalysis
-      .map((analysis, index) => ({ ...analysis, index }))
-      .filter((a) => a.type === 'modifier' && a.modifies !== undefined);
-
-    return modifierConnections.map((modifier, connectionIndex) => (
-      <svg
-        key={`arrow-${connectionIndex}`}
-        className="tc-modifier-arrow"
-        style={{
-          position: 'absolute',
-          top: 0,
-          left: 0,
-          width: '100%',
-          height: '100%',
-          pointerEvents: 'none',
-          zIndex: 5,
-        }}
-      >
-        <defs>
-          <marker
-            id={`arrowhead-${connectionIndex}`}
-            markerWidth="10"
-            markerHeight="7"
-            refX="9"
-            refY="3.5"
-            orient="auto"
-          >
-            <polygon points="0 0, 10 3.5, 0 7" />
-          </marker>
-        </defs>
-        <path
-          className="tc-arrow-path"
-          data-modifier={modifier.index}
-          data-target={modifier.modifies}
-          markerEnd={`url(#arrowhead-${connectionIndex})`}
-        />
-      </svg>
-    ));
-  };
 
   return (
     <div className="tc-card">
-      <div className="tc-header">
-        <span className="tc-label">{getLabel()}</span>
-
-        <button
-          type="button"
-          className={`tc-info-btn ${showHint ? 'tc-info-btn--active' : ''}`}
-          onClick={handleHintClick}
-          aria-label={`${type} 문법 힌트`}
-          title={showHint ? '문법 힌트 숨기기' : '문법 힌트 보기'}
-        >
-          <svg
-            className="tc-info-icon"
-            xmlns="http://www.w3.org/2000/svg"
-            height="16px"
-            viewBox="0 -960 960 960"
-            width="16px"
-          >
-            <path d="M440-280h80v-240h-80v240Zm40-320q17 0 28.5-11.5T520-640q0-17-11.5-28.5T480-680q-17 0-28.5 11.5T440-640q0 17 11.5 28.5T480-600Zm0 520q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Z" />
-          </svg>
-        </button>
-
-        <div className="tc-header-right">
-          <button
-            type="button"
-            className={`tc-bookmark ${isBookmarked ? 'is-active' : ''}`}
-            onClick={onToggleBookmark}
-            aria-pressed={isBookmarked}
-            aria-label={isBookmarked ? '북마크 제거' : '북마크 추가'}
-            title="북마크"
-          >
-            <BookmarkIcon className="tc-bookmark__icon" />
-          </button>
-        </div>
-      </div>
+      <CardHeader
+        type={type}
+        sentenceNumber={sentenceNumber}
+        isBookmarked={isBookmarked}
+        showHint={showHint}
+        onToggleBookmark={onToggleBookmark}
+        onHintClick={handleHintClick}
+      />
 
       {/* 원문 */}
       <div className="tc-original">
-        <div
-          className={`tc-original-container ${
-            showHint ? 'tc-original-container--analyzed' : ''
-          }`}
-        >
-          <p className="tc-original-text">{renderAnalyzedText()}</p>
-          {renderModifierArrows()}
-        </div>
+        <AnalyzedText
+          originalText={originalText}
+          tokens={tokens}
+          grammarAnalysis={grammarAnalysis}
+          showHint={showHint}
+          onTokenClick={handleTokenClick}
+        />
+        <ModifierArrows
+          grammarAnalysis={grammarAnalysis}
+          showHint={showHint}
+        />
       </div>
 
-      {/* 번역 입력 */}
-      <div className="tc-input-container">
-        <textarea
-          className="tc-input"
-          value={inputValue}
-          onChange={handleInputChange}
-          placeholder={placeholder}
-          maxLength={maxCharCount}
-          rows={3}
+      {/* 단어 모달창 - 카드 레벨에서 렌더링 */}
+      {vocaPopover && (
+        <NewsVoca
+          top={vocaPopover.top}
+          left={vocaPopover.left}
+          token={vocaPopover.token}
+          isScrapped={scrappedWords.has(vocaPopover.token.lemma)}
+          onScrap={() => handleScrapWord(vocaPopover.token)}
+          onClose={() => setVocaPopover(null)}
         />
-        <div className="tc-input-counter">{currentCharCount}/{maxCharCount}</div>
-      </div>
+      )}
+
+      {/* 번역 입력 */}
+      <TranslationInput
+        value={inputValue}
+        placeholder={placeholder}
+        maxCharCount={maxCharCount}
+        onChange={handleTranslationChange}
+      />
     </div>
   );
 };
