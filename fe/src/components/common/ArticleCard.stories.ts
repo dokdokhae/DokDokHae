@@ -23,7 +23,6 @@ export const Default: Story = {
     title: "기본 형태의 제목 영역",
     category: "category",
     publishedAt: "yyyy-mm-dd",
-    author: "source",
     isLike: false,
   },
 };
@@ -34,7 +33,6 @@ export const Liked: Story = {
     title: "기본 형태의 제목 영역",
     category: "category",
     publishedAt: "yyyy-mm-dd",
-    author: "source",
     isLike: true,
   },
 };
@@ -46,7 +44,6 @@ export const WithImage: Story = {
     category: "category",
     publishedAt: "yyyy-mm-dd",
     urlToImage: "https://mdn.github.io/shared-assets/images/examples/balloon.jpg",
-    author: "source",
     isLike: false,
   },
 };

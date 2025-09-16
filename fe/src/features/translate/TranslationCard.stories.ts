@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { TranslationCard } from './TranslationCard';
 import type { TranslationCardProps, GrammarAnalysis } from './TranslationCard';
+import { sentenceCards } from './news';
 
 const sampleText =
   'This is especially useful to a species that lives in so many different sorts of environments.';
@@ -162,6 +163,21 @@ export const LongTextCard: Story = {
     originalText: "In a groundbreaking announcement today, a leading technology corporation revealed significant advancements in artificial intelligence capabilities that industry experts believe could fundamentally reshape multiple sectors of the global economy.",
     translatedText: '오늘 획기적인 발표에서, 주요 기술 기업이 업계 전문가들이 세계 경제의 여러 부문을 근본적으로 재편할 수 있다고 믿는 인공지능 역량의 중대한 발전을 공개했습니다. 이는 새로운 기회를 창출하는 동시에 일자리의 미래와 사회의 기술 통합에 대한 중요한 질문도 제기하고 있습니다.',
     isBookmarked: true,
+    maxCharCount: 200,
+    placeholder: '문장을 번역하세요...',
+  },
+};
+
+// news.ts 데이터를 사용하는 스토리 (토큰 클릭 테스트용)
+export const WithNewsTokens: Story = {
+  args: {
+    type: 'sentence',
+    sentenceNumber: sentenceCards[0].sentenceNumber,
+    originalText: sentenceCards[0].originalText,
+    translatedText: sentenceCards[0].translatedText,
+    tokens: sentenceCards[0].tokens,
+    grammarAnalysis: sentenceCards[0].grammarAnalysis,
+    isBookmarked: false,
     maxCharCount: 200,
     placeholder: '문장을 번역하세요...',
   },

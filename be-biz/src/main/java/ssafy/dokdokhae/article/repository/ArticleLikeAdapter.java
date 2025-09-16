@@ -34,4 +34,8 @@ public class ArticleLikeAdapter {
 
 		articleLikeRepository.delete(articleLike);
 	}
+
+	public boolean existByMemberAndArticle(Member member, Article article) {
+		return articleLikeRepository.findByMemberIdAndArticleId(member.getId(), article.getId()).isPresent();
+	}
 }
