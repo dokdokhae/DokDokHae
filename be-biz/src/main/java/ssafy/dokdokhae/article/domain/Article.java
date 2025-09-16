@@ -3,7 +3,11 @@ package ssafy.dokdokhae.article.domain;
 import static lombok.AccessLevel.*;
 import static org.springframework.data.mongodb.core.mapping.FieldType.*;
 
+import java.time.LocalDateTime;
+import java.util.List;
+
 import org.springframework.data.mongodb.core.mapping.Document;
+import org.springframework.data.mongodb.core.mapping.Field;
 import org.springframework.data.mongodb.core.mapping.MongoId;
 
 import lombok.AllArgsConstructor;
@@ -20,9 +24,24 @@ public class Article {
 	@MongoId(targetType = OBJECT_ID)
 	private String id;
 
+	@Field("news_id")
+	private String newsId;
+
 	private String title;
 
-	public Article(String title) {
-		this.title = title;
-	}
+	private String url;
+
+	@Field("published_at")
+	private LocalDateTime publishedAt;
+
+	private String category;
+
+	private String status;
+
+	@Field("raw_content")
+	private String rawContent;
+
+	private String thumbnail;
+
+	private List<Sentence> sentences;
 }
