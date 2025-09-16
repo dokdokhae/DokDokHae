@@ -309,6 +309,11 @@ export const TranslationCard: React.FC<TranslationCardProps> = ({
     ));
   };
 
+  const hasModifiers = React.useMemo(
+    () => grammarAnalysis.some((a) => a.type === 'modifier' && a.modifies !== undefined),
+    [grammarAnalysis],
+  );
+
   return (
     <div className="tc-card">
       <div className="tc-header">
@@ -351,7 +356,7 @@ export const TranslationCard: React.FC<TranslationCardProps> = ({
         <div
           className={`tc-original-container ${
             showHint ? 'tc-original-container--analyzed' : ''
-          }`}
+          } ${showHint && hasModifiers ? 'has-modifiers' : ''}`.trim()}
         >
           <p className="tc-original-text">{renderAnalyzedText()}</p>
           {renderModifierArrows()}
