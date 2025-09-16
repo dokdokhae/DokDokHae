@@ -23,7 +23,7 @@ export const NewsLayout: React.FC<NewsLayoutProps> = ({
     const scrapSet = React.useMemo(() => new Set(scraps), [scraps]);
 
     return (
-        <div style={{ minHeight: '70vh', overflowY: 'auto', border: '1px solid var(--color-neutral-dark-100)', borderRadius: '12px', padding: '8px' }}>
+        <div style={{ height: 'auto', overflowY: 'auto', background: "var(--color-neutral-light-300)", border: '1px solid var(--color-neutral-light-500)', borderRadius: '12px', padding: '16px' }}>
             <div
                 role="button"
                 tabIndex={0}

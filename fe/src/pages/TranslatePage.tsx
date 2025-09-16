@@ -64,7 +64,7 @@ export const TranslatePage: React.FC = () => {
     <div style={{ padding: '24px' }}>
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
         {/* 왼쪽 패널 */}
-        <div style={{ maxHeight: '90vh', overflowY: 'auto' }}>
+        <div style={{ maxHeight: '80vh', overflowY: 'auto' }}>
           <div style={{ padding: '8px' }}>
             <NewsLayout
               title={titleCard.originalText}
@@ -87,7 +87,7 @@ export const TranslatePage: React.FC = () => {
         </div>
 
         {/* 오른쪽 패널 */}
-        <div style={{ maxHeight: '90vh', overflowY: 'auto', padding: '8px', justifyContent: 'center' }}>
+        <div style={{ maxHeight: '80vh', overflowY: 'auto', padding: '8px', justifyContent: 'center' }}>
           <TranslationCard
             type="title"
             sentenceNumber={0}

@@ -40,76 +40,206 @@ export const newsDoc: NewsDoc = {
   processed_at: null,
   difficulty: null,
   sentences: [
-    {
-      text: 'South Korea experienced a record hot day.',
-      tokens: [
-        {
-          text: 'South',
-          lemma: 'South',
-          ner_tag: 'GPE',
-          dep_tag: 'compound',
-          head_token_text: 'Korea',
-        },
-        {
-          text: 'Korea',
-          lemma: 'Korea',
-          ner_tag: 'GPE',
-          dep_tag: 'nsubj',
-          head_token_text: 'experienced',
-        },
-        {
-          text: 'experienced',
-          lemma: 'experience',
-          ner_tag: '0',
-          dep_tag: 'ROOT',
-          head_token_text: 'experienced',
-        },
+      {
+      "text": "South Korea experienced a record hot day.",
+      "tokens": [
+        { "text": "South", "lemma": "South", "ner_tag": "GPE", "dep_tag": "compound", "head_token_text": "Korea" },
+        { "text": "Korea", "lemma": "Korea", "ner_tag": "GPE", "dep_tag": "nsubj", "head_token_text": "experienced" },
+        { "text": "experienced", "lemma": "experience", "ner_tag": "O", "dep_tag": "ROOT", "head_token_text": "experienced" }
       ],
-      translation: '한국은 기록적인 더운 날을 경험했다.',
-      id: 0,
+      "translation": "한국은 기록적인 더운 날을 경험했다.",
+      "id": 0
     },
     {
-      text: 'Japan also suffered from extreme heat.',
-      tokens: [
-        {
-          text: 'Japan',
-          lemma: 'Japan',
-          ner_tag: 'GPE',
-          dep_tag: 'nsubj',
-          head_token_text: 'suffered',
-        },
-        {
-          text: 'suffered',
-          lemma: 'suffer',
-          ner_tag: '0',
-          dep_tag: 'ROOT',
-          head_token_text: 'suffered',
-        },
+      "text": "The company launched a new smartphone model.",
+      "tokens": [
+        { "text": "company", "lemma": "company", "ner_tag": "ORG", "dep_tag": "nsubj", "head_token_text": "launched" },
+        { "text": "launched", "lemma": "launch", "ner_tag": "O", "dep_tag": "ROOT", "head_token_text": "launched" },
+        { "text": "smartphone", "lemma": "smartphone", "ner_tag": "O", "dep_tag": "dobj", "head_token_text": "launched" }
       ],
-      translation: '일본 역시 극심한 더위로 고통을 겪었다.',
-      id: 1,
+      "translation": "그 회사는 새로운 스마트폰 모델을 출시했다.",
+      "id": 1
     },
     {
-      text: 'Authorities urged people to stay hydrated.',
-      tokens: [
-        {
-          text: 'Authorities',
-          lemma: 'authority',
-          ner_tag: '0',
-          dep_tag: 'nsubj',
-          head_token_text: 'urged',
-        },
-        {
-          text: 'urged',
-          lemma: 'urge',
-          ner_tag: '0',
-          dep_tag: 'ROOT',
-          head_token_text: 'urged',
-        },
+      "text": "NASA discovered water on Mars.",
+      "tokens": [
+        { "text": "NASA", "lemma": "NASA", "ner_tag": "ORG", "dep_tag": "nsubj", "head_token_text": "discovered" },
+        { "text": "discovered", "lemma": "discover", "ner_tag": "O", "dep_tag": "ROOT", "head_token_text": "discovered" },
+        { "text": "Mars", "lemma": "Mars", "ner_tag": "LOC", "dep_tag": "pobj", "head_token_text": "on" }
       ],
-      translation: '당국은 사람들이 수분을 충분히 섭취하도록 촉구했다.',
-      id: 2,
+      "translation": "NASA는 화성에서 물을 발견했다.",
+      "id": 2
     },
+    {
+      "text": "The stock market showed signs of recovery.",
+      "tokens": [
+        { "text": "market", "lemma": "market", "ner_tag": "O", "dep_tag": "nsubj", "head_token_text": "showed" },
+        { "text": "showed", "lemma": "show", "ner_tag": "O", "dep_tag": "ROOT", "head_token_text": "showed" },
+        { "text": "recovery", "lemma": "recovery", "ner_tag": "O", "dep_tag": "pobj", "head_token_text": "of" }
+      ],
+      "translation": "주식 시장은 회복의 조짐을 보였다.",
+      "id": 3
+    },
+    {
+      "text": "Tokyo hosted the Olympic Games.",
+      "tokens": [
+        { "text": "Tokyo", "lemma": "Tokyo", "ner_tag": "GPE", "dep_tag": "nsubj", "head_token_text": "hosted" },
+        { "text": "hosted", "lemma": "host", "ner_tag": "O", "dep_tag": "ROOT", "head_token_text": "hosted" },
+        { "text": "Games", "lemma": "game", "ner_tag": "EVENT", "dep_tag": "dobj", "head_token_text": "hosted" }
+      ],
+      "translation": "도쿄는 올림픽 경기를 개최했다.",
+      "id": 4
+    },
+    {
+      "text": "The teacher explained the problem clearly.",
+      "tokens": [
+        { "text": "teacher", "lemma": "teacher", "ner_tag": "O", "dep_tag": "nsubj", "head_token_text": "explained" },
+        { "text": "explained", "lemma": "explain", "ner_tag": "O", "dep_tag": "ROOT", "head_token_text": "explained" },
+        { "text": "problem", "lemma": "problem", "ner_tag": "O", "dep_tag": "dobj", "head_token_text": "explained" }
+      ],
+      "translation": "선생님은 문제를 명확하게 설명했다.",
+      "id": 5
+    },
+    {
+      "text": "She bought a cup of coffee at the cafe.",
+      "tokens": [
+        { "text": "She", "lemma": "she", "ner_tag": "O", "dep_tag": "nsubj", "head_token_text": "bought" },
+        { "text": "bought", "lemma": "buy", "ner_tag": "O", "dep_tag": "ROOT", "head_token_text": "bought" },
+        { "text": "coffee", "lemma": "coffee", "ner_tag": "O", "dep_tag": "dobj", "head_token_text": "bought" }
+      ],
+      "translation": "그녀는 카페에서 커피 한 잔을 샀다.",
+      "id": 6
+    },
+    {
+      "text": "The train arrived late due to heavy rain.",
+      "tokens": [
+        { "text": "train", "lemma": "train", "ner_tag": "O", "dep_tag": "nsubj", "head_token_text": "arrived" },
+        { "text": "arrived", "lemma": "arrive", "ner_tag": "O", "dep_tag": "ROOT", "head_token_text": "arrived" },
+        { "text": "rain", "lemma": "rain", "ner_tag": "O", "dep_tag": "pobj", "head_token_text": "due" }
+      ],
+      "translation": "기차는 폭우 때문에 늦게 도착했다.",
+      "id": 7
+    },
+    {
+      "text": "The cat slept on the warm sofa.",
+      "tokens": [
+        { "text": "cat", "lemma": "cat", "ner_tag": "O", "dep_tag": "nsubj", "head_token_text": "slept" },
+        { "text": "slept", "lemma": "sleep", "ner_tag": "O", "dep_tag": "ROOT", "head_token_text": "slept" },
+        { "text": "sofa", "lemma": "sofa", "ner_tag": "O", "dep_tag": "pobj", "head_token_text": "on" }
+      ],
+      "translation": "고양이는 따뜻한 소파에서 잠을 잤다.",
+      "id": 8
+    },
+    {
+      "text": "The scientist presented her research findings.",
+      "tokens": [
+        { "text": "scientist", "lemma": "scientist", "ner_tag": "O", "dep_tag": "nsubj", "head_token_text": "presented" },
+        { "text": "presented", "lemma": "present", "ner_tag": "O", "dep_tag": "ROOT", "head_token_text": "presented" },
+        { "text": "findings", "lemma": "finding", "ner_tag": "O", "dep_tag": "dobj", "head_token_text": "presented" }
+      ],
+      "translation": "그 과학자는 연구 결과를 발표했다.",
+      "id": 9
+    },
+        {
+      "text": "South Korea experienced a record hot day.",
+      "tokens": [
+        { "text": "South", "lemma": "South", "ner_tag": "GPE", "dep_tag": "compound", "head_token_text": "Korea" },
+        { "text": "Korea", "lemma": "Korea", "ner_tag": "GPE", "dep_tag": "nsubj", "head_token_text": "experienced" },
+        { "text": "experienced", "lemma": "experience", "ner_tag": "O", "dep_tag": "ROOT", "head_token_text": "experienced" }
+      ],
+      "translation": "한국은 기록적인 더운 날을 경험했다.",
+      "id": 10
+    },
+    {
+      "text": "The company launched a new smartphone model.",
+      "tokens": [
+        { "text": "company", "lemma": "company", "ner_tag": "ORG", "dep_tag": "nsubj", "head_token_text": "launched" },
+        { "text": "launched", "lemma": "launch", "ner_tag": "O", "dep_tag": "ROOT", "head_token_text": "launched" },
+        { "text": "smartphone", "lemma": "smartphone", "ner_tag": "O", "dep_tag": "dobj", "head_token_text": "launched" }
+      ],
+      "translation": "그 회사는 새로운 스마트폰 모델을 출시했다.",
+      "id": 11
+    },
+    {
+      "text": "NASA discovered water on Mars.",
+      "tokens": [
+        { "text": "NASA", "lemma": "NASA", "ner_tag": "ORG", "dep_tag": "nsubj", "head_token_text": "discovered" },
+        { "text": "discovered", "lemma": "discover", "ner_tag": "O", "dep_tag": "ROOT", "head_token_text": "discovered" },
+        { "text": "Mars", "lemma": "Mars", "ner_tag": "LOC", "dep_tag": "pobj", "head_token_text": "on" }
+      ],
+      "translation": "NASA는 화성에서 물을 발견했다.",
+      "id": 12
+    },
+    {
+      "text": "The stock market showed signs of recovery.",
+      "tokens": [
+        { "text": "market", "lemma": "market", "ner_tag": "O", "dep_tag": "nsubj", "head_token_text": "showed" },
+        { "text": "showed", "lemma": "show", "ner_tag": "O", "dep_tag": "ROOT", "head_token_text": "showed" },
+        { "text": "recovery", "lemma": "recovery", "ner_tag": "O", "dep_tag": "pobj", "head_token_text": "of" }
+      ],
+      "translation": "주식 시장은 회복의 조짐을 보였다.",
+      "id": 13
+    },
+    {
+      "text": "Tokyo hosted the Olympic Games.",
+      "tokens": [
+        { "text": "Tokyo", "lemma": "Tokyo", "ner_tag": "GPE", "dep_tag": "nsubj", "head_token_text": "hosted" },
+        { "text": "hosted", "lemma": "host", "ner_tag": "O", "dep_tag": "ROOT", "head_token_text": "hosted" },
+        { "text": "Games", "lemma": "game", "ner_tag": "EVENT", "dep_tag": "dobj", "head_token_text": "hosted" }
+      ],
+      "translation": "도쿄는 올림픽 경기를 개최했다.",
+      "id": 14
+    },
+    {
+      "text": "The teacher explained the problem clearly.",
+      "tokens": [
+        { "text": "teacher", "lemma": "teacher", "ner_tag": "O", "dep_tag": "nsubj", "head_token_text": "explained" },
+        { "text": "explained", "lemma": "explain", "ner_tag": "O", "dep_tag": "ROOT", "head_token_text": "explained" },
+        { "text": "problem", "lemma": "problem", "ner_tag": "O", "dep_tag": "dobj", "head_token_text": "explained" }
+      ],
+      "translation": "선생님은 문제를 명확하게 설명했다.",
+      "id": 15
+    },
+    {
+      "text": "She bought a cup of coffee at the cafe.",
+      "tokens": [
+        { "text": "She", "lemma": "she", "ner_tag": "O", "dep_tag": "nsubj", "head_token_text": "bought" },
+        { "text": "bought", "lemma": "buy", "ner_tag": "O", "dep_tag": "ROOT", "head_token_text": "bought" },
+        { "text": "coffee", "lemma": "coffee", "ner_tag": "O", "dep_tag": "dobj", "head_token_text": "bought" }
+      ],
+      "translation": "그녀는 카페에서 커피 한 잔을 샀다.",
+      "id": 16
+    },
+    {
+      "text": "The train arrived late due to heavy rain.",
+      "tokens": [
+        { "text": "train", "lemma": "train", "ner_tag": "O", "dep_tag": "nsubj", "head_token_text": "arrived" },
+        { "text": "arrived", "lemma": "arrive", "ner_tag": "O", "dep_tag": "ROOT", "head_token_text": "arrived" },
+        { "text": "rain", "lemma": "rain", "ner_tag": "O", "dep_tag": "pobj", "head_token_text": "due" }
+      ],
+      "translation": "기차는 폭우 때문에 늦게 도착했다.",
+      "id": 17
+    },
+    {
+      "text": "The cat slept on the warm sofa.",
+      "tokens": [
+        { "text": "cat", "lemma": "cat", "ner_tag": "O", "dep_tag": "nsubj", "head_token_text": "slept" },
+        { "text": "slept", "lemma": "sleep", "ner_tag": "O", "dep_tag": "ROOT", "head_token_text": "slept" },
+        { "text": "sofa", "lemma": "sofa", "ner_tag": "O", "dep_tag": "pobj", "head_token_text": "on" }
+      ],
+      "translation": "고양이는 따뜻한 소파에서 잠을 잤다.",
+      "id": 118
+    },
+    {
+      "text": "The scientist presented her research findings.",
+      "tokens": [
+        { "text": "scientist", "lemma": "scientist", "ner_tag": "O", "dep_tag": "nsubj", "head_token_text": "presented" },
+        { "text": "presented", "lemma": "present", "ner_tag": "O", "dep_tag": "ROOT", "head_token_text": "presented" },
+        { "text": "findings", "lemma": "finding", "ner_tag": "O", "dep_tag": "dobj", "head_token_text": "presented" }
+      ],
+      "translation": "그 과학자는 연구 결과를 발표했다.",
+      "id": 19
+    }
   ],
   category: 'News & Politics',
 };
