@@ -20,4 +20,7 @@ public interface ArticleControllerDocs {
 
 	@Operation(summary = "뉴스 기사 문장 즐겨찾기", description = "사용자가 특정 뉴스 기사의 문장을 즐겨찾기합니다.")
 	ApiSuccessResponse<Void> bookmarkSentence(Member member, String articleId, Integer sentenceId);
+
+	@Operation(summary = "뉴스 기사 문장 즐겨찾기 취소", description = "사용자가 눌렀던 문장 즐겨찾기를 취소합니다.")
+	ApiSuccessResponse<Void> unbookmarkSentence(Member member, String articleId, Integer sentenceId);
 }

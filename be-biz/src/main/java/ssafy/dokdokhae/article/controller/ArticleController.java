@@ -47,4 +47,10 @@ public class ArticleController implements ArticleControllerDocs {
 		sentenceBookmarkService.bookmarkSentence(member, articleId, sentenceId);
 		return ApiSuccessResponse.of();
 	}
+
+	@DeleteMapping("/{articleId}/sentences/{sentenceId}")
+	public ApiSuccessResponse<Void> unbookmarkSentence(@AuthMember Member member, @PathVariable(name = "articleId") String articleId, @PathVariable(name = "sentenceId") Integer sentenceId) {
+		sentenceBookmarkService.unbookmarkSentence(member, articleId, sentenceId);
+		return ApiSuccessResponse.of();
+	}
 }

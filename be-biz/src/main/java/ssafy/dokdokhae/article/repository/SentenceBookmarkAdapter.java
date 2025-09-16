@@ -2,6 +2,8 @@ package ssafy.dokdokhae.article.repository;
 
 import static ssafy.dokdokhae.common.exception.BizErrorCode.*;
 
+import java.util.List;
+
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -24,5 +26,17 @@ public class SentenceBookmarkAdapter {
 			});
 
 		sentenceBookmarkRepository.save(new SentenceBookmark(member, article, sentenceId));
+	}
+
+	@Transactional
+	public void unbookmarkSentence(Member member, Article article, Integer sentenceId) {
+		SentenceBookmark sentenceBookmark = sentenceBookmarkRepository.findByMemberIdAndArticleIdAndSentenceId(member.getId(), article.getId(), sentenceId)
+			.orElseThrow(() -> new BizException(SENTENCE_BOOKMARK_NOT_FOUND));
+
+		sentenceBookmarkRepository.delete(sentenceBookmark);
+	}
+
+	public List<SentenceBookmark> findAllBy(Member member, Article article) {
+		return sentenceBookmarkRepository.findAllByMemberIdAndArticleId(member.getId(), article.getId());
 	}
 }

@@ -20,4 +20,11 @@ public class SentenceBookmarkService {
 
 		sentenceBookmarkAdapter.bookmarkSentence(member, article, sentenceId);
 	}
+
+	public void unbookmarkSentence(Member member, String articleId, Integer sentenceId) {
+		Article article = articleAdapter.findById(articleId);
+		article.validateSentenceExists(sentenceId);
+
+		sentenceBookmarkAdapter.unbookmarkSentence(member, article, sentenceId);
+	}
 }
