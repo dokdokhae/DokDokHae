@@ -9,6 +9,8 @@ export interface NewsLayoutProps {
     onTitleScrap?: () => void; // 타이틀 스크랩 토글
     isTitleScrapped?: boolean; // 타이틀 스크랩 상태
     setSentenceRef?: (sentenceNumber: number) => (el: HTMLDivElement | null) => void;
+    /** 빨간색으로 표시할 '틀린 문장' 번호 목록 (리포트에서 사용) */
+    wrongSentenceNumbers?: number[];
 }
 
 export const NewsLayout: React.FC<NewsLayoutProps> = ({
@@ -19,6 +21,7 @@ export const NewsLayout: React.FC<NewsLayoutProps> = ({
     onSelect,
     isTitleScrapped = false,
     setSentenceRef,
+    wrongSentenceNumbers,
 }) => {
     const scrapSet = React.useMemo(() => new Set(scraps), [scraps]);
 
@@ -76,7 +79,12 @@ export const NewsLayout: React.FC<NewsLayoutProps> = ({
                                     : selected === c.sentenceNumber ? 'var(--color-neutral-light-300)' : 'transparent',
                                 transition: 'background 0.2s ease',
                                 boxDecorationBreak: 'clone', /* 줄바꿈 시에도 스타일 유지 */
-                            }}>{c.originalText}</p>
+                                color: 'var(--color-neutral-dark-900)',
+                            }}>
+                                <span style={wrongSentenceNumbers?.includes(c.sentenceNumber) ? { color: 'var(--color-error-900)' } : undefined}>
+                                    {c.originalText}
+                                </span>
+                            </p>
                         </div>
                     </div>
                 ))}

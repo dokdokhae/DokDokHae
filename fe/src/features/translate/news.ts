@@ -228,7 +228,7 @@ export const newsDoc: NewsDoc = {
         { "text": "sofa", "lemma": "sofa", "ner_tag": "O", "dep_tag": "pobj", "head_token_text": "on" }
       ],
       "translation": "고양이는 따뜻한 소파에서 잠을 잤다.",
-      "id": 118
+      "id": 18
     },
     {
       "text": "The scientist presented her research findings.",
