@@ -11,6 +11,7 @@ import lombok.RequiredArgsConstructor;
 import ssafy.dokdokhae.article.controller.response.ArticleDetailGetResponse;
 import ssafy.dokdokhae.article.service.ArticleLikeService;
 import ssafy.dokdokhae.article.service.ArticleService;
+import ssafy.dokdokhae.article.service.SentenceBookmarkService;
 import ssafy.dokdokhae.common.docs.ArticleControllerDocs;
 import ssafy.dokdokhae.common.response.ApiSuccessResponse;
 import ssafy.dokdokhae.common.security.annotation.AuthMember;
@@ -22,6 +23,7 @@ import ssafy.dokdokhae.member.domain.Member;
 public class ArticleController implements ArticleControllerDocs {
 	private final ArticleLikeService articleLikeService;
 	private final ArticleService articleService;
+	private final SentenceBookmarkService sentenceBookmarkService;
 
 	@PostMapping("/{articleId}/like")
 	public ApiSuccessResponse<Void> likeArticle(@AuthMember Member member, @PathVariable(name = "articleId") String articleId) {
@@ -38,5 +40,11 @@ public class ArticleController implements ArticleControllerDocs {
 	@GetMapping("/{articleId}")
 	public ApiSuccessResponse<ArticleDetailGetResponse> getArticle(@AuthMember Member member, @PathVariable(name = "articleId") String articleId) {
 		return ApiSuccessResponse.of(articleService.getArticleDetail(member, articleId));
+	}
+
+	@PostMapping("/{articleId}/sentences/{sentenceId}")
+	public ApiSuccessResponse<Void> bookmarkSentence(@AuthMember Member member, @PathVariable(name = "articleId") String articleId, @PathVariable(name = "sentenceId") Integer sentenceId) {
+		sentenceBookmarkService.bookmarkSentence(member, articleId, sentenceId);
+		return ApiSuccessResponse.of();
 	}
 }

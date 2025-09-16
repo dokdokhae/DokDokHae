@@ -9,7 +9,7 @@ import lombok.Getter;
 @Getter
 public class Sentence {
 	@Field("sentence_id")
-	private int sentenceId;
+	private Integer sentenceId;
 
 	private String text;
 	private String translation;

@@ -17,4 +17,7 @@ public interface ArticleControllerDocs {
 
 	@Operation(summary = "뉴스 기사 상세 조회", description = "뉴스 기사 상세 정보를 조회합니다.")
 	ApiSuccessResponse<ArticleDetailGetResponse> getArticle(Member member, String articleId);
+
+	@Operation(summary = "뉴스 기사 문장 즐겨찾기", description = "사용자가 특정 뉴스 기사의 문장을 즐겨찾기합니다.")
+	ApiSuccessResponse<Void> bookmarkSentence(Member member, String articleId, Integer sentenceId);
 }
