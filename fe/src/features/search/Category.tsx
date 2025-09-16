@@ -5,20 +5,19 @@ export interface CategoryProps {
     item: string;
     /** 상태 */
     state: "activated" | "deactivated" | "selected";
-    /** click handler */
-    onClick?: () => void;
+    onSelect?: () => void;
+
 }
 
-export const Category = ({ item, state = "activated", onClick }: CategoryProps) => {
+export const Category = ({ item, state, onSelect }: CategoryProps) => {
 
     return (
         <button
             className={`category-btn ${state}`}
-            onClick={state !== "deactivated" ? onClick : undefined}
+            onClick={state !== "deactivated" && onSelect ? () => onSelect() : undefined}
             disabled={state === "deactivated"}
-
         >
-           {item}
+            {item}
         </button>
     )
 }

@@ -11,7 +11,7 @@ export const XLCard = ({
   description,
   category,
   publishedAt,
-  author,
+  // author,
   urlToImage,
   readTime,
   isLike,
@@ -51,7 +51,7 @@ export const XLCard = ({
         <div className="article-card-XL-info">
           <p className="category">{category}</p>
           <p>{publishedAt}</p>
-          <p>{author}</p>
+          {/* <p>{author}</p> */}
           {readTime && <p>{`${readTime} min read`}</p>}
         </div>
         <div className="article-card-XL-title">

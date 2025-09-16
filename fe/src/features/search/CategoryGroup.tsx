@@ -1,41 +1,35 @@
 import { Category } from "./Category";
+import FilterIcon from "../../assets/icons/filter_alt_24dp_1F1F1F_FILL0_wght400_GRAD0_opsz24.svg?react"
 
 import "./categoryGroup.css";
 import type { CategoryProps } from "./Category";
 
 export interface CategoryGroupProps {
-  title: string;
-  categories: CategoryProps[]; // 카테고리 목록
+  categoryStates: CategoryProps[];
+  onSelect: (item: string) => void;
 }
 
 export const CategoryGroup = ({
-  title,
-  categories = [
-    { item: "Politics", state: "activated" },
-    { item: "Business", state: "activated" },
-    { item: "Science & Tech", state: "activated" },
-    { item: "Culture", state: "activated" },
-    { item: "Sports", state: "activated" },
-    { item: "Lifestyle", state: "activated" },
-    { item: "Society", state: "activated" },
-    { item: "Opinion", state: "activated" },
-  ]
+  categoryStates,
+  onSelect
 }: CategoryGroupProps) => {
+
   return (
     <div className="category-group-container">
       <div className="category-group-title">
-        {/* filtering 아이콘 들어갈 곳 */}
-        <h6>{title}</h6>
+        <FilterIcon />
+        <h6>Category</h6>
       </div>
       <div className="category-group-list">
-        {categories.map((category, index) => (
+        {categoryStates.map((category, index) => (
           <Category
             key={index}
             item={category.item}
             state={category.state}
+            onSelect={() => onSelect(category.item)}
           />
         ))}
       </div>
     </div>
   )
-}
+} 

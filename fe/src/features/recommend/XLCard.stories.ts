@@ -24,7 +24,6 @@ export const Default: Story = {
     description: "기본 형태의 요약 영역",
     category: "category",
     publishedAt: "yyyy-mm-dd",
-    author: "source",
     isLike: false,
   },
 };
@@ -36,7 +35,6 @@ export const Liked: Story = {
     description: "기본 형태의 요약 영역",
     category: "category",
     publishedAt: "yyyy-mm-dd",
-    author: "source",
     isLike: false,
   },
 };
