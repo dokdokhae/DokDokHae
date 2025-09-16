@@ -2,7 +2,6 @@ package ssafy.dokdokhae.article.domain;
 
 import static jakarta.persistence.GenerationType.*;
 import static lombok.AccessLevel.*;
-import static lombok.AccessLevel.PRIVATE;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -12,13 +11,14 @@ import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.NoArgsConstructor;
+import ssafy.dokdokhae.common.domain.BaseEntity;
 import ssafy.dokdokhae.member.domain.Member;
 
 @Entity
 @Table(name = "SENTENCE_BOOKMARK")
 @NoArgsConstructor(access = PROTECTED)
 @AllArgsConstructor(access = PRIVATE)
-public class SentenceBookmark {
+public class SentenceBookmark extends BaseEntity {
 	@Id
 	@GeneratedValue(strategy = IDENTITY)
 	@Column(name = "sentence_bookmark_id")
