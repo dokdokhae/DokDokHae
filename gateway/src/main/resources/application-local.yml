@@ -1,0 +1,29 @@
+spring:
+  config:
+    import:
+      - application-secret.yml
+
+  cloud:
+    gateway:
+      server:
+        webflux:
+          default-filters:
+            - name: GlobalFilter
+              args:
+                baseMessage: "Spring Cloud Gateway Global Filter Message"
+                preLogger: true
+                postLogger: true
+          routes:
+            - id: biz-api
+              uri: ${DOMAIN.LOCAL}:8081
+              predicates:
+                - Path=/api/biz/v1/**
+              filters:
+                - StripPrefix=2
+
+            - id: ai-api
+              uri: ${DOMAIN.LOCAL}:8082
+              predicates:
+                - Path=/api/ai/v1/**
+              filters:
+                - StripPrefix=2
