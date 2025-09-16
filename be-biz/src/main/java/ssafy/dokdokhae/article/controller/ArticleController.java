@@ -1,13 +1,16 @@
 package ssafy.dokdokhae.article.controller;
 
 import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import lombok.RequiredArgsConstructor;
+import ssafy.dokdokhae.article.controller.response.ArticleDetailGetResponse;
 import ssafy.dokdokhae.article.service.ArticleLikeService;
+import ssafy.dokdokhae.article.service.ArticleService;
 import ssafy.dokdokhae.common.docs.ArticleControllerDocs;
 import ssafy.dokdokhae.common.response.ApiSuccessResponse;
 import ssafy.dokdokhae.common.security.annotation.AuthMember;
@@ -18,6 +21,7 @@ import ssafy.dokdokhae.member.domain.Member;
 @RequestMapping("/api/biz/v1/articles")
 public class ArticleController implements ArticleControllerDocs {
 	private final ArticleLikeService articleLikeService;
+	private final ArticleService articleService;
 
 	@PostMapping("/{articleId}/like")
 	public ApiSuccessResponse<Void> likeArticle(@AuthMember Member member, @PathVariable(name = "articleId") String articleId) {
@@ -29,5 +33,10 @@ public class ArticleController implements ArticleControllerDocs {
 	public ApiSuccessResponse<Void> unlikeArticle(@AuthMember Member member, @PathVariable(name = "articleId") String articleId) {
 		articleLikeService.unlikeArticle(member, articleId);
 		return ApiSuccessResponse.of();
+	}
+
+	@GetMapping("/{articleId}")
+	public ApiSuccessResponse<ArticleDetailGetResponse> getArticle(@AuthMember Member member, @PathVariable(name = "articleId") String articleId) {
+		return ApiSuccessResponse.of(articleService.getArticleDetail(member, articleId));
 	}
 }
