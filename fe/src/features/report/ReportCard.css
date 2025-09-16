@@ -21,7 +21,7 @@
 .rc-header {
   display: flex;
   align-items: center;
-  margin-bottom: 16px;
+  margin-bottom: 12px;
 }
 
 .rc-title {
@@ -59,11 +59,12 @@
 .rc-description {
   color: var(--color-neutral-dark-900);
   margin-bottom: 12px;
+  display: block;
 }
 
 .rc-row {
   display: flex;
-  gap: 8px;
+  gap: 12px;
   color: var(--color-neutral-dark-900);
 }
 
@@ -73,6 +74,7 @@
 
 .rc-label {
   font-weight: var(--font-weight-semibold);
+  color: var(--color-neutral-dark-800);
 }
 
 .rc-feedback {
@@ -80,6 +82,7 @@
   background: var(--color-neutral-light-100);
   border-radius: 8px;
   padding: 12px 14px;
+  color: var(--color-neutral-dark-800);
 }
 
 .rc-feedback__title {
@@ -97,6 +100,11 @@
 .p1 {
   font-size: var(--font-size-p1);
   font-weight: var(--font-weight-regular);
+  color: var(--color-neutral-dark-800);
+}
+
+.rc-description + .rc-row {
+  margin-top: 12px;
 }
 
 
