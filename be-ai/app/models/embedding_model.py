@@ -3,7 +3,6 @@ from sentence_transformers import SentenceTransformer
 
 class SBERTEmbedder:
     def __init__(self):
-        # 문장 임베딩에 최적화된 사전 학습 모델 로드
         self.model = SentenceTransformer('all-MiniLM-L6-v2')
 
     async def get_embedding(self, text: str) -> list:

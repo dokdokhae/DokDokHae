@@ -75,7 +75,7 @@
             "head_token_text": "in"
           }
         ],
-        "translation": null,
+        "translation": "한 세대 만에 출생률이 급증한 한국",
         "is_paragraph_end": false,
         "sentence_id": 0
       },
@@ -349,7 +349,7 @@
             "head_token_text": "showed"
           }
         ],
-        "translation": null,
+        "translation": "공식 데이터에 따르면 4월 한국의 출산율은 30년 만에 가장 빠른 속도로 급증하여 세계 최저 출산율과 씨름하는 국가에서 잠정적인 회복 조짐을 보이고 있습니다.",
         "is_paragraph_end": false,
         "sentence_id": 1
       },
@@ -602,7 +602,7 @@
             "head_token_text": "reached"
           }
         ],
-        "translation": null,
+        "translation": "통계청에 따르면 4월 출생아 수는 20,717명으로 전년 동월 대비 8.7% 증가했으며, 1991년 4월 이후 가장 가파른 월간 증가율을 기록했습니다.",
         "is_paragraph_end": false,
         "sentence_id": 2
       },
@@ -743,7 +743,7 @@
             "head_token_text": "extends"
           }
         ],
-        "translation": null,
+        "translation": "이 증가는 작년에 시작된 긍정적인 추세를 연장하며, 출산율이 10개월 연속 증가했습니다.",
         "is_paragraph_end": false,
         "sentence_id": 3
       },
@@ -1031,7 +1031,7 @@
             "head_token_text": "said"
           }
         ],
-        "translation": null,
+        "translation": "통계청 관계자는 \"출생 증가는 지난해 이후 결혼 증가, 30대 초반 여성 인구 증가, 다양한 출산 장려 정책 등이 영향을 미친 것으로 보인다\"고 말했다.",
         "is_paragraph_end": false,
         "sentence_id": 4
       },
@@ -1207,7 +1207,7 @@
             "head_token_text": "saw"
           }
         ],
-        "translation": null,
+        "translation": "4월에는 18,921쌍의 부부가 결혼하여 전년 동기 대비 4.9% 증가했으며 13개월 연속 결혼 증가율을 기록했습니다.",
         "is_paragraph_end": false,
         "sentence_id": 5
       },
@@ -1425,7 +1425,7 @@
             "head_token_text": "tends"
           }
         ],
-        "translation": null,
+        "translation": "결혼과 출산 사이의 강한 상관관계로 인해 결혼 외 출생 자녀가 거의 없는 한국은 결혼 수치를 향후 출산 동향의 주요 지표로 삼는 경향이 있습니다.",
         "is_paragraph_end": false,
         "sentence_id": 6
       },
@@ -1524,7 +1524,7 @@
             "head_token_text": "contributing"
           }
         ],
-        "translation": null,
+        "translation": "소위 \"에코붐 세대\"도 기여하고 있을 수 있습니다.",
         "is_paragraph_end": false,
         "sentence_id": 7
       },
@@ -1686,7 +1686,7 @@
             "head_token_text": "is"
           }
         ],
-        "translation": null,
+        "translation": "1991년부터 1995년 사이에 태어난 대규모 코호트는 현재 29세에서 34세 사이이며, 결혼과 가임기에 접어들고 있습니다.",
         "is_paragraph_end": false,
         "sentence_id": 8
       },
@@ -1848,7 +1848,7 @@
             "head_token_text": "shows"
           }
         ],
-        "translation": null,
+        "translation": "데이터에 따르면 30~34세 여성은 2020년 151만 명에서 올해 5월 165만 명으로 증가했습니다.",
         "is_paragraph_end": false,
         "sentence_id": 9
       },
@@ -1940,7 +1940,7 @@
             "head_token_text": "remain"
           }
         ],
-        "translation": null,
+        "translation": "그러나 관계자들은 이러한 추세의 지속 가능성에 대해 여전히 신중한 태도를 보이고 있습니다.",
         "is_paragraph_end": false,
         "sentence_id": 10
       },
@@ -2270,7 +2270,7 @@
             "head_token_text": "expected"
           }
         ],
-        "translation": null,
+        "translation": "국가의 총 출산율, 즉 여성 한 명이 평생 낳을 것으로 예상되는 평균 출생아 수는 대규모 이민 없이 인구 안정을 유지하는 데 필요한 2.1명보다 훨씬 낮은 0.75명의 위기 수준에 머물러 있습니다.",
         "is_paragraph_end": false,
         "sentence_id": 11
       },
@@ -2523,7 +2523,7 @@
             "head_token_text": "classified"
           }
         ],
-        "translation": null,
+        "translation": "최근 유엔 보고서에 따르면 한국은 30년 이내에 지속 가능한 출산율을 회복할 확률이 0.1%로 '초저출산'을 경험하는 국가로 분류되었습니다.",
         "is_paragraph_end": false,
         "sentence_id": 12
       },
@@ -2748,7 +2748,7 @@
             "head_token_text": "launched"
           }
         ],
-        "translation": null,
+        "translation": "최근 몇 년 동안 모든 수준의 당국과 대기업까지 인구 감소를 되돌리기 위해 관대한 현금 기부부터 데이트 프로그램에 이르기까지 공격적인 캠페인을 시작했습니다.",
         "is_paragraph_end": false,
         "sentence_id": 13
       },
@@ -3022,7 +3022,7 @@
             "head_token_text": "attribute"
           }
         ],
-        "translation": null,
+        "translation": "전문가들은 한국의 인구 위기를 치솟는 주거비, 치열한 교육 경쟁, 까다로운 업무 문화, 젊은 세대의 결혼 및 가정 생활에 대한 태도 변화 등 다양한 요인에 기인한다고 보고 있습니다.",
         "is_paragraph_end": false,
         "sentence_id": 14
       },
@@ -3170,7 +3170,7 @@
             "head_token_text": "delaying"
           }
         ],
-        "translation": null,
+        "translation": "여성들은 또한 경력 문제와 전통적인 성 역할의 부담으로 인해 출산을 점점 더 미루거나 포기하고 있습니다.",
         "is_paragraph_end": false,
         "sentence_id": 15
       },
@@ -3318,7 +3318,7 @@
             "head_token_text": "made"
           }
         ],
-        "translation": null,
+        "translation": "지난달 선출된 이재명 대통령은 새 정부의 초석으로 인구 회복을 꼽았습니다.",
         "is_paragraph_end": false,
         "sentence_id": 16
       },
@@ -3781,7 +3781,7 @@
             "head_token_text": "include"
           }
         ],
-        "translation": null,
+        "translation": "그의 제안에는 모든 신혼부부에게 출생 자녀 수에 따라 1억 원(53,800파운드)의 대출을 제공하고, 아동 수당을 18세까지 확대하며, 프랑스의 가족 몫 제도를 모델로 한 가족 친화적인 세제 개혁을 시행하는 것이 포함됩니다, 가구 내 자녀 수를 조정하여 가족의 세금을 낮추는 것입니다.",
         "is_paragraph_end": false,
         "sentence_id": 17
       },
@@ -3880,7 +3880,7 @@
             "head_token_text": "questioned"
           }
         ],
-        "translation": null,
+        "translation": "전문가들은 재정적 인센티브만으로 인구 감소를 되돌릴 수 있는지에 대해 의문을 제기했습니다.",
         "is_paragraph_end": false,
         "sentence_id": 18
       },
@@ -4203,7 +4203,7 @@
             "head_token_text": "had"
           }
         ],
-        "translation": null,
+        "translation": "서울대학교의 경제학자 홍석철은 현지 언론과의 인터뷰에서 정부의 정책이 결혼과 출산 관련 비용 절감을 목표로 하는 것처럼 보였지만, 이것이 출산율 반등으로 이어질지에 대해서는 의구심을 가지고 있다고 말했습니다.",
         "is_paragraph_end": false,
         "sentence_id": 19
       },
@@ -4323,13 +4323,13 @@
             "head_token_text": "said"
           }
         ],
-        "translation": null,
+        "translation": "\"구조적인 사회 문제를 해결하기 위한 노력이 필요합니다,\"라고 그는 말했다.",
         "is_paragraph_end": true,
         "sentence_id": 20
       }
     ],
     "status": "processed",
-    "processed_at": "2025-09-16T14:56:06.758367",
+    "processed_at": "2025-09-16T23:01:38.995844",
     "embedding_vector": [
       -0.07325783371925354,
       0.007914908230304718,

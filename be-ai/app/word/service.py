@@ -5,6 +5,7 @@ import json
 import asyncio
 from datetime import datetime
 from app.models.embedding_model import SBERTEmbedder
+from app.models.translation_model import PapagoTranslator
 
 try:
     nlp = spacy.load("en_core_web_sm")
@@ -26,6 +27,7 @@ class WordService:
         os.makedirs(self.output_dir, exist_ok=True)
         self.article_collection = None
         self.embedding_model = SBERTEmbedder()
+        self.translator = PapagoTranslator()
     ##### mongo db 연결 전
     def get_raw_articles(self, filepath):
         with open(filepath, "r", encoding="utf-8") as f:
@@ -46,8 +48,9 @@ class WordService:
 
         return [p.strip() for p in paragraphs if p.strip()]
     
-    def _process_sentence(self, sentence, paragraph_end):
+    async def _process_sentence(self, sentence, paragraph_end):
         doc = nlp(sentence)
+        translation = await self.translator.translate(sentence)
         tokens = []
         for token in doc:
             tokens.append({
@@ -60,7 +63,7 @@ class WordService:
         return {
             "text": sentence,
             "tokens": tokens,
-            "translation": None,
+            "translation": translation,
             "is_paragraph_end": paragraph_end,
         }
     
@@ -75,7 +78,7 @@ class WordService:
             processed_sentences = []
             text_for_embedding = ""
 
-            title_data = self._process_sentence(title, False)
+            title_data = await self._process_sentence(title, False)
             title_data["sentence_id"] = 0
             processed_sentences.append(title_data)
             text_for_embedding += " " + title
@@ -92,9 +95,7 @@ class WordService:
 
                     is_paragraph_end = (i == len(paragraphs) -1 and j == len(list(doc.sents)) - 1) or (j == len(list(doc.sents)) -1)
 
-                    sentence_data = self._process_sentence(sentence_text, is_paragraph_end)
-
-                    # 번역 및 난이도 예측 추가 예정
+                    sentence_data = await self._process_sentence(sentence_text, is_paragraph_end)
 
                     sentence_data["sentence_id"] = sentence_id
 
