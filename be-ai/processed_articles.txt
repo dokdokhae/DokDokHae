@@ -2,6 +2,84 @@
   {
     "sentences": [
       {
+        "text": "South Korea births surge to fastest rate in a generation",
+        "tokens": [
+          {
+            "text": "South",
+            "lemma": "South",
+            "ner_tag": "GPE",
+            "dep_tag": "compound",
+            "head_token_text": "Korea"
+          },
+          {
+            "text": "Korea",
+            "lemma": "Korea",
+            "ner_tag": "GPE",
+            "dep_tag": "compound",
+            "head_token_text": "births"
+          },
+          {
+            "text": "births",
+            "lemma": "birth",
+            "ner_tag": "0",
+            "dep_tag": "nsubj",
+            "head_token_text": "surge"
+          },
+          {
+            "text": "surge",
+            "lemma": "surge",
+            "ner_tag": "0",
+            "dep_tag": "ROOT",
+            "head_token_text": "surge"
+          },
+          {
+            "text": "to",
+            "lemma": "to",
+            "ner_tag": "0",
+            "dep_tag": "prep",
+            "head_token_text": "surge"
+          },
+          {
+            "text": "fastest",
+            "lemma": "fast",
+            "ner_tag": "0",
+            "dep_tag": "amod",
+            "head_token_text": "rate"
+          },
+          {
+            "text": "rate",
+            "lemma": "rate",
+            "ner_tag": "0",
+            "dep_tag": "pobj",
+            "head_token_text": "to"
+          },
+          {
+            "text": "in",
+            "lemma": "in",
+            "ner_tag": "0",
+            "dep_tag": "prep",
+            "head_token_text": "surge"
+          },
+          {
+            "text": "a",
+            "lemma": "a",
+            "ner_tag": "0",
+            "dep_tag": "det",
+            "head_token_text": "generation"
+          },
+          {
+            "text": "generation",
+            "lemma": "generation",
+            "ner_tag": "0",
+            "dep_tag": "pobj",
+            "head_token_text": "in"
+          }
+        ],
+        "translation": null,
+        "is_paragraph_end": false,
+        "sentence_id": 0
+      },
+      {
         "text": "South Korea’s birthrate surged at its fastest pace in more than three decades in April, offering tentative signs of recovery in a country grappling with the world’s lowest fertility rate, official data showed.",
         "tokens": [
           {
@@ -271,11 +349,9 @@
             "head_token_text": "showed"
           }
         ],
-        "translatioin": null,
-        "id": 0
-      },
-      {
-        "is_paragraph_end": true
+        "translation": null,
+        "is_paragraph_end": false,
+        "sentence_id": 1
       },
       {
         "text": "The number of babies born in April reached 20,717, marking an 8.7% increase from the same month last year and the steepest monthly growth since April 1991, according to Statistics Korea.",
@@ -526,43 +602,9 @@
             "head_token_text": "reached"
           }
         ],
-        "translatioin": null,
-        "id": 1
-      },
-      {
-        "text": "<",
-        "tokens": [
-          {
-            "text": "<",
-            "lemma": "<",
-            "ner_tag": "0",
-            "dep_tag": "ROOT",
-            "head_token_text": "<"
-          }
-        ],
-        "translatioin": null,
-        "id": 2
-      },
-      {
-        "text": "PARAGRAPH_END>",
-        "tokens": [
-          {
-            "text": "PARAGRAPH_END",
-            "lemma": "PARAGRAPH_END",
-            "ner_tag": "0",
-            "dep_tag": "ROOT",
-            "head_token_text": "PARAGRAPH_END"
-          },
-          {
-            "text": ">",
-            "lemma": ">",
-            "ner_tag": "0",
-            "dep_tag": "punct",
-            "head_token_text": "PARAGRAPH_END"
-          }
-        ],
-        "translatioin": null,
-        "id": 3
+        "translation": null,
+        "is_paragraph_end": false,
+        "sentence_id": 2
       },
       {
         "text": "The increase extends a positive trend that began last year, with births rising for 10 consecutive months.",
@@ -701,11 +743,9 @@
             "head_token_text": "extends"
           }
         ],
-        "translatioin": null,
-        "id": 4
-      },
-      {
-        "is_paragraph_end": true
+        "translation": null,
+        "is_paragraph_end": false,
+        "sentence_id": 3
       },
       {
         "text": "“The rise in births appears to be influenced by increased marriages since last year, growth in the population of women in their early 30s, and various birth promotion policies,” a Statistics Korea official said.",
@@ -991,11 +1031,9 @@
             "head_token_text": "said"
           }
         ],
-        "translatioin": null,
-        "id": 5
-      },
-      {
-        "is_paragraph_end": true
+        "translation": null,
+        "is_paragraph_end": false,
+        "sentence_id": 4
       },
       {
         "text": "April saw 18,921 couples marry, a 4.9% increase year-on-year and the 13th consecutive month of marriage growth.",
@@ -1169,145 +1207,13 @@
             "head_token_text": "saw"
           }
         ],
-        "translatioin": null,
-        "id": 6
+        "translation": null,
+        "is_paragraph_end": false,
+        "sentence_id": 5
       },
       {
-        "text": "<PARAGRAPH_END> Related: South Korea thinktank suggests girls start school earlier to raise birthrate <PARAGRAPH_END> South Korea’s strong correlation between marriage and childbirth, with few children born outside marriage, tends to make wedding figures a key indicator for future birth trends.",
+        "text": "South Korea’s strong correlation between marriage and childbirth, with few children born outside marriage, tends to make wedding figures a key indicator for future birth trends.",
         "tokens": [
-          {
-            "text": "<",
-            "lemma": "<",
-            "ner_tag": "0",
-            "dep_tag": "dep",
-            "head_token_text": "Related"
-          },
-          {
-            "text": "PARAGRAPH_END",
-            "lemma": "PARAGRAPH_END",
-            "ner_tag": "0",
-            "dep_tag": "npadvmod",
-            "head_token_text": "Related"
-          },
-          {
-            "text": ">",
-            "lemma": ">",
-            "ner_tag": "0",
-            "dep_tag": "dep",
-            "head_token_text": "PARAGRAPH_END"
-          },
-          {
-            "text": "Related",
-            "lemma": "relate",
-            "ner_tag": "0",
-            "dep_tag": "ccomp",
-            "head_token_text": "suggests"
-          },
-          {
-            "text": ":",
-            "lemma": ":",
-            "ner_tag": "0",
-            "dep_tag": "punct",
-            "head_token_text": "Related"
-          },
-          {
-            "text": "South",
-            "lemma": "South",
-            "ner_tag": "GPE",
-            "dep_tag": "compound",
-            "head_token_text": "Korea"
-          },
-          {
-            "text": "Korea",
-            "lemma": "Korea",
-            "ner_tag": "GPE",
-            "dep_tag": "compound",
-            "head_token_text": "thinktank"
-          },
-          {
-            "text": "thinktank",
-            "lemma": "thinktank",
-            "ner_tag": "0",
-            "dep_tag": "nsubj",
-            "head_token_text": "suggests"
-          },
-          {
-            "text": "suggests",
-            "lemma": "suggest",
-            "ner_tag": "0",
-            "dep_tag": "ROOT",
-            "head_token_text": "suggests"
-          },
-          {
-            "text": "girls",
-            "lemma": "girl",
-            "ner_tag": "0",
-            "dep_tag": "nsubj",
-            "head_token_text": "start"
-          },
-          {
-            "text": "start",
-            "lemma": "start",
-            "ner_tag": "0",
-            "dep_tag": "ccomp",
-            "head_token_text": "suggests"
-          },
-          {
-            "text": "school",
-            "lemma": "school",
-            "ner_tag": "0",
-            "dep_tag": "dobj",
-            "head_token_text": "start"
-          },
-          {
-            "text": "earlier",
-            "lemma": "early",
-            "ner_tag": "0",
-            "dep_tag": "advmod",
-            "head_token_text": "start"
-          },
-          {
-            "text": "to",
-            "lemma": "to",
-            "ner_tag": "0",
-            "dep_tag": "aux",
-            "head_token_text": "raise"
-          },
-          {
-            "text": "raise",
-            "lemma": "raise",
-            "ner_tag": "0",
-            "dep_tag": "advcl",
-            "head_token_text": "start"
-          },
-          {
-            "text": "birthrate",
-            "lemma": "birthrate",
-            "ner_tag": "0",
-            "dep_tag": "amod",
-            "head_token_text": "correlation"
-          },
-          {
-            "text": "<",
-            "lemma": "<",
-            "ner_tag": "0",
-            "dep_tag": "nmod",
-            "head_token_text": "correlation"
-          },
-          {
-            "text": "PARAGRAPH_END",
-            "lemma": "PARAGRAPH_END",
-            "ner_tag": "0",
-            "dep_tag": "nmod",
-            "head_token_text": "correlation"
-          },
-          {
-            "text": ">",
-            "lemma": ">",
-            "ner_tag": "0",
-            "dep_tag": "nmod",
-            "head_token_text": "PARAGRAPH_END"
-          },
           {
             "text": "South",
             "lemma": "South",
@@ -1340,8 +1246,8 @@
             "text": "correlation",
             "lemma": "correlation",
             "ner_tag": "0",
-            "dep_tag": "dobj",
-            "head_token_text": "raise"
+            "dep_tag": "nsubj",
+            "head_token_text": "tends"
           },
           {
             "text": "between",
@@ -1383,7 +1289,7 @@
             "lemma": "with",
             "ner_tag": "0",
             "dep_tag": "prep",
-            "head_token_text": "raise"
+            "head_token_text": "correlation"
           },
           {
             "text": "few",
@@ -1425,14 +1331,14 @@
             "lemma": ",",
             "ner_tag": "0",
             "dep_tag": "punct",
-            "head_token_text": "suggests"
+            "head_token_text": "correlation"
           },
           {
             "text": "tends",
             "lemma": "tend",
             "ner_tag": "0",
-            "dep_tag": "conj",
-            "head_token_text": "suggests"
+            "dep_tag": "ROOT",
+            "head_token_text": "tends"
           },
           {
             "text": "to",
@@ -1516,46 +1422,12 @@
             "lemma": ".",
             "ner_tag": "0",
             "dep_tag": "punct",
-            "head_token_text": "suggests"
+            "head_token_text": "tends"
           }
         ],
-        "translatioin": null,
-        "id": 7
-      },
-      {
-        "text": "<",
-        "tokens": [
-          {
-            "text": "<",
-            "lemma": "<",
-            "ner_tag": "0",
-            "dep_tag": "ROOT",
-            "head_token_text": "<"
-          }
-        ],
-        "translatioin": null,
-        "id": 8
-      },
-      {
-        "text": "PARAGRAPH_END>",
-        "tokens": [
-          {
-            "text": "PARAGRAPH_END",
-            "lemma": "PARAGRAPH_END",
-            "ner_tag": "0",
-            "dep_tag": "ROOT",
-            "head_token_text": "PARAGRAPH_END"
-          },
-          {
-            "text": ">",
-            "lemma": ">",
-            "ner_tag": "0",
-            "dep_tag": "punct",
-            "head_token_text": "PARAGRAPH_END"
-          }
-        ],
-        "translatioin": null,
-        "id": 9
+        "translation": null,
+        "is_paragraph_end": false,
+        "sentence_id": 6
       },
       {
         "text": "The so-called “echo boomers” might also be contributing.",
@@ -1652,8 +1524,9 @@
             "head_token_text": "contributing"
           }
         ],
-        "translatioin": null,
-        "id": 10
+        "translation": null,
+        "is_paragraph_end": false,
+        "sentence_id": 7
       },
       {
         "text": "The large cohort born between 1991 and 1995 is now aged 29-34 and entering prime marriage and childbearing years.",
@@ -1813,8 +1686,9 @@
             "head_token_text": "is"
           }
         ],
-        "translatioin": null,
-        "id": 11
+        "translation": null,
+        "is_paragraph_end": false,
+        "sentence_id": 8
       },
       {
         "text": "Data shows that women aged 30-34 increased from 1.51 million in 2020 to 1.65 million in May this year.",
@@ -1974,11 +1848,9 @@
             "head_token_text": "shows"
           }
         ],
-        "translatioin": null,
-        "id": 12
-      },
-      {
-        "is_paragraph_end": true
+        "translation": null,
+        "is_paragraph_end": false,
+        "sentence_id": 9
       },
       {
         "text": "However, officials remain cautious about the sustainability of the trend.",
@@ -2068,8 +1940,9 @@
             "head_token_text": "remain"
           }
         ],
-        "translatioin": null,
-        "id": 13
+        "translation": null,
+        "is_paragraph_end": false,
+        "sentence_id": 10
       },
       {
         "text": "The country’s total fertility rate – or the average number of babies a woman is expected to have in her lifetime – remains at a crisis level of 0.75, well below the 2.1 needed to maintain population stability without large-scale immigration.",
@@ -2397,11 +2270,9 @@
             "head_token_text": "expected"
           }
         ],
-        "translatioin": null,
-        "id": 14
-      },
-      {
-        "is_paragraph_end": true
+        "translation": null,
+        "is_paragraph_end": false,
+        "sentence_id": 11
       },
       {
         "text": "A recent United Nations report classified South Korea among nations experiencing “ultra-low fertility”, calculating a 0.1% probability that the country will recover to sustainable birthrates within three decades.",
@@ -2652,11 +2523,9 @@
             "head_token_text": "classified"
           }
         ],
-        "translatioin": null,
-        "id": 15
-      },
-      {
-        "is_paragraph_end": true
+        "translation": null,
+        "is_paragraph_end": false,
+        "sentence_id": 12
       },
       {
         "text": "In recent years, authorities at all levels and even large corporations have launched aggressive campaigns to reverse the demographic decline, ranging from generous cash handouts to dating programmes.",
@@ -2879,33 +2748,13 @@
             "head_token_text": "launched"
           }
         ],
-        "translatioin": null,
-        "id": 16
+        "translation": null,
+        "is_paragraph_end": false,
+        "sentence_id": 13
       },
       {
-        "text": "<PARAGRAPH_END> Experts attribute South Korea’s demographic crisis to a variety of factors, including soaring housing costs, intense educational competition, demanding work culture, and changing attitudes towards marriage and family life among younger generations.",
+        "text": "Experts attribute South Korea’s demographic crisis to a variety of factors, including soaring housing costs, intense educational competition, demanding work culture, and changing attitudes towards marriage and family life among younger generations.",
         "tokens": [
-          {
-            "text": "<",
-            "lemma": "<",
-            "ner_tag": "0",
-            "dep_tag": "dep",
-            "head_token_text": "attribute"
-          },
-          {
-            "text": "PARAGRAPH_END",
-            "lemma": "PARAGRAPH_END",
-            "ner_tag": "0",
-            "dep_tag": "nmod",
-            "head_token_text": "Experts"
-          },
-          {
-            "text": ">",
-            "lemma": ">",
-            "ner_tag": "0",
-            "dep_tag": "nmod",
-            "head_token_text": "Experts"
-          },
           {
             "text": "Experts",
             "lemma": "expert",
@@ -3173,33 +3022,13 @@
             "head_token_text": "attribute"
           }
         ],
-        "translatioin": null,
-        "id": 17
+        "translation": null,
+        "is_paragraph_end": false,
+        "sentence_id": 14
       },
       {
-        "text": "<PARAGRAPH_END> Women are also increasingly delaying or forgoing childbirth due to career concerns and the burden of traditional gender roles.",
+        "text": "Women are also increasingly delaying or forgoing childbirth due to career concerns and the burden of traditional gender roles.",
         "tokens": [
-          {
-            "text": "<",
-            "lemma": "<",
-            "ner_tag": "0",
-            "dep_tag": "dep",
-            "head_token_text": "delaying"
-          },
-          {
-            "text": "PARAGRAPH_END",
-            "lemma": "PARAGRAPH_END",
-            "ner_tag": "0",
-            "dep_tag": "nmod",
-            "head_token_text": "Women"
-          },
-          {
-            "text": ">",
-            "lemma": ">",
-            "ner_tag": "0",
-            "dep_tag": "dep",
-            "head_token_text": "PARAGRAPH_END"
-          },
           {
             "text": "Women",
             "lemma": "woman",
@@ -3341,33 +3170,13 @@
             "head_token_text": "delaying"
           }
         ],
-        "translatioin": null,
-        "id": 18
+        "translation": null,
+        "is_paragraph_end": false,
+        "sentence_id": 15
       },
       {
-        "text": "<PARAGRAPH_END> President Lee Jae Myung, elected last month, has made demographic recovery a cornerstone of his new administration.",
+        "text": "President Lee Jae Myung, elected last month, has made demographic recovery a cornerstone of his new administration.",
         "tokens": [
-          {
-            "text": "<",
-            "lemma": "<",
-            "ner_tag": "0",
-            "dep_tag": "dep",
-            "head_token_text": "made"
-          },
-          {
-            "text": "PARAGRAPH_END",
-            "lemma": "PARAGRAPH_END",
-            "ner_tag": "0",
-            "dep_tag": "nmod",
-            "head_token_text": "Myung"
-          },
-          {
-            "text": ">",
-            "lemma": ">",
-            "ner_tag": "0",
-            "dep_tag": "dep",
-            "head_token_text": "PARAGRAPH_END"
-          },
           {
             "text": "President",
             "lemma": "President",
@@ -3470,7 +3279,7 @@
             "text": "cornerstone",
             "lemma": "cornerstone",
             "ner_tag": "0",
-            "dep_tag": "oprd",
+            "dep_tag": "dobj",
             "head_token_text": "made"
           },
           {
@@ -3509,43 +3318,9 @@
             "head_token_text": "made"
           }
         ],
-        "translatioin": null,
-        "id": 19
-      },
-      {
-        "text": "<",
-        "tokens": [
-          {
-            "text": "<",
-            "lemma": "<",
-            "ner_tag": "0",
-            "dep_tag": "ROOT",
-            "head_token_text": "<"
-          }
-        ],
-        "translatioin": null,
-        "id": 20
-      },
-      {
-        "text": "PARAGRAPH_END>",
-        "tokens": [
-          {
-            "text": "PARAGRAPH_END",
-            "lemma": "PARAGRAPH_END",
-            "ner_tag": "0",
-            "dep_tag": "ROOT",
-            "head_token_text": "PARAGRAPH_END"
-          },
-          {
-            "text": ">",
-            "lemma": ">",
-            "ner_tag": "0",
-            "dep_tag": "punct",
-            "head_token_text": "PARAGRAPH_END"
-          }
-        ],
-        "translatioin": null,
-        "id": 21
+        "translation": null,
+        "is_paragraph_end": false,
+        "sentence_id": 16
       },
       {
         "text": "His proposals include providing all newlywed couples with 100m won (£53,800) loans with debt forgiveness based on the number of children born, expanding child allowances to age 18, and implementing family-friendly tax reforms modelled on France’s family quotient system, which lowers taxes for families by adjusting for the number of children in the household.",
@@ -4006,33 +3781,13 @@
             "head_token_text": "include"
           }
         ],
-        "translatioin": null,
-        "id": 22
+        "translation": null,
+        "is_paragraph_end": false,
+        "sentence_id": 17
       },
       {
-        "text": "<PARAGRAPH_END> Experts have questioned whether financial incentives alone can reverse the demographic decline.",
+        "text": "Experts have questioned whether financial incentives alone can reverse the demographic decline.",
         "tokens": [
-          {
-            "text": "<",
-            "lemma": "<",
-            "ner_tag": "0",
-            "dep_tag": "dep",
-            "head_token_text": "questioned"
-          },
-          {
-            "text": "PARAGRAPH_END",
-            "lemma": "PARAGRAPH_END",
-            "ner_tag": "0",
-            "dep_tag": "nmod",
-            "head_token_text": "Experts"
-          },
-          {
-            "text": ">",
-            "lemma": ">",
-            "ner_tag": "0",
-            "dep_tag": "dep",
-            "head_token_text": "PARAGRAPH_END"
-          },
           {
             "text": "Experts",
             "lemma": "expert",
@@ -4125,33 +3880,13 @@
             "head_token_text": "questioned"
           }
         ],
-        "translatioin": null,
-        "id": 23
+        "translation": null,
+        "is_paragraph_end": false,
+        "sentence_id": 18
       },
       {
-        "text": "<PARAGRAPH_END> Hong Sok-chul, an economist at Seoul National University, told local media that while the government’s policies appeared aimed at reducing costs related to marriage and childbearing, he had doubts about whether this would lead to a birthrate rebound.",
+        "text": "Hong Sok-chul, an economist at Seoul National University, told local media that while the government’s policies appeared aimed at reducing costs related to marriage and childbearing, he had doubts about whether this would lead to a birthrate rebound.",
         "tokens": [
-          {
-            "text": "<",
-            "lemma": "<",
-            "ner_tag": "0",
-            "dep_tag": "nsubj",
-            "head_token_text": "told"
-          },
-          {
-            "text": "PARAGRAPH_END",
-            "lemma": "PARAGRAPH_END",
-            "ner_tag": "0",
-            "dep_tag": "nsubj",
-            "head_token_text": "told"
-          },
-          {
-            "text": ">",
-            "lemma": ">",
-            "ner_tag": "0",
-            "dep_tag": "dep",
-            "head_token_text": "PARAGRAPH_END"
-          },
           {
             "text": "Hong",
             "lemma": "Hong",
@@ -4468,11 +4203,9 @@
             "head_token_text": "had"
           }
         ],
-        "translatioin": null,
-        "id": 24
-      },
-      {
-        "is_paragraph_end": true
+        "translation": null,
+        "is_paragraph_end": false,
+        "sentence_id": 19
       },
       {
         "text": "“There needs to be effort to solve structural social problems,” he said.",
@@ -4590,10 +4323,13 @@
             "head_token_text": "said"
           }
         ],
-        "translatioin": null,
-        "id": 25
+        "translation": null,
+        "is_paragraph_end": true,
+        "sentence_id": 20
       }
     ],
-    "status": "processed"
+    "status": "processed",
+    "processed_at": "2025-09-16T11:16:10.779757",
+    "embedding_vector": " South Korea births surge to fastest rate in a generation South Korea’s birthrate surged at its fastest pace in more than three decades in April, offering tentative signs of recovery in a country grappling with the world’s lowest fertility rate, official data showed. The number of babies born in April reached 20,717, marking an 8.7% increase from the same month last year and the steepest monthly growth since April 1991, according to Statistics Korea. The increase extends a positive trend that began last year, with births rising for 10 consecutive months. “The rise in births appears to be influenced by increased marriages since last year, growth in the population of women in their early 30s, and various birth promotion policies,” a Statistics Korea official said. April saw 18,921 couples marry, a 4.9% increase year-on-year and the 13th consecutive month of marriage growth. South Korea’s strong correlation between marriage and childbirth, with few children born outside marriage, tends to make wedding figures a key indicator for future birth trends. The so-called “echo boomers” might also be contributing. The large cohort born between 1991 and 1995 is now aged 29-34 and entering prime marriage and childbearing years. Data shows that women aged 30-34 increased from 1.51 million in 2020 to 1.65 million in May this year. However, officials remain cautious about the sustainability of the trend. The country’s total fertility rate – or the average number of babies a woman is expected to have in her lifetime – remains at a crisis level of 0.75, well below the 2.1 needed to maintain population stability without large-scale immigration. A recent United Nations report classified South Korea among nations experiencing “ultra-low fertility”, calculating a 0.1% probability that the country will recover to sustainable birthrates within three decades. In recent years, authorities at all levels and even large corporations have launched aggressive campaigns to reverse the demographic decline, ranging from generous cash handouts to dating programmes. Experts attribute South Korea’s demographic crisis to a variety of factors, including soaring housing costs, intense educational competition, demanding work culture, and changing attitudes towards marriage and family life among younger generations. Women are also increasingly delaying or forgoing childbirth due to career concerns and the burden of traditional gender roles. President Lee Jae Myung, elected last month, has made demographic recovery a cornerstone of his new administration. His proposals include providing all newlywed couples with 100m won (£53,800) loans with debt forgiveness based on the number of children born, expanding child allowances to age 18, and implementing family-friendly tax reforms modelled on France’s family quotient system, which lowers taxes for families by adjusting for the number of children in the household. Experts have questioned whether financial incentives alone can reverse the demographic decline. Hong Sok-chul, an economist at Seoul National University, told local media that while the government’s policies appeared aimed at reducing costs related to marriage and childbearing, he had doubts about whether this would lead to a birthrate rebound. “There needs to be effort to solve structural social problems,” he said."
   }
 ]

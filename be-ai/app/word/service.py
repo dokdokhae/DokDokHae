@@ -2,6 +2,7 @@ import spacy
 import re
 import os
 import json
+from datetime import datetime
 
 try:
     nlp = spacy.load("en_core_web_sm")
@@ -13,7 +14,7 @@ except OSError:
 def save_txt(articles_to_insert, filename="articles.txt"):
         with open(filename, "w", encoding="utf-8") as f:
             json.dump(articles_to_insert, f, ensure_ascii=False, indent=2)
-        f.write("\n")
+            f.write("\n")
 class WordService:
     # def __init__(self):
     #     self.article_colletion = None
@@ -44,14 +45,13 @@ class WordService:
         await self.article_colletion.update_one({"_id": article_id}, update_doc)
 
     def _clean_text(self, text):
-        # cleaned_text = re.sub(r'Related:.*\n', '', text, flags=re.IGNORECASE)
-        # 이중 줄바꿈을 문단 종료 특수 토큰으로 변경
-        cleaned_text = re.sub(r'\n\s*\n', ' <PARAGRAPH_END> ', text, flags=re.IGNORECASE)
+        cleaned_text = re.sub(r'Related:.*\n', '', text, flags=re.IGNORECASE)
         cleaned_text = re.sub(r'\s+', ' ', cleaned_text)
-        print(cleaned_text.strip())
-        return cleaned_text.strip()
+        paragraphs = re.split(r'\n\s*\n', cleaned_text)
+
+        return [p.strip() for p in paragraphs if p.strip()]
     
-    def _process_sentence(self, sentence):
+    def _process_sentence(self, sentence, paragraph_end):
         doc = nlp(sentence)
         tokens = []
         for token in doc:
@@ -65,7 +65,8 @@ class WordService:
         return {
             "text": sentence,
             "tokens": tokens,
-            "translatioin": None,
+            "translation": None,
+            "is_paragraph_end": paragraph_end,
         }
     
     def process_news_article(self, article):
@@ -73,34 +74,44 @@ class WordService:
         print(f"Processing article: {title}")
 
         try:
-            cleaned_content = self._clean_text(article["raw_content"])
-            doc = nlp(cleaned_content)
+            # cleaned_content = self._clean_text(article["raw_content"])
+            paragraphs = self._clean_text(article["raw_content"])
 
             processed_sentences = []
             text_for_embedding = ""
-            sentence_idx = 0
 
-            for sent in doc.sents:
-                sentence_text = sent.text.strip()
-                if not sentence_text:
-                    continue
+            title_data = self._process_sentence(title, False)
+            title_data["sentence_id"] = 0
+            processed_sentences.append(title_data)
+            text_for_embedding += " " + title
 
-                if sentence_text == "<PARAGRAPH_END>":
-                    processed_sentences.append({
-                        "is_paragraph_end": True
-                    })
-                    continue
+            sentence_id = 1
 
-                sentence_data = self._process_sentence(sentence_text)
-                sentence_data["id"] = sentence_idx
+            for i, paragraph in enumerate(paragraphs):
+                doc = nlp(paragraph)
 
-                processed_sentences.append(sentence_data)
-                text_for_embedding += " " + sentence_text
-                sentence_idx += 1
+                for j, sent in enumerate(doc.sents):
+                    sentence_text = sent.text.strip()
+                    if not sentence_text:
+                        continue
+
+                    is_paragraph_end = (i == len(paragraph) -1 and j == len(list(doc.sents)) - 1) or (j == len(list(doc.sents)) -1)
+
+                    sentence_data = self._process_sentence(sentence_text, is_paragraph_end)
+
+                    # 번역 및 난이도 예측 추가 예정
+
+                    sentence_data["sentence_id"] = sentence_id
+
+                    processed_sentences.append(sentence_data)
+                    text_for_embedding += " " + sentence_text
+                    sentence_id += 1
 
             article_update = {
                 "sentences" : processed_sentences,
                 "status": "processed",
+                "processed_at": datetime.now().isoformat(),
+                "embedding_vector": text_for_embedding
             }
 
             save_txt([article_update], 'processed_articles.txt')
@@ -111,7 +122,7 @@ class WordService:
             print(f"Error cleaning content for article {title}: {e}")
 
 service = WordService(output_dir="output")
-articles = service.get_raw_articles("articles.txt")
+articles = service.get_raw_articles("c:/PJT/S13P21A104/be-ai/articles.txt")
 
 for article in articles:
     service.process_news_article(article)

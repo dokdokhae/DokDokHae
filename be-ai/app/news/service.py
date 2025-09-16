@@ -63,13 +63,21 @@ class NewsService:
                     "title": result.get("webTitle", ""),
                     "url": result.get("webUrl", ""),
                     "raw_content": formatted_content,
-                    "source": "The Guardian",
                     "published_at": result.get("webPublicationDate", ""),
-                    "status": "raw",  # Initial status
-                    "processed_at": None,
+                    "status": "raw",
                     "difficulty": None,
                     "sentences": [],  # Empty for now, to be filled in later stages
                     "category": category,
+                    "thumbnail": result.get("fields", {}).get("thumbnail", ""),
+                    "embedding_vector": [],
+                    "view_7d": 0,
+                    "like_7d": 0,
+                    "grade_7d": 0,
+                    "popularity_7d": 0,
+                    "popularity_updated_at": None,
+                    "processed_at": None,
+                    "created_at": datetime.now().isoformat(),
+                    "updated_at": datetime.now().isoformat(),
                 }
                 articles_to_insert.append(article)
 
