@@ -158,5 +158,6 @@ export const sentenceCards = newsDoc.sentences.map((s) => {
     originalText: s.text,
     translatedText: s.translation,
     grammarAnalysis: grammar,
+    tokens: s.tokens,
   };
 });

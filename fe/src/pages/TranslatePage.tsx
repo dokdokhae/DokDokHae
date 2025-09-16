@@ -94,6 +94,7 @@ export const TranslatePage: React.FC = () => {
             originalText={titleCard.originalText}
             translatedText={translations[0] || ''}
             grammarAnalysis={titleCard.grammarAnalysis}
+            tokens={[]} // 제목은 토큰이 없으므로 빈 배열
             isBookmarked={isTitleScrapped}
             onToggleBookmark={handleTitleScrap}
             onTranslationChange={(text) => handleTranslationChange(0, text)}
@@ -106,6 +107,7 @@ export const TranslatePage: React.FC = () => {
                 originalText={c.originalText}
                 translatedText={translations[c.sentenceNumber] || ''}
                 grammarAnalysis={c.grammarAnalysis}
+                tokens={c.tokens}
                 isBookmarked={scraps.has(c.sentenceNumber)}
                 onToggleBookmark={() => toggleScrap(c.sentenceNumber)}
                 onTranslationChange={(text) => handleTranslationChange(c.sentenceNumber, text)}

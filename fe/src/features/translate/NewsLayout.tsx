@@ -17,20 +17,19 @@ export const NewsLayout: React.FC<NewsLayoutProps> = ({
     selected = null,
     scraps = [],
     onSelect,
-    onTitleScrap,
     isTitleScrapped = false,
     setSentenceRef,
 }) => {
     const scrapSet = React.useMemo(() => new Set(scraps), [scraps]);
 
     return (
-        <div style={{ minHeight: '70vh', overflowY: 'auto' }}>
+        <div style={{ minHeight: '70vh', overflowY: 'auto', border: '1px solid var(--color-neutral-dark-100)', borderRadius: '12px', padding: '8px' }}>
             <div
                 role="button"
                 tabIndex={0}
-                onClick={onTitleScrap}
+                onClick={() => onSelect?.(0)}
                 onKeyDown={(e) => {
-                    if (e.key === 'Enter' || e.key === ' ') onTitleScrap?.();
+                    if (e.key === 'Enter' || e.key === ' ') onSelect?.(0);
                 }}
                 style={{
                     cursor: 'pointer',
