@@ -2,7 +2,9 @@ import spacy
 import re
 import os
 import json
+import asyncio
 from datetime import datetime
+from app.models.embedding_model import SBERTEmbedder
 
 try:
     nlp = spacy.load("en_core_web_sm")
@@ -22,23 +24,16 @@ class WordService:
     def __init__(self, output_dir):
         self.output_dir = output_dir
         os.makedirs(self.output_dir, exist_ok=True)
+        self.article_collection = None
+        self.embedding_model = SBERTEmbedder()
     ##### mongo db 연결 전
     def get_raw_articles(self, filepath):
         with open(filepath, "r", encoding="utf-8") as f:
             lines = f.readlines()
-            # articles = f.read()
         articles = "".join(lines[2:])
         print(articles[:100])
         raw_articles = json.loads(articles)
         return raw_articles
-        # articles = []
-        # for raw in raw_articles:
-        #     try:
-        #         article = ast.literal_eval(raw)
-        #         articles.append(article)
-        #     except Exception as e:
-        #         print(f"Error parsing article: {e}")
-        # return articles
 #####
     async def update_article_data(self, article_id, update_fields):
         update_doc = {"$set": update_fields}
@@ -69,7 +64,7 @@ class WordService:
             "is_paragraph_end": paragraph_end,
         }
     
-    def process_news_article(self, article):
+    async def process_news_article(self, article):
         title = article.get("title", "")
         print(f"Processing article: {title}")
 
@@ -95,7 +90,7 @@ class WordService:
                     if not sentence_text:
                         continue
 
-                    is_paragraph_end = (i == len(paragraph) -1 and j == len(list(doc.sents)) - 1) or (j == len(list(doc.sents)) -1)
+                    is_paragraph_end = (i == len(paragraphs) -1 and j == len(list(doc.sents)) - 1) or (j == len(list(doc.sents)) -1)
 
                     sentence_data = self._process_sentence(sentence_text, is_paragraph_end)
 
@@ -107,11 +102,13 @@ class WordService:
                     text_for_embedding += " " + sentence_text
                     sentence_id += 1
 
+            embedding_vector = await self.embedding_model.get_embedding(text_for_embedding)
+
             article_update = {
                 "sentences" : processed_sentences,
                 "status": "processed",
                 "processed_at": datetime.now().isoformat(),
-                "embedding_vector": text_for_embedding
+                "embedding_vector": embedding_vector,
             }
 
             save_txt([article_update], 'processed_articles.txt')
@@ -121,8 +118,14 @@ class WordService:
         except Exception as e:
             print(f"Error cleaning content for article {title}: {e}")
 
-service = WordService(output_dir="output")
-articles = service.get_raw_articles("c:/PJT/S13P21A104/be-ai/articles.txt")
+async def main():
 
-for article in articles:
-    service.process_news_article(article)
+
+    service = WordService(output_dir="output")
+    articles = service.get_raw_articles("c:/PJT/S13P21A104/be-ai/articles.txt")
+
+    for article in articles:
+        await service.process_news_article(article)
+
+if __name__ == "__main__":
+    asyncio.run(main())
