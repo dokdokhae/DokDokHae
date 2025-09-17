@@ -4,14 +4,18 @@ import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import ssafy.dokdokhae.article.controller.request.WordBookmarkPostRequest;
 import ssafy.dokdokhae.article.controller.response.ArticleDetailGetResponse;
 import ssafy.dokdokhae.article.service.ArticleLikeService;
 import ssafy.dokdokhae.article.service.ArticleService;
 import ssafy.dokdokhae.article.service.SentenceBookmarkService;
+import ssafy.dokdokhae.article.service.WordBookmarkService;
 import ssafy.dokdokhae.common.docs.ArticleControllerDocs;
 import ssafy.dokdokhae.common.response.ApiSuccessResponse;
 import ssafy.dokdokhae.common.security.annotation.AuthMember;
@@ -24,6 +28,7 @@ public class ArticleController implements ArticleControllerDocs {
 	private final ArticleLikeService articleLikeService;
 	private final ArticleService articleService;
 	private final SentenceBookmarkService sentenceBookmarkService;
+	private final WordBookmarkService wordBookmarkService;
 
 	@PostMapping("/{articleId}/like")
 	public ApiSuccessResponse<Void> likeArticle(@AuthMember Member member, @PathVariable(name = "articleId") String articleId) {
@@ -51,6 +56,12 @@ public class ArticleController implements ArticleControllerDocs {
 	@DeleteMapping("/{articleId}/sentences/{sentenceId}")
 	public ApiSuccessResponse<Void> unbookmarkSentence(@AuthMember Member member, @PathVariable(name = "articleId") String articleId, @PathVariable(name = "sentenceId") Integer sentenceId) {
 		sentenceBookmarkService.unbookmarkSentence(member, articleId, sentenceId);
+		return ApiSuccessResponse.of();
+	}
+
+	@PostMapping("/{articleId}/word")
+	public ApiSuccessResponse<Void> bookmarkWord(@AuthMember Member member, @PathVariable(name = "articleId") String articleId, @Valid @RequestBody WordBookmarkPostRequest request) {
+		wordBookmarkService.bookmarkWord(member, articleId, request);
 		return ApiSuccessResponse.of();
 	}
 }
