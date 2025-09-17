@@ -10,10 +10,10 @@ public class FilterConfig {
 
   @Bean
   public RouteLocator gatewayRoutes(RouteLocatorBuilder builder) {
-    return builder.routes()
-        .route("example_route", r -> r.path("/example/**")
-            .uri("http://example.com"))
-        .build();
+      return builder.routes()
+          .route("biz-api", r -> r.path("/api/biz/v1/**")
+              .filters(f -> f.addResponseHeader("X-Biz-Version", "v1"))
+              .uri("http://localhost:8081"))
+          .build();
   }
-
 }
