@@ -1,0 +1,94 @@
+import React from 'react';
+
+export interface NewsLayoutProps {
+    title: string;
+    sentences: { sentenceNumber: number; originalText: string }[];
+    selected?: number | null;
+    scraps?: number[]; // 스크랩된 문장 번호 배열
+    onSelect?: (n: number) => void;
+    onTitleScrap?: () => void; // 타이틀 스크랩 토글
+    isTitleScrapped?: boolean; // 타이틀 스크랩 상태
+    setSentenceRef?: (sentenceNumber: number) => (el: HTMLDivElement | null) => void;
+    /** 빨간색으로 표시할 '틀린 문장' 번호 목록 (리포트에서 사용) */
+    wrongSentenceNumbers?: number[];
+}
+
+export const NewsLayout: React.FC<NewsLayoutProps> = ({
+    title,
+    sentences,
+    selected = null,
+    scraps = [],
+    onSelect,
+    isTitleScrapped = false,
+    setSentenceRef,
+    wrongSentenceNumbers,
+}) => {
+    const scrapSet = React.useMemo(() => new Set(scraps), [scraps]);
+
+    return (
+        <div style={{ height: 'auto', overflowY: 'auto', background: "var(--color-neutral-light-300)", border: '1px solid var(--color-neutral-light-500)', borderRadius: '12px', padding: '16px' }}>
+            <div
+                role="button"
+                tabIndex={0}
+                onClick={() => onSelect?.(0)}
+                onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') onSelect?.(0);
+                }}
+                style={{
+                    cursor: 'pointer',
+                    borderRadius: '6px',
+                    padding: '4px 0px', // Y-padding 줄임
+                    marginBottom: 16,
+                    transition: 'background 0.2s ease',
+                }}
+            >
+                <h3 className='h3' style={{ 
+                    margin: 0, 
+                    display: 'inline', 
+                    padding: '4px 12px',
+                    borderRadius: '6px',
+                    background: isTitleScrapped ? 'linear-gradient(0deg, var(--color-primary-100), var(--color-primary-100))' : 'transparent',
+                    transition: 'background 0.2s ease',
+                    boxDecorationBreak: 'clone', /* 줄바꿈 시에도 스타일 유지 */
+                }}>{title}</h3>
+            </div>
+            <div>
+                {sentences.map((c) => (
+                    <div key={c.sentenceNumber} ref={setSentenceRef?.(c.sentenceNumber)}>
+                        <div
+                            role="button"
+                            tabIndex={0}
+                            onClick={() => onSelect?.(c.sentenceNumber)}
+                            onKeyDown={(e) => {
+                                if (e.key === 'Enter' || e.key === ' ') onSelect?.(c.sentenceNumber);
+                            }}
+                            style={{
+                                cursor: 'pointer',
+                                borderRadius: '6px',
+                                padding: '2px 0px', // Y-padding 줄임
+                                transition: 'background 0.2s ease, border 0.2s ease',
+                            }}
+                            aria-pressed={selected === c.sentenceNumber}
+                        >
+                            <p className='p1' style={{
+                                display: 'inline',
+                                padding: '3px 12px',
+                                borderRadius: '6px',
+                                background: scrapSet.has(c.sentenceNumber)
+                                    ? 'linear-gradient(0deg, var(--color-primary-100), var(--color-primary-100))'
+                                    : selected === c.sentenceNumber ? 'var(--color-neutral-light-300)' : 'transparent',
+                                transition: 'background 0.2s ease',
+                                boxDecorationBreak: 'clone', /* 줄바꿈 시에도 스타일 유지 */
+                                color: 'var(--color-neutral-dark-900)',
+                            }}>
+                                <span style={wrongSentenceNumbers?.includes(c.sentenceNumber) ? { color: 'var(--color-error-900)' } : undefined}>
+                                    {c.originalText}
+                                </span>
+                            </p>
+                        </div>
+                    </div>
+                ))}
+            </div>
+        </div>
+    );
+};

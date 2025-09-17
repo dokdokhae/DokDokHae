@@ -2,6 +2,7 @@ package ssafy.dokdokhae.common.docs;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import ssafy.dokdokhae.article.controller.response.ArticleDetailGetResponse;
 import ssafy.dokdokhae.common.response.ApiSuccessResponse;
 import ssafy.dokdokhae.member.domain.Member;
 
@@ -13,4 +14,13 @@ public interface ArticleControllerDocs {
 
 	@Operation(summary = "뉴스 기사 좋아요 취소", description = "사용자가 눌렀던 좋아요를 취소합니다.")
 	ApiSuccessResponse<Void> unlikeArticle(Member member, String articleId);
+
+	@Operation(summary = "뉴스 기사 상세 조회", description = "뉴스 기사 상세 정보를 조회합니다.")
+	ApiSuccessResponse<ArticleDetailGetResponse> getArticle(Member member, String articleId);
+
+	@Operation(summary = "뉴스 기사 문장 즐겨찾기", description = "사용자가 특정 뉴스 기사의 문장을 즐겨찾기합니다.")
+	ApiSuccessResponse<Void> bookmarkSentence(Member member, String articleId, Integer sentenceId);
+
+	@Operation(summary = "뉴스 기사 문장 즐겨찾기 취소", description = "사용자가 눌렀던 문장 즐겨찾기를 취소합니다.")
+	ApiSuccessResponse<Void> unbookmarkSentence(Member member, String articleId, Integer sentenceId);
 }

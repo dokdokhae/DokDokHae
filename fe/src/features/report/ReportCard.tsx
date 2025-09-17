@@ -48,7 +48,7 @@ export const ReportCard: React.FC<ReportCardProps> = ({
         </button>
       </div>
 
-      <div className="rc-description p1">{description}</div>
+      <div className="rc-description">{description}</div>
 
       <div className="rc-row p1">
         <span className="rc-label">내가 작성한 답 :</span>
@@ -62,7 +62,7 @@ export const ReportCard: React.FC<ReportCardProps> = ({
 
       {!isCorrect && aiFeedback && (
         <div className="rc-feedback">
-          <div className="rc-feedback__title p1">AI의 조언 및 첨삭</div>
+          <div className="rc-feedback__title">AI의 조언 및 첨삭</div>
           <div className="rc-feedback__content p1">{aiFeedback}</div>
         </div>
       )}

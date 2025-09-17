@@ -17,5 +17,4 @@ public class ArticleAdapter {
 		return articleRepository.findById(articleId)
 			.orElseThrow(() -> new BizException(ARTICLE_NOT_FOUND));
 	}
-
 }
