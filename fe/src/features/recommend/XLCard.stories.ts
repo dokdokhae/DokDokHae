@@ -46,7 +46,7 @@ export const WithImage: Story = {
     description: "기본 형태의 요약 영역",   
     category: "category", 
     publishedAt: "yyyy-mm-dd",  
-    urlToImage: "https://mdn.github.io/shared-assets/images/examples/balloon.jpg",
+    urlToImage: "https://placehold.co/640x426",
     isLike: false,
   },
 };
