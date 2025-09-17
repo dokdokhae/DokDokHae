@@ -7,11 +7,20 @@ from apscheduler.triggers.cron import CronTrigger
 from app.core.config import settings
 from app.db.mongo import connect_mongo, close_mongo
 from app.news.service import NewsService
+from app.word.service import WordService
 from app.recommend.api import router as eventsRouter
 from fastapi import Request
 from app.common.utils import fail, success
 from fastapi.exceptions import RequestValidationError
 from fastapi import HTTPException
+
+async def news_collection_and_preprocess():
+    NewsService().fetch_api_news()
+    ### mongo db 연결 전
+    service = WordService(output_dir="output")
+    articles = service.get_raw_articles("c:/PJT/S13P21A104/be-ai/articles.txt")
+    for article in articles:
+        await service.process_news_article(article)
 
 @asynccontextmanager
 async def lifeSpan(app: FastAPI):
@@ -19,8 +28,8 @@ async def lifeSpan(app: FastAPI):
 
     scheduler = AsyncIOScheduler()
     scheduler.add_job(
-        NewsService().fetch_api_news,
-        trigger=CronTrigger(hour=14, minute=8),
+        news_collection_and_preprocess,
+        trigger=CronTrigger(hour=2, minute=0),
         id="news_collection_job",
         name="Daily News Collection Job",
         replace_existing=True,

@@ -6,12 +6,11 @@ from bs4 import BeautifulSoup
 from app.core.config import settings
 # from app.db.mongo import get_mongo
 from app.news.utils import categorize
+from app.core.logging import logger
 
-from dotenv import load_dotenv
-import os
 import json
 
-load_dotenv()
+## mongo db 연동 전
 def save_txt(articles_to_insert, filename="articles.txt"):
         with open(filename, "w", encoding="utf-8") as f:
             f.write(f"작성 시간: {datetime.now().isoformat()}\n\n")
@@ -24,10 +23,8 @@ class NewsService:
         self.api_key = THE_GUARDIAN_API_KEY
         self.base_url = "https://content.guardianapis.com/search"
 
-    
-
     def fetch_api_news(self):
-        print("starting news collection job...")
+        logger.info("starting news collection job...")
         today_str = datetime.now().strftime("%Y-%m-%d")
 
         params = {
@@ -47,7 +44,7 @@ class NewsService:
             articles_to_insert = []
             for result in data.get("response", {}).get("results", []):
                 if not result.get("fields", {}).get("body"):
-                    continue  # Skip articles without body text
+                    continue
 
                 soup = BeautifulSoup(result["fields"]["body"], "html.parser")
                 paragraphs = [p.get_text().strip() for p in soup.find_all("p")]
@@ -66,7 +63,7 @@ class NewsService:
                     "published_at": result.get("webPublicationDate", ""),
                     "status": "raw",
                     "difficulty": None,
-                    "sentences": [],  # Empty for now, to be filled in later stages
+                    "sentences": [],
                     "category": category,
                     "thumbnail": result.get("fields", {}).get("thumbnail", ""),
                     "embedding_vector": [],
@@ -93,8 +90,8 @@ class NewsService:
             #     print("No articles found to insert.")
 
         except requests.exceptions.RequestException as e:
-            print(f"Failed to fetch articles from Guardian API: {e}")
+            logger.error(f"Failed to fetch articles from Guardian API: {e}")
         except Exception as e:
-            print(f"An unexpected error occurred: {e}")
+            logger.error(f"An unexpected error occurred: {e}")
 
 # NewsService().fetch_api_news()

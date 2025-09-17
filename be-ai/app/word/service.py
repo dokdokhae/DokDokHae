@@ -6,6 +6,7 @@ import asyncio
 from datetime import datetime
 from app.models.embedding_model import SBERTEmbedder
 from app.models.translation_model import PapagoTranslator
+from app.core.logging import logger
 
 try:
     nlp = spacy.load("en_core_web_sm")
@@ -23,6 +24,8 @@ class WordService:
     #     self.article_colletion = None
 
     def __init__(self, output_dir):
+        self.logger = logger
+
         self.output_dir = output_dir
         os.makedirs(self.output_dir, exist_ok=True)
         self.article_collection = None
@@ -33,7 +36,7 @@ class WordService:
         with open(filepath, "r", encoding="utf-8") as f:
             lines = f.readlines()
         articles = "".join(lines[2:])
-        print(articles[:100])
+        
         raw_articles = json.loads(articles)
         return raw_articles
 #####
@@ -69,10 +72,9 @@ class WordService:
     
     async def process_news_article(self, article):
         title = article.get("title", "")
-        print(f"Processing article: {title}")
+        logger.info(f"Processing article: {title}")
 
         try:
-            # cleaned_content = self._clean_text(article["raw_content"])
             paragraphs = self._clean_text(article["raw_content"])
 
             processed_sentences = []
@@ -117,11 +119,10 @@ class WordService:
             # await self.update_article_data(article["_id"], article_update)
 
         except Exception as e:
-            print(f"Error cleaning content for article {title}: {e}")
+            logger.error(f"Error cleaning content for article {title}: {e}")
 
+# 테스트용
 async def main():
-
-
     service = WordService(output_dir="output")
     articles = service.get_raw_articles("c:/PJT/S13P21A104/be-ai/articles.txt")
 
