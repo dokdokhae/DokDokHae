@@ -44,17 +44,17 @@ const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose }) => {
           <div className="social-login-buttons">
             <Button onClick={handleGoogleLogin} size="large" style={{ backgroundColor: "var(--color-neutral-light-100)", border:"1px solid var(--color-neutral-light-500)", borderRadius: "6px", boxShadow: "0 1px 1px rgba(0, 0, 0, 0.1)"}}>
               <GoogleIcon />
-              <span className="h5" style={{ marginLeft: '20px', fontWeight: '800' }}>구글로 로그인</span>
+              <span className="h5" style={{ marginLeft: '20px' }}>구글로 로그인</span>
             </Button>
 
             <Button onClick={handleKakaoLogin} size="large" style={{ backgroundColor: "var(--color-neutral-light-100)", border:"1px solid var(--color-neutral-light-500)", borderRadius: "6px", boxShadow: "0 1px 1px rgba(0, 0, 0, 0.1)"}}>
               <KakaoIcon />
-              <span className="h5"style={{ marginLeft: '20px', fontWeight: '800' }}>카카오로 로그인</span>
+              <span className="h5"style={{ marginLeft: '20px' }}>카카오로 로그인</span>
             </Button>
             
             <Button onClick={handleNaverLogin} size="large" style={{ backgroundColor: "var(--color-neutral-light-100)", border:"1px solid var(--color-neutral-light-500)", borderRadius: "6px", marginBottom: "70px", boxShadow: "0 1px 1px rgba(0, 0, 0, 0.1)"}}>
               <NaverIcon />
-              <span className="h5" style={{ marginLeft: '20px', fontWeight: '800' }}>네이버로 로그인</span>
+              <span className="h5" style={{ marginLeft: '20px' }}>네이버로 로그인</span>
             </Button>
           </div>
         </div>
