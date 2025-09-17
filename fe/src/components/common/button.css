@@ -4,6 +4,7 @@
   border: none;
   font-family: var(--font-family-primary);
   line-height: var(--line-height-auto);
+  position: relative;
 }
 .button--primary {
   background-color: var(--color-primary-900);
@@ -38,10 +39,29 @@
   font-size: var(--font-size-h4);
   font-weight: var(--font-weight-semibold);
 }
+
 .button--large {
   width: 320px;
   height: 50px;
   border-radius: 12px;
   font-size: var(--font-size-h4);
   font-weight: var(--font-weight-semibold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.button--large svg {
+  width: 20px;
+  height: 20px;
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.button--large span {
+  text-align: center;
+  flex: 1;
 }
