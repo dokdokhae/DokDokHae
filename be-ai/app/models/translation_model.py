@@ -1,8 +1,6 @@
 # ai-service/app/models/translator_model.py
-import requests
-import asyncio
 from typing import Optional
-
+import httpx
 from app.core.config import settings
 
 class PapagoTranslator:
@@ -27,10 +25,9 @@ class PapagoTranslator:
             'text': text
         }
         
-        # requests 라이브러리는 동기적이지만, asyncio.to_thread를 사용하여 비동기처럼 호출
-        loop = asyncio.get_event_loop()
         try:
-            response = await loop.run_in_executor(None, lambda: requests.post(self.url, headers=self.headers, json=data))
+            async with httpx.AsyncClient() as client:
+                response = await client.post(self.url, headers=self.headers, json=data)
             rescode = response.status_code
             print(f"Response Code: {rescode}")
             if rescode != 200:
@@ -40,7 +37,7 @@ class PapagoTranslator:
             translated_text = translation['message']['result']['translatedText']
             return translated_text
             
-        except requests.exceptions.HTTPError as err:
+        except httpx.HTTPStatusError as err:
             print(f"HTTP Error during translation: {err}")
             return None
         except Exception as e:
