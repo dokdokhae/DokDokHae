@@ -1,0 +1,145 @@
+import { MypageButton } from "../features/mypage/MypageButton";
+import StorageIcon from "../assets/icons/storage_24dp_1F1F1F_FILL0_wght400_GRAD0_opsz24.svg?react";
+import CloseIcon from "../assets/icons/close_small_24dp_1F1F1F_FILL0_wght400_GRAD0_opsz24.svg?react";
+import { StorageItem } from "../features/mypage/StorageItem";
+
+
+const username: string = "김독도독";
+const userData = {
+  "status": "SUCCESS",
+  "data": {
+    "storage": 4045.33, // KB 통일
+    "done" : 2
+  }
+}
+
+
+const myPageLinks: Array<"vocab" | "favorite" | "history"> = [
+  "vocab",
+  "favorite",
+  "history",
+];
+
+const MyPage = () => {
+
+  return (
+    <div
+      style={{
+        width: "60%",
+        minWidth: "560px",
+        maxWidth: "855px",
+        padding: "50px 0",
+        margin: "0 auto",
+        display: "flex",
+        flexDirection: "column",
+        gap: "40px",
+        // justifyContent: "flex-start",
+        // alignItems: "center",
+      }}
+    >
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          gap: "10px",
+        }}
+      >
+        <p>환영합니다</p>
+        <h2>{username}님</h2>
+      </div>
+      <div
+        style={{
+          width: "100%",
+          height: "475px",
+          border: "1px solid var(--color-neutral-light-500)",
+          borderRadius: "6px",
+          background: "var(--color-neutral-light-500)",
+          display: "flex",
+          flexDirection: "column",
+        }}
+      >
+        <div
+          style={{
+            display: "flex",
+            width: "150px",
+            height: "30px",
+            marginTop: "5px",
+            marginLeft: "5px",
+            background: "white",
+            borderRadius: "6px 6px 0px 0px",
+            // justifyContent: "space-between",
+            alignItems: "center",
+            // alignContent: "center",
+            overflow: "hidden",
+            padding: "0px 3px",
+          }}
+        >
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "row",
+              alignItems: "center",
+              gap: "5px"
+            }}
+          >
+            <StorageIcon width={"20px"} height={"20px"} />
+            <p>내 저장소</p>
+          </div>
+          <CloseIcon width={"20px"} height={"20px"} />
+        </div>
+        <div
+          style={{
+            width: "100%",
+            height: "440px",
+            background: "white",
+            borderRadius: "0px 0px 6px 6px",
+            display: "flex",
+            flexDirection: "column",
+            gap: "10px",
+            justifyContent: "flex-start",
+            alignItems: "flex-start",
+          }}
+        >
+          <h3
+            style={{
+              marginTop: "20px",
+              marginLeft: "20px"
+            }}
+          >내 학습 저장소</h3>
+            <div
+            style={{
+              width: "98%",
+              minWidth: "270px",
+              display: "flex",
+              gap: "9px",
+              flexWrap: "wrap",
+              margin: "0 auto"
+            }}
+            >
+            {Array.from({ length: userData.data.done }).map((_, idx) => (
+              <StorageItem key={idx} isFull={true} />
+            ))}
+            <StorageItem isFull={false} storage={ userData.data.storage - (1440 * userData.data.done) }  />
+            </div>
+        </div>
+      </div>
+      <div
+        style={{
+          width: "100%",
+          display: "flex",
+          justifyContent: "space-between",
+        }}
+      >
+        {myPageLinks.map((type, index) => (
+          <MypageButton
+            key={index}
+            type={type}
+            onClick={() => console.log(`${type}으로 이동`)}
+          />
+        ))}
+      </div>
+    </div>
+  );
+};
+
+export default MyPage;
