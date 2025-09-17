@@ -10,6 +10,11 @@ class Settings(BaseSettings):
     MYSQL_URL: str
 
     GUARDIAN_KEY: str
+    JWT_SECRET: str
+
+    REDIS_HOST: str
+    REDIS_PORT: int
+    REDIS_DB: int
 
     NAVER_CLIENT_ID: str
     NAVER_CLIENT_SECRET: str

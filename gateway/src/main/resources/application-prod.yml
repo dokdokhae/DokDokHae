@@ -1,0 +1,22 @@
+spring:
+  profiles:
+    active: prod
+  config:
+    import: application-secret.yml
+
+  cloud:
+    gateway:
+      routes:
+        - id: biz-api
+          uri: ${DOMAIN.PROD}:8081
+          predicates:
+            - Path=/api/biz/v1/**
+          filters:
+            - StripPrefix=2   # "/api/biz" 부분 잘라냄
+
+        - id: ai-api
+          uri: ${DOMAIN.PROD}:8082
+          predicates:
+            - Path=/api/ai/v1/**
+          filters:
+            - StripPrefix=2

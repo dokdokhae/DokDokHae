@@ -1,20 +1,19 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { fn } from 'storybook/test';
 
 import { MypageButton } from "./MypageButton";
 
 const meta = {
   title: "Features/MypageButton",
   component: MypageButton,
-  // parameters: {
-
-  // },
+  parameters: {
+    layout: "centered",
+  },
   tags: ["autodocs"],
   // argTypes: {XLCard
 
   // },
   args: { 
-    onClick: fn()
+    // onClick: fn()
   },
 } satisfies Meta<typeof MypageButton>;
 

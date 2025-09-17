@@ -30,13 +30,13 @@ interface MyButtonProps {
   onClick?: () => void;
 }
 
-export const MypageButton = ({type}: MyButtonProps) => {
+export const MypageButton = ({ type, onClick }: MyButtonProps) => {
   const { title, description, Icon, fill } = buttonConfig[type];
 
   return (
-    <div className="button-container">
+    <div className="button-container" onClick={onClick}>
       <div className="content">
-        <Icon fill={fill}/>
+        <Icon fill={fill} />
         <h5>{title}</h5>
         <p>{description}</p>
       </div>
