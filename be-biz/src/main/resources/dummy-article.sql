@@ -1,8 +1,8 @@
-db.news_articles.insertOne({
+db.article.insertOne({
     "news_id": "world/2025/jun/26/south-korea-birthrate-surge",
     "title": "South Korea births surge to fastest rate in a generation",
     "url": "https://www.theguardian.com/world/2025/jun/26/south-korea-birthrate-surge",
-    "raw_content": "South Korea’s birthrate surged at its fastest pace in more than three decades in April, offering tenta...,
+    "raw_content": "South Korea’s birthrate surged at its fastest pace in more than three decades in April, offering tenta...",
     "published_at": "2025-06-26T05:15:02Z",
     "status": "raw",
     "difficulty": 65,

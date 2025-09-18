@@ -3,6 +3,7 @@ package ssafy.dokdokhae.article.service;
 import org.springframework.stereotype.Service;
 
 import lombok.RequiredArgsConstructor;
+import ssafy.dokdokhae.article.controller.request.WordBookmarkDeleteRequest;
 import ssafy.dokdokhae.article.controller.request.WordBookmarkPostRequest;
 import ssafy.dokdokhae.article.domain.Article;
 import ssafy.dokdokhae.article.repository.ArticleAdapter;
@@ -20,5 +21,9 @@ public class WordBookmarkService {
 		article.validateSentenceExists(request.sentenceId());
 
 		wordBookmarkAdapter.bookmarkWord(member, request.word(), article, request.sentenceId());
+	}
+
+	public void unbookmarkWord(Member member, WordBookmarkDeleteRequest request) {
+		wordBookmarkAdapter.unbookmarkWord(member, request.word());
 	}
 }

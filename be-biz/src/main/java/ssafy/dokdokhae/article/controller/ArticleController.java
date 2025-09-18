@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import ssafy.dokdokhae.article.controller.request.WordBookmarkDeleteRequest;
 import ssafy.dokdokhae.article.controller.request.WordBookmarkPostRequest;
 import ssafy.dokdokhae.article.controller.response.ArticleDetailGetResponse;
 import ssafy.dokdokhae.article.service.ArticleLikeService;
@@ -62,6 +63,12 @@ public class ArticleController implements ArticleControllerDocs {
 	@PostMapping("/{articleId}/word")
 	public ApiSuccessResponse<Void> bookmarkWord(@AuthMember Member member, @PathVariable(name = "articleId") String articleId, @Valid @RequestBody WordBookmarkPostRequest request) {
 		wordBookmarkService.bookmarkWord(member, articleId, request);
+		return ApiSuccessResponse.of();
+	}
+
+	@DeleteMapping("/{articleId}/word")
+	public ApiSuccessResponse<Void> unbookmarkWord(@AuthMember Member member, @Valid @RequestBody WordBookmarkDeleteRequest request) {
+		wordBookmarkService.unbookmarkWord(member, request);
 		return ApiSuccessResponse.of();
 	}
 }

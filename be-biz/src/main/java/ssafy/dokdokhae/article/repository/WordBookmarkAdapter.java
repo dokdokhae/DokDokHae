@@ -25,4 +25,12 @@ public class WordBookmarkAdapter {
 			wordBookmarkRepository.save(wordBookmark);
 		}
 	}
+
+	@Transactional
+	public void unbookmarkWord(Member member, String word) {
+		WordBookmark wordBookmark = wordBookmarkRepository.findByMemberIdAndWord(member.getId(), word)
+			.orElseGet(() -> new WordBookmark(member.getId(), word));
+
+		 wordBookmarkRepository.delete(wordBookmark);
+	}
 }
