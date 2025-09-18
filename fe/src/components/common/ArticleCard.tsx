@@ -1,6 +1,5 @@
 import "./articleCard.css";
 import FavoriteFilled from "../../assets/icons/favorite_24dp_1F1F1F_FILL1_wght400_GRAD0_opsz24.svg?react";
-import TimeIcon from "../../assets/icons/hourglass_bottom_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.svg?react";
 
 export interface ArticleProps {
   /** 고유 ID */
@@ -19,8 +18,8 @@ export interface ArticleProps {
   url?: string;
   /** 대표 이미지 */
   urlToImage?: string | null;
-  /** 읽는 데 거리는 시간 (분) */
-  readTime?: string | number;
+  /** kB 단위의 용량 */
+  storage?: number;
   /** 좋아요 여부 */
   isLike: boolean;
   /** 읽었는지 여부 */
@@ -35,7 +34,7 @@ export const ArticleCard = ({
   publishedAt,
   // author,
   urlToImage,
-  readTime,
+  storage,
   isLike,
   isRead
 }: ArticleProps) => {
@@ -50,14 +49,22 @@ export const ArticleCard = ({
     console.log(`Toggle like for article ${articleId}`);
   }
 
+  function loadReal(img: HTMLImageElement) {
+    img.onload = null;
+    img.className = "loaded"
+  }
+
 
   return (
     <div className="article-card">
-      <div className="article-card-img" onClick={() => handleNavigate()}>
-        {urlToImage ? <img
-          src={urlToImage}
-          alt={`${title} image`} />
-          : <img src="/src/assets/images/Logo_pic.png" alt="no image" />}
+      <div className={`article-card-img-container ${urlToImage && "loading"}`} onClick={() => handleNavigate()}>
+        {urlToImage ?
+          <img
+            src={urlToImage}
+            alt={`${title} image`}
+            onLoad={e => loadReal(e.currentTarget)}
+          />
+          : <img src="/src/assets/images/Logo_pic.png" alt="no image" className="loaded" />}
         <button
           type="button"
           onClick={LikeToggle}
@@ -72,8 +79,7 @@ export const ArticleCard = ({
         <div className="article-card-info">
           <p className="category">{category}</p>
           <p>{publishedAt}</p>
-          {/* <p>{author}</p> */}
-          {readTime && <p><TimeIcon className="icon" />{`${readTime} min`}</p>}
+          {storage && <p>{storage} kB</p>}
         </div>
         <div className="article-card-title">
           <h3>{title}</h3>
