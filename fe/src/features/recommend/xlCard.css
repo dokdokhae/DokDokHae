@@ -1,12 +1,12 @@
 .article-card-XL {
   /* 오토레이아웃 */
   display: flex;
-  flex-direction: row;
+  flex-direction: column;
   align-items: flex-start;
   padding: 0px;
 
-  width: 1280px;
-  height: 426px;
+  width: 400px;
+  height: 480px;
 
   /* overflow: hidden; */
 
@@ -18,6 +18,8 @@
   flex-grow: 0;
 }
 
+
+
 .article-card-XL-img {
 
   position: relative;
@@ -25,10 +27,10 @@
   justify-content: center;
   align-items: center;
 
-  /* 중추이미지 */
+  /* 강추이미지 */
 
-  width: 640px;
-  height: 100%;
+  width: 400px;
+  aspect-ratio: 1.5;
 
   border-radius: 12px;
   box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.1);
@@ -43,10 +45,20 @@
   cursor: pointer;
 }
 
+
+.article-card-XL-img.loaded {
+  background: var(--color-neutral-light-500);
+}
+
 .article-card-XL-img img {
   min-width: 100%;
   min-height: 100%;
   object-fit: cover;
+  display: none;
+}
+
+.article-card-XL-img img.loaded {
+  display: block;
 }
 
 .article-card-XL-img button {
@@ -79,10 +91,10 @@
   flex-direction: column;
   justify-content: center;
   align-items: flex-start;
-  padding: 50px;
+  padding: 20px 0;
   gap: 20px;
 
-  width: 640px;
+  width: 400px;
 }
 
 .article-card-XL-info {
@@ -156,6 +168,7 @@
 }
 
 .article-card-XL-title .summary {
+  display: hidden;
   width: 100%;
   /* 2줄 이상일 때 ... 표시 */
   overflow: hidden;
@@ -164,4 +177,41 @@
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   /* 줄 높이와 폰트 크기에 따라 height 조정 가능 */
+}
+
+@media (min-width: 880px) {
+  .article-card-XL-img {
+    width: 500px;
+  }
+
+  .article-card-XL {
+    flex-direction: row;
+    width: 840px;
+    height: 334px;
+  }
+
+  .article-card-XL-content {
+    padding: 20px;
+    width: auto;
+  }
+
+  .article-card-XL-title .summary {
+    display: block;
+  }
+}
+
+@media (min-width: 1320px) {
+  .article-card-XL-img {
+    width: 640px;
+  }
+
+  .article-card-XL {
+    width: 1280px;
+    height: auto;
+  }
+
+  .article-card-XL-content {
+    padding: 50px;
+    width: auto;
+  }
 }
