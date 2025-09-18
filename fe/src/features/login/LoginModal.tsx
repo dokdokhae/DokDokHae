@@ -1,6 +1,7 @@
 import React from 'react';
 import './LoginModeal.css';
 import { Button } from '../../components/common/Button';
+import { startSocialLogin } from '../../services/api/auth';
 import GoogleIcon from '../../assets/images/google-logo.svg?react';
 import NaverIcon from '../../assets/images/logo_naver_20.svg?react';
 import KakaoIcon from '../../assets/images/logo_kakao_20.svg?react';
@@ -16,17 +17,20 @@ const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose }) => {
 
   const handleKakaoLogin = () => {
     // 카카오 로그인 로직
-    console.log('카카오 로그인');
+    startSocialLogin('kakao');
+    console.log('카카오 로그인 시작');
   };
 
   const handleNaverLogin = () => {
     // 네이버 로그인 로직
-    console.log('네이버 로그인');
+    startSocialLogin('naver');
+    console.log('네이버 로그인 시작');
   };
 
   const handleGoogleLogin = () => {
     // 구글 로그인 로직
-    console.log('구글 로그인');
+    startSocialLogin('google');
+    console.log('구글 로그인 시작');
   };
 
   return (
