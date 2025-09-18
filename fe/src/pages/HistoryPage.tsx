@@ -1,16 +1,19 @@
 import { ArticleCard } from "../components/common/ArticleCard";
 import type { ArticleProps } from "../components/common/ArticleCard";
+import { Suspense } from "react";
+import ListLoading from "./ListLoading";
+import "./ListStyle.css";
 
 const articleList: ArticleProps[] = [
-   {
+  {
     articleId: 1,
     title: "AI breakthroughs in 2025 are reshaping the tech landscape",
     description: "Discover how AI is transforming industries worldwide.",
     category: "Science & Tech",
     publishedAt: "2025-09-01",
     url: "https://www.bbc.co.uk/news/articles/ai-2025",
-    urlToImage: "https://placehold.co/400x266",
-    readTime: 3,
+    urlToImage: "https://picsum.photos/400?random=2",
+    storage: 3,
     isLike: false,
     isRead: true,
   },
@@ -22,7 +25,7 @@ const articleList: ArticleProps[] = [
     publishedAt: "2025-08-28",
     url: "https://www.ft.com/content/markets-growth",
     urlToImage: null,
-    readTime: 4,
+    storage: 4,
     isLike: false,
     isRead: true,
   },
@@ -33,8 +36,8 @@ const articleList: ArticleProps[] = [
     category: "Science & Tech",
     publishedAt: "2025-08-20",
     url: "https://www.nature.com/articles/quantum-2025",
-    urlToImage: "https://placehold.co/400x266",
-    readTime: 5,
+    urlToImage: "https://picsum.photos/400?random=2",
+    storage: 5,
     isLike: true,
     isRead: true,
   },
@@ -46,7 +49,7 @@ const articleList: ArticleProps[] = [
     publishedAt: "2025-08-15",
     url: "https://www.theguardian.com/culture-festival",
     urlToImage: null,
-    readTime: 2,
+    storage: 2,
     isLike: true,
     isRead: true,
   },
@@ -57,8 +60,8 @@ const articleList: ArticleProps[] = [
     category: "Science & Tech",
     publishedAt: "2025-07-30",
     url: "https://www.technologyreview.com/hydrogen",
-    urlToImage: "https://placehold.co/400x266",
-    readTime: 6,
+    urlToImage: "https://picsum.photos/400?random=2",
+    storage: 6,
     isLike: false,
     isRead: true,
   },
@@ -70,7 +73,7 @@ const articleList: ArticleProps[] = [
     publishedAt: "2025-07-25",
     url: "https://www.nationalgeographic.com/climate",
     urlToImage: null,
-    readTime: 3,
+    storage: 3,
     isLike: false,
     isRead: true,
   },
@@ -81,44 +84,8 @@ const articleList: ArticleProps[] = [
     category: "Sports",
     publishedAt: "2025-07-22",
     url: "https://www.espn.com/news/unexpected",
-    urlToImage: "https://placehold.co/400x266",
-    readTime: 4,
-    isLike: true,
-    isRead: true,
-  },
-  {
-    articleId: 8,
-    title: "Lifestyle changes for better mental health",
-    description: "Experts recommend simple daily routines for a healthier mind.",
-    category: "Lifestyle",
-    publishedAt: "2025-07-18",
-    url: "https://www.healthline.com/mental-health",
-    urlToImage: "https://placehold.co/400x266",
-    readTime: 2,
-    isLike: true,
-    isRead: true,
-  },
-  {
-    articleId: 9,
-    title: "Political shifts in Asia reshaping alliances",
-    description: "Key nations form new agreements amid regional tensions.",
-    category: "Politics",
-    publishedAt: "2025-07-10",
-    url: "https://www.reuters.com/politics/asia",
-    urlToImage: null,
-    readTime: 5,
-    isLike: true,
-    isRead: true,
-  },
-  {
-    articleId: 10,
-    title: "Opinion: The future of democracy in a digital age",
-    description: "What challenges and opportunities does digitalization bring?",
-    category: "Opinion",
-    publishedAt: "2025-07-01",
-    url: "https://www.nytimes.com/opinion/democracy-digital",
-    urlToImage: "https://placehold.co/400x266",
-    readTime: 7,
+    urlToImage: "https://picsum.photos/400?random=2",
+    storage: 4,
     isLike: true,
     isRead: true,
   },
@@ -126,33 +93,45 @@ const articleList: ArticleProps[] = [
 
 const HistoryPage = () => {
 
-    return (
+  return (
+    <Suspense fallback={<ListLoading />}>
+      <div
+        style={{
+          display: 'flex',
+          flexDirection: 'column',
+          justifyContent: "center",
+          alignItems: 'flex-start',
+          margin: "0 auto"
+        }}
+        className="flex-item"
+      >
         <div
-            style={{
-                display: 'flex',
-                flexDirection: 'column',
-                justifyContent: "center",
-                alignItems: 'flex-start',
-                width: '1280px',
-                padding: '50px 0px',
-                margin: '0 auto',
-                gap: '20px',
-            }}
+          style={{
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: "center",
+            alignItems: 'flex-start',
+            padding: '50px 0',
+            gap: '20px',
+          }}
         >
-            <h2>내가 읽은 기사들</h2>
-            <div
-                style={{
-                    display: 'grid',
-                    gridTemplateColumns: 'repeat(3, 1fr)',
-                    gap: '40px',
-                }}
-            >
-                {articleList.map((article) => (
-                    <ArticleCard key={article.articleId} {...article} />
-                ))}
-            </div>
+
+          <h2>내가 읽은 기사들</h2>
+          <div
+            style={{
+              display: 'flex',
+              gap: "40px",
+              flexWrap: "wrap",
+            }}
+          >
+            {articleList.map((article) => (
+              <ArticleCard key={article.articleId} {...article} />
+            ))}
+          </div>
         </div>
-    )
+      </div>
+    </Suspense>
+  )
 }
 
 export default HistoryPage;

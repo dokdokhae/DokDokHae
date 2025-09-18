@@ -1,0 +1,23 @@
+.flex-item {
+  width: 400px;
+  /* 기본값 (모바일 ~ 840px 미만) */
+}
+
+.flex-item-loading {
+    cursor: wait;
+}
+.flex-item-loading * {
+  pointer-events: none;
+}
+
+@media (min-width: 880px) {
+  .flex-item {
+    width: 840px;
+  }
+}
+
+@media (min-width: 1320px) {
+  .flex-item {
+    width: 1280px;
+  }
+}
