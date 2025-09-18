@@ -13,14 +13,18 @@ from app.common.utils import fail, success
 from fastapi.exceptions import RequestValidationError
 from fastapi import HTTPException
 
+async def collect_news():
+    news_service = NewsService()
+    await news_service.fetch_api_news()
+
 @asynccontextmanager
 async def lifeSpan(app: FastAPI):
     await connect_mongo()
 
     scheduler = AsyncIOScheduler()
     scheduler.add_job(
-        NewsService().fetch_api_news,
-        trigger=CronTrigger(hour=14, minute=8),
+        collect_news,
+        trigger=CronTrigger(hour=11, minute=42),
         id="news_collection_job",
         name="Daily News Collection Job",
         replace_existing=True,

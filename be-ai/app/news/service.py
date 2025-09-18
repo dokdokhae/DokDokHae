@@ -4,14 +4,15 @@ import pprint
 from bs4 import BeautifulSoup
 
 from app.core.config import settings
-# from app.db.mongo import get_mongo
+from app.db.mongo import get_mongo
 from app.news.utils import categorize
+from app.core.logging import logger
+from app.word.service import WordService
 
-from dotenv import load_dotenv
-import os
 import json
+import httpx
 
-load_dotenv()
+## mongo db 연동 전
 def save_txt(articles_to_insert, filename="articles.txt"):
         with open(filename, "w", encoding="utf-8") as f:
             f.write(f"작성 시간: {datetime.now().isoformat()}\n\n")
@@ -23,11 +24,11 @@ class NewsService:
     def __init__(self):
         self.api_key = THE_GUARDIAN_API_KEY
         self.base_url = "https://content.guardianapis.com/search"
+        self.article_collection = None
 
-    
 
-    def fetch_api_news(self):
-        print("starting news collection job...")
+    async def fetch_api_news(self):
+        logger.info("starting news collection job...")
         today_str = datetime.now().strftime("%Y-%m-%d")
 
         params = {
@@ -35,19 +36,19 @@ class NewsService:
             "from-date": "2020-01-01",
             "to-date": today_str,
             "show-fields": "body, headline",
-            "page-size": 5,
-            "q": '"south korea"',
-            "order-by": "relevance",
+            "page-size": 50,
+            "order-by": "newest",
         }
         try:
-            response = requests.get(self.base_url, params=params)
-            response.raise_for_status()
-            data = response.json()
+            async with httpx.AsyncClient() as client:
+                response = requests.get(self.base_url, params=params)
+                response.raise_for_status()
+                data = response.json()
 
             articles_to_insert = []
             for result in data.get("response", {}).get("results", []):
                 if not result.get("fields", {}).get("body"):
-                    continue  # Skip articles without body text
+                    continue
 
                 soup = BeautifulSoup(result["fields"]["body"], "html.parser")
                 paragraphs = [p.get_text().strip() for p in soup.find_all("p")]
@@ -66,7 +67,7 @@ class NewsService:
                     "published_at": result.get("webPublicationDate", ""),
                     "status": "raw",
                     "difficulty": None,
-                    "sentences": [],  # Empty for now, to be filled in later stages
+                    "sentences": [],
                     "category": category,
                     "thumbnail": result.get("fields", {}).get("thumbnail", ""),
                     "embedding_vector": [],
@@ -82,19 +83,25 @@ class NewsService:
                 articles_to_insert.append(article)
 
             if articles_to_insert:
-                save_txt(articles_to_insert, "articles.txt")
-            # if articles_to_insert:
-            #     collection = mongo.db.get_collection("articles")
-            #     insert_result = await collection.insert_many(articles_to_insert)
-            #     print(
-            #         f"Successfully inserted {len(insert_result.inserted_ids)} articles."
-            #     )
-            # else:
-            #     print("No articles found to insert.")
+
+                # save_txt(articles_to_insert, "articles.txt")
+                collection = (await get_mongo())["articles"]
+                insert_result = await collection.insert_many(articles_to_insert)
+                logger.info(
+                    f"Successfully inserted {len(insert_result.inserted_ids)} articles."
+                )
+            else:
+                logger.info("No articles found to insert.")
 
         except requests.exceptions.RequestException as e:
-            print(f"Failed to fetch articles from Guardian API: {e}")
+            logger.error(f"Failed to fetch articles from Guardian API: {e}")
         except Exception as e:
-            print(f"An unexpected error occurred: {e}")
+            logger.error(f"An unexpected error occurred: {e}")
+
+        word_service = WordService()
+        articles = await word_service.get_raw_articles(None)
+
+        for article in articles:
+            await word_service.process_news_article(article)
 
 # NewsService().fetch_api_news()
