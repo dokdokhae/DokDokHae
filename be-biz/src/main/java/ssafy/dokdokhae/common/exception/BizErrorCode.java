@@ -28,6 +28,7 @@ public enum BizErrorCode implements ErrorCode {
 	 * 회원(B000)
 	 */
 	MEMBER_NOT_FOUND(NOT_FOUND, "B001", "회원을 찾을 수 없습니다."),
+	MEMBER_INIT_CONFLICT(CONFLICT, "B002", "이미 테스트를 진행한 회원입니다"),
 
 
 	/**
