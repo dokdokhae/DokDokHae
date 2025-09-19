@@ -125,12 +125,12 @@ class WordService:
             logger.error(f"Error cleaning content for article {title}: {e}")
 
 # 테스트용
-async def main():
-    service = WordService()
-    articles = await service.get_raw_articles("c:/PJT/S13P21A104/be-ai/articles.txt")
+# async def main():
+#     service = WordService()
+#     articles = await service.get_raw_articles("c:/PJT/S13P21A104/be-ai/articles.txt")
 
-    for article in articles:
-        await service.process_news_article(article)
+#     for article in articles:
+#         await service.process_news_article(article)
 
-if __name__ == "__main__":
-    asyncio.run(main())
+# if __name__ == "__main__":
+#     asyncio.run(main())

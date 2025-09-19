@@ -2,6 +2,8 @@ package ssafy.dokdokhae.common.docs;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import ssafy.dokdokhae.article.controller.request.WordBookmarkDeleteRequest;
+import ssafy.dokdokhae.article.controller.request.WordBookmarkPostRequest;
 import ssafy.dokdokhae.article.controller.response.ArticleDetailGetResponse;
 import ssafy.dokdokhae.common.response.ApiSuccessResponse;
 import ssafy.dokdokhae.member.domain.Member;
@@ -23,4 +25,10 @@ public interface ArticleControllerDocs {
 
 	@Operation(summary = "뉴스 기사 문장 즐겨찾기 취소", description = "사용자가 눌렀던 문장 즐겨찾기를 취소합니다.")
 	ApiSuccessResponse<Void> unbookmarkSentence(Member member, String articleId, Integer sentenceId);
+
+	@Operation(summary = "단어 즐겨찾기", description = "사용자가 특정 단어에 좋아요를 누릅니다.")
+	ApiSuccessResponse<Void> bookmarkWord(Member member, String articleId, WordBookmarkPostRequest request);
+
+	@Operation(summary = "단어 즐겨찾기 취소", description = "사용자가 눌렀던 단어 즐겨찾기를 취소합니다.")
+	ApiSuccessResponse<Void> unbookmarkWord(Member member, WordBookmarkDeleteRequest request);
 }

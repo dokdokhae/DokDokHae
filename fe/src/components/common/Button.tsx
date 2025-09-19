@@ -12,11 +12,15 @@ export interface ButtonProps {
   /** How large should the button be? */
   size?: 'small' | 'medium' | 'large';
   /** Button contents */
-  label: string;
+  label?: string;
   /** Optional click handler */
   onClick?: () => void;
   /** Is this the nonactive button? */
   nonactive?: boolean;
+  /** Custom content (for icons, etc.) */
+  children?: React.ReactNode;
+  /** Custom style */
+  style?: React.CSSProperties;
 }
 
 /** Primary UI component for user interaction */
@@ -28,6 +32,7 @@ export const Button = ({
   backgroundColor,
   label,
   nonactive = false,
+  children,
   ...props
 }: ButtonProps) => {
   const getMode = () => {
@@ -45,7 +50,7 @@ export const Button = ({
       style={{ backgroundColor }}
       {...props}
     >
-      {label}
+      {children || label}
     </button>
   );
 };

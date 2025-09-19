@@ -2,21 +2,33 @@ spring:
   profiles:
     active: prod
   config:
-    import: application-secret.yml
+    import:
+      - application-secret.yml
 
   cloud:
     gateway:
-      routes:
-        - id: biz-api
-          uri: ${DOMAIN.PROD}:8081
-          predicates:
-            - Path=/api/biz/v1/**
-          filters:
-            - StripPrefix=2   # "/api/biz" 부분 잘라냄
+      server:
+        webflux:
+          default-filters:
+            - name: GlobalFilter
+              args:
+                baseMessage: "Spring Cloud Gateway Global Filter Message"
+                preLogger: true
+                postLogger: true
+          routes:
+            - id: biz-api
+              uri: ${DOMAIN.LOCAL}:8081
+              predicates:
+                - Path=/api/biz/v1/**
+              filters:
+                - StripPrefix=2
 
-        - id: ai-api
-          uri: ${DOMAIN.PROD}:8082
-          predicates:
-            - Path=/api/ai/v1/**
-          filters:
-            - StripPrefix=2
+            - id: ai-api
+              uri: ${DOMAIN.LOCAL}:8082
+              predicates:
+                - Path=/api/ai/v1/**
+              filters:
+                - StripPrefix=2
+
+server:
+  host: ${DOMAIN.PROD}

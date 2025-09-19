@@ -2,9 +2,12 @@
 from typing import Optional
 import httpx
 from app.core.config import settings
+from app.core.logging import logger
 
 class PapagoTranslator:
     def __init__(self):
+        self.logger = logger
+
         self.client_id = settings.NAVER_CLIENT_ID
         self.client_secret = settings.NAVER_CLIENT_SECRET
         self.url = 'https://papago.apigw.ntruss.com/nmt/v1/translation'
@@ -29,17 +32,17 @@ class PapagoTranslator:
             async with httpx.AsyncClient() as client:
                 response = await client.post(self.url, headers=self.headers, json=data)
             rescode = response.status_code
-            print(f"Response Code: {rescode}")
+            logger.info(f"Response Code: {rescode}")
             if rescode != 200:
-                print(f"Error during translation: {response.text}")
+                logger.error(f"Error during translation: {response.text}")
                 return None
             translation = response.json()
             translated_text = translation['message']['result']['translatedText']
             return translated_text
             
         except httpx.HTTPStatusError as err:
-            print(f"HTTP Error during translation: {err}")
+            logger.error(f"HTTP Error during translation: {err}")
             return None
         except Exception as e:
-            print(f"An unexpected error occurred during translation: {e}")
+            logger.error(f"An unexpected error occurred during translation: {e}")
             return None

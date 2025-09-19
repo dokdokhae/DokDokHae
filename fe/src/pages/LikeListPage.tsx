@@ -1,8 +1,13 @@
 import { ArticleCard } from "../components/common/ArticleCard";
 import type { ArticleProps } from "../components/common/ArticleCard";
+import { Suspense } from "react";
+import "./ListStyle.css";
+import ListLoading from "./ListLoading";
+
+
 
 const articleList: ArticleProps[] = [
-   {
+  {
     articleId: 1,
     title: "AI breakthroughs in 2025 are reshaping the tech landscape",
     description: "Discover how AI is transforming industries worldwide.",
@@ -10,8 +15,8 @@ const articleList: ArticleProps[] = [
     publishedAt: "2025-09-01",
     // author: "BBC News",
     url: "https://www.bbc.co.uk/news/articles/ai-2025",
-    urlToImage: "https://picsum.photos/536/354?random=2",
-    readTime: 3,
+    urlToImage: "https://picsum.photos/400?random=2",
+    storage: 3,
     isLike: true,
     isRead: false,
   },
@@ -24,7 +29,7 @@ const articleList: ArticleProps[] = [
     // author: "Financial Times",
     url: "https://www.ft.com/content/markets-growth",
     urlToImage: null,
-    readTime: 4,
+    storage: 4,
     isLike: true,
     isRead: true,
   },
@@ -36,8 +41,8 @@ const articleList: ArticleProps[] = [
     publishedAt: "2025-08-20",
     // author: "Nature",
     url: "https://www.nature.com/articles/quantum-2025",
-    urlToImage: "https://picsum.photos/536/354?random=1",
-    readTime: 5,
+    urlToImage: "https://picsum.photos/400?random=1",
+    storage: 5,
     isLike: true,
     isRead: true,
   },
@@ -50,7 +55,7 @@ const articleList: ArticleProps[] = [
     // author: "The Guardian",
     url: "https://www.theguardian.com/culture-festival",
     urlToImage: null,
-    readTime: 2,
+    storage: 2,
     isLike: true,
     isRead: false,
   },
@@ -62,8 +67,8 @@ const articleList: ArticleProps[] = [
     publishedAt: "2025-07-30",
     // author: "MIT Tech Review",
     url: "https://www.technologyreview.com/hydrogen",
-    urlToImage: "https://picsum.photos/536/354?random=5",
-    readTime: 6,
+    urlToImage: "https://picsum.photos/400?random=5",
+    storage: 6,
     isLike: true,
     isRead: false,
   },
@@ -76,7 +81,7 @@ const articleList: ArticleProps[] = [
     // author: "National Geographic",
     url: "https://www.nationalgeographic.com/climate",
     urlToImage: null,
-    readTime: 3,
+    storage: 3,
     isLike: true,
     isRead: true,
   },
@@ -88,8 +93,8 @@ const articleList: ArticleProps[] = [
     publishedAt: "2025-07-22",
     // author: "ESPN",
     url: "https://www.espn.com/news/unexpected",
-    urlToImage: "https://ichef.bbci.co.uk/sport/game.jpg",
-    readTime: 4,
+    urlToImage: "https://picsum.photos/400?random=20",
+    storage: 4,
     isLike: true,
     isRead: true,
   },
@@ -101,8 +106,8 @@ const articleList: ArticleProps[] = [
     publishedAt: "2025-07-18",
     // author: "Healthline",
     url: "https://www.healthline.com/mental-health",
-    urlToImage: "https://ichef.bbci.co.uk/lifestyle/mentalhealth.jpg",
-    readTime: 2,
+    urlToImage: "https://picsum.photos/400?random=28",
+    storage: 2,
     isLike: true,
     isRead: false,
   },
@@ -115,7 +120,7 @@ const articleList: ArticleProps[] = [
     // author: "Reuters",
     url: "https://www.reuters.com/politics/asia",
     urlToImage: null,
-    readTime: 5,
+    storage: 5,
     isLike: true,
     isRead: false,
   },
@@ -127,8 +132,8 @@ const articleList: ArticleProps[] = [
     publishedAt: "2025-07-01",
     // author: "NY Times",
     url: "https://www.nytimes.com/opinion/democracy-digital",
-    urlToImage: "https://ichef.bbci.co.uk/opinion/digital.jpg",
-    readTime: 7,
+    urlToImage: "https://picsum.photos/400?random=22",
+    storage: 7,
     isLike: true,
     isRead: true,
   },
@@ -136,33 +141,45 @@ const articleList: ArticleProps[] = [
 
 const LikeListPage = () => {
 
-    return (
+  return (
+    <Suspense fallback={<ListLoading />}>
+      <div
+        style={{
+          display: 'flex',
+          flexDirection: 'column',
+          justifyContent: "center",
+          alignItems: 'flex-start',
+          margin: "0 auto"
+        }}
+        className="flex-item"
+      >
         <div
-            style={{
-                display: 'flex',
-                flexDirection: 'column',
-                justifyContent: "center",
-                alignItems: 'flex-start',
-                width: '1280px',
-                padding: '50px 0px',
-                margin: '0 auto',
-                gap: '20px',
-            }}
+          style={{
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: "center",
+            alignItems: 'flex-start',
+            padding: '50px 0',
+            gap: '20px',
+          }}
         >
-            <h2>좋아요한 기사들</h2>
-            <div
-                style={{
-                    display: 'grid',
-                    gridTemplateColumns: 'repeat(3, 1fr)',
-                    gap: '40px',
-                }}
-            >
-                {articleList.map((article) => (
-                    <ArticleCard key={article.articleId} {...article} />
-                ))}
-            </div>
+
+          <h2>좋아요한 기사들</h2>
+          <div
+            style={{
+              display: 'flex',
+              gap: "40px",
+              flexWrap: "wrap",
+            }}
+          >
+            {articleList.map((article) => (
+              <ArticleCard key={article.articleId} {...article} />
+            ))}
+          </div>
         </div>
-    )
+      </div>
+    </Suspense>
+  )
 }
 
 export default LikeListPage;

@@ -27,3 +27,6 @@ spring:
                 - Path=/api/ai/v1/**
               filters:
                 - StripPrefix=2
+
+server:
+  host: ${DOMAIN.LOCAL}

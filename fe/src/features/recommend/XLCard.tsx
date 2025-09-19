@@ -13,7 +13,7 @@ export const XLCard = ({
   publishedAt,
   // author,
   urlToImage,
-  readTime,
+  storage,
   isLike,
   isRead
 }: ArticleProps) => {
@@ -31,13 +31,21 @@ export const XLCard = ({
     console.log(`Navigate to article ${articleId} ${isRead ? '(읽음)' : ''}`);
   }
 
+  function loadReal(img: HTMLImageElement) {
+    img.onload = null;
+    img.className = "loaded"
+  }
+
   return (
     <div className="article-card-XL">
-      <div className="article-card-XL-img" onClick={() => handleNavigate()}>
-        {urlToImage ? <img
-          src={urlToImage}
-          alt={`${title} image`} />
-          : <img src="/src/assets/images/Logo_pic.png" alt="no image" />}
+      <div className={`article-card-XL-img ${urlToImage && "loaded"}`} onClick={() => handleNavigate()}>
+        {urlToImage ? 
+          <img
+            src={urlToImage}
+            alt={`${title} image`}
+            onLoad={e => loadReal(e.currentTarget)}
+          />
+          : <img src="/src/assets/images/Logo_pic.png" alt="no image" className="loaded" />}
         <button
           type="button"
           onClick={LikeToggle}
@@ -51,8 +59,7 @@ export const XLCard = ({
         <div className="article-card-XL-info">
           <p className="category">{category}</p>
           <p>{publishedAt}</p>
-          {/* <p>{author}</p> */}
-          {readTime && <p>{`${readTime} min read`}</p>}
+          {storage && <p>{storage} kB</p>}
         </div>
         <div className="article-card-XL-title">
           <h2 className="heading">{title}</h2>

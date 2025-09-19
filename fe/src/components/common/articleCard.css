@@ -16,7 +16,7 @@
   flex-grow: 0;
 }
 
-.article-card-img {
+.article-card-img-container {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -41,14 +41,21 @@
 
   cursor: pointer;
 }
+.article-card-img-container.loading {
+  background: var(--color-neutral-light-500);
+}
 
-.article-card-img img {
+.article-card-img-container img {
   min-width: 100%;
   min-height: 100%;
   object-fit: cover;
+  display: none;
+}
+.article-card-img-container img.loaded {
+  display: block;
 }
 
-.article-card-img button {
+.article-card-img-container button {
   position: absolute;
   right: 18px;
   top: 18px;
@@ -57,7 +64,7 @@
   cursor: pointer;
 }
 
-.article-card-img .icon {
+.article-card-img-container .icon {
   width: 24px;
   height: 24px;
   stroke: #000000;
@@ -66,7 +73,7 @@
   transition: all 0.2s ease;
 }
 
-.article-card-img .liked {
+.article-card-img-container .liked {
   width: 24px;
   height: 24px;
   stroke: none;
