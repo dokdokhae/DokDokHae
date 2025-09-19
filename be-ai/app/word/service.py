@@ -24,24 +24,17 @@ class WordService:
     def __init__(self):
         self.logger = logger
 
-        # self.output_dir = output_dir
-        # os.makedirs(self.output_dir, exist_ok=True)
         self.embedding_model = SBERTEmbedder()
         self.translator = PapagoTranslator()
-    ##### mongo db 연결 전
-    async def get_raw_articles(self, filepath):
-        # with open(filepath, "r", encoding="utf-8") as f:
-        #     lines = f.readlines()
-        # articles = "".join(lines[2:])
-        
-        # raw_articles = json.loads(articles)
+
+    async def get_raw_articles(self):
         article_collection = (await get_mongo())["articles"]
         cursor = article_collection.find({"status": "raw"})
         raw_articles = []
         async for article in cursor:
             raw_articles.append(article)
         return raw_articles
-#####
+
     async def update_article_data(self, article_id, update_fields):
         article_collection = (await get_mongo())["articles"]
         update_doc = {"$set": update_fields}
