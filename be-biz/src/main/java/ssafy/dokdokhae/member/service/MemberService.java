@@ -13,6 +13,7 @@ import ssafy.dokdokhae.article.domain.WordBookmark;
 import ssafy.dokdokhae.article.domain.WordStatus;
 import ssafy.dokdokhae.article.repository.ArticleAdapter;
 import ssafy.dokdokhae.article.repository.WordBookmarkAdapter;
+import ssafy.dokdokhae.member.controller.request.WordStatusUpdateRequest;
 import ssafy.dokdokhae.member.controller.response.BookmarkWordGetResponse;
 import ssafy.dokdokhae.member.controller.response.ExampleSentenceResponse;
 import ssafy.dokdokhae.member.domain.Member;
@@ -53,5 +54,11 @@ public class MemberService {
 	public void initTest(Member member) {
 		Member findMember = memberAdapter.findById(member.getId());
 		findMember.updateInit();
+	}
+
+	@Transactional
+	public void updateBookmarkWord(Member member, WordStatusUpdateRequest request) {
+		WordBookmark wordBookmark = wordBookmarkAdapter.findByMemberAndWord(member, request.word());
+		wordBookmark.changeStatus(request.wordStatus());
 	}
 }

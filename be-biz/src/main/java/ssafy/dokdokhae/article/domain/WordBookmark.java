@@ -53,4 +53,8 @@ public class WordBookmark extends BaseEntity {
 		location.changeWordBookmark(this);
 		this.status = STUDYING;
 	}
+
+	public void changeStatus(WordStatus status) {
+		this.status = status;
+	}
 }

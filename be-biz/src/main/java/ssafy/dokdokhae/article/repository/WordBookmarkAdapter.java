@@ -1,5 +1,7 @@
 package ssafy.dokdokhae.article.repository;
 
+import static ssafy.dokdokhae.common.exception.BizErrorCode.*;
+
 import java.util.List;
 
 import org.springframework.stereotype.Repository;
@@ -10,6 +12,7 @@ import ssafy.dokdokhae.article.domain.Article;
 import ssafy.dokdokhae.article.domain.BookmarkLocation;
 import ssafy.dokdokhae.article.domain.WordBookmark;
 import ssafy.dokdokhae.article.domain.WordStatus;
+import ssafy.dokdokhae.common.exception.BizException;
 import ssafy.dokdokhae.member.domain.Member;
 
 @Repository
@@ -43,5 +46,10 @@ public class WordBookmarkAdapter {
 
 	public List<WordBookmark> findAllByMemberIdAndLearnedStatus(Member member, WordStatus wordStatus) {
 		return wordBookmarkRepository.findAllByMemberIdAndStatus(member.getId(), wordStatus);
+	}
+
+	public WordBookmark findByMemberAndWord(Member member, String word) {
+		return wordBookmarkRepository.findByMemberIdAndWord(member.getId(), word)
+			.orElseThrow(() -> new BizException(WORD_BOOKMARK_NOT_FOUND));
 	}
 }

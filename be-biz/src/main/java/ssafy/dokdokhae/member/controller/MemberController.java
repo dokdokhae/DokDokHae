@@ -5,6 +5,8 @@ import java.util.Map;
 
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
@@ -14,6 +16,7 @@ import ssafy.dokdokhae.article.domain.WordStatus;
 import ssafy.dokdokhae.common.docs.MemberControllerDocs;
 import ssafy.dokdokhae.common.response.ApiSuccessResponse;
 import ssafy.dokdokhae.common.security.annotation.AuthMember;
+import ssafy.dokdokhae.member.controller.request.WordStatusUpdateRequest;
 import ssafy.dokdokhae.member.controller.response.BookmarkWordGetResponse;
 import ssafy.dokdokhae.member.controller.response.MemberScoreGetResponse;
 import ssafy.dokdokhae.member.domain.Member;
@@ -52,7 +55,12 @@ public class MemberController implements MemberControllerDocs {
 	@GetMapping("/words")
 	public ApiSuccessResponse<List<BookmarkWordGetResponse>> getBookmarkWords(@AuthMember Member member,
 		@RequestParam(value = "learnedStatus", required = false) WordStatus wordStatus) {
-
 		return ApiSuccessResponse.of(memberService.findBookmarkedWordsByStatus(member, wordStatus));
+	}
+
+	@PutMapping("/word")
+	public ApiSuccessResponse<Void> changeBookmarkWord(@AuthMember Member member, @RequestBody WordStatusUpdateRequest request) {
+		memberService.updateBookmarkWord(member, request);
+		return ApiSuccessResponse.of();
 	}
 }
