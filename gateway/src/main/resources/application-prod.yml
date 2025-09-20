@@ -1,6 +1,7 @@
 spring:
   config:
-    import: "file:./application-secret.yml"
+    import:
+      - application-secret.yml
 
   cloud:
     gateway:
