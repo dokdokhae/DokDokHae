@@ -35,4 +35,7 @@ public interface ArticleControllerDocs {
 
 	@Operation(summary = "좋아요한 뉴스 기사 목록 조회", description = "현재 로그인한 사용자가 '좋아요'를 누른 모든 뉴스 기사 목록을 조회합니다.")
 	ApiSuccessResponse<ArticleGetResponse> getLikeArticles(Member member);
+
+	@Operation(summary = "읽은 뉴스 기사 목록 조회", description = "현재 로그인한 사용자가 읽은 뉴스 기사 목록을 조회합니다.")
+	ApiSuccessResponse<ArticleGetResponse> getReadArticles(Member member);
 }

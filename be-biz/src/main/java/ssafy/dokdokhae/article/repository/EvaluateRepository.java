@@ -8,5 +8,7 @@ import ssafy.dokdokhae.article.domain.Evaluate;
 
 public interface EvaluateRepository extends MongoRepository<Evaluate, String> {
 	List<Evaluate> findByMemberId(Long memberId);
+
+	boolean existsByMemberIdAndArticleId(Long memberId, String articleId);
 }
 

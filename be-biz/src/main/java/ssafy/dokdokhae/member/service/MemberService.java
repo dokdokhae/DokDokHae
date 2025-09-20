@@ -7,6 +7,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import lombok.RequiredArgsConstructor;
+import ssafy.dokdokhae.article.domain.ArticleLike;
 import ssafy.dokdokhae.article.service.dto.ArticleDto;
 import ssafy.dokdokhae.article.domain.Article;
 import ssafy.dokdokhae.article.domain.BookmarkLocation;
@@ -71,15 +72,29 @@ public class MemberService {
 
 	@Transactional(readOnly = true)
 	public List<ArticleDto> getLikeArticles(Member member) {
-		List<ArticleDto> articleRespons = new ArrayList<>();
+		List<ArticleDto> articleDtos = new ArrayList<>();
+
+		List<ArticleLike> articleLikes = articleLikeAdapter.findByMember(member);
+		for(ArticleLike articleLike : articleLikes) {
+			Article article = articleAdapter.findById(articleLike.getArticleId());
+			boolean articleRead = evaluateAdapter.existByMemberAndArticle(member, article);
+			articleDtos.add(ArticleDto.of(article, true, articleRead));
+		}
+
+		return articleDtos;
+	}
+
+	@Transactional(readOnly = true)
+	public List<ArticleDto> getReadArticles(Member member) {
+		List<ArticleDto> articleDtos = new ArrayList<>();
 
 		List<Evaluate> evaluates = evaluateAdapter.findByMember(member);
 		for(Evaluate evaluate : evaluates) {
 			Article article = articleAdapter.findById(evaluate.getArticleId());
 			boolean articleLike = articleLikeAdapter.existByMemberAndArticle(member, article);
-			articleRespons.add(ArticleDto.of(article, articleLike, true));
+			articleDtos.add(ArticleDto.of(article, articleLike, true));
 		}
 
-		return articleRespons;
+		return articleDtos;
 	}
 }

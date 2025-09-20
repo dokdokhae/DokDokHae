@@ -79,4 +79,9 @@ public class ArticleController implements ArticleControllerDocs {
 	public ApiSuccessResponse<ArticleGetResponse> getLikeArticles(@AuthMember Member member){
 		return ApiSuccessResponse.of(new ArticleGetResponse(memberService.getLikeArticles(member)));
 	}
+
+	@GetMapping("/reads")
+	public ApiSuccessResponse<ArticleGetResponse> getReadArticles(@AuthMember Member member){
+		return ApiSuccessResponse.of(new ArticleGetResponse(memberService.getReadArticles(member)));
+	}
 }
