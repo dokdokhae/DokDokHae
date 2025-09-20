@@ -1,16 +1,20 @@
 package ssafy.dokdokhae.member.controller;
 
+import java.util.List;
 import java.util.Map;
 
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import lombok.RequiredArgsConstructor;
+import ssafy.dokdokhae.article.domain.WordStatus;
 import ssafy.dokdokhae.common.docs.MemberControllerDocs;
 import ssafy.dokdokhae.common.response.ApiSuccessResponse;
 import ssafy.dokdokhae.common.security.annotation.AuthMember;
+import ssafy.dokdokhae.member.controller.response.BookmarkWordGetResponse;
 import ssafy.dokdokhae.member.controller.response.MemberScoreGetResponse;
 import ssafy.dokdokhae.member.domain.Member;
 import ssafy.dokdokhae.member.service.MemberService;
@@ -34,9 +38,21 @@ public class MemberController implements MemberControllerDocs {
 		return ApiSuccessResponse.of(Map.of("testInit", member.isInit()));
 	}
 
-	@GetMapping
+	@GetMapping("/score")
 	public ApiSuccessResponse<MemberScoreGetResponse> totalScore(@AuthMember Member member) {
 		double totalScore = scoreService.getTotalScoreByMember(member);
 		return ApiSuccessResponse.of(MemberScoreGetResponse.of(totalScore));
+	}
+
+	@GetMapping
+	public ApiSuccessResponse<Map<String, String>> info(@AuthMember Member member) {
+		return ApiSuccessResponse.of(Map.of("name",  member.getName()));
+	}
+
+	@GetMapping("/words")
+	public ApiSuccessResponse<List<BookmarkWordGetResponse>> getBookmarkWords(@AuthMember Member member,
+		@RequestParam(value = "learnedStatus", required = false) WordStatus wordStatus) {
+
+		return ApiSuccessResponse.of(memberService.findBookmarkedWordsByStatus(member, wordStatus));
 	}
 }
