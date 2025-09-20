@@ -7,7 +7,12 @@ import org.springframework.web.bind.annotation.RestController;
 public class TestController {
 
   @GetMapping("/test")
-  public String test() {
-    return "test";
+  public String test1() {
+    return "test1";
+  }
+
+  @GetMapping("/test")
+  public String test2() {
+    return "test2";
   }
 }
