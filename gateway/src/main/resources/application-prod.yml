@@ -15,14 +15,14 @@ spring:
                 postLogger: true
           routes:
             - id: biz-api
-              uri: ${DOMAIN.PROD}:8081
+              uri: http://be-biz:8080
               predicates:
                 - Path=/api/biz/v1/**
               filters:
                 - StripPrefix=2
 
             - id: ai-api
-              uri: ${DOMAIN.PROD}:8082
+              uri: http://be-ai:8000
               predicates:
                 - Path=/api/ai/v1/**
               filters:
