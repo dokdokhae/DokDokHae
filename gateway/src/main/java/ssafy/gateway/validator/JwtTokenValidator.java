@@ -1,4 +1,4 @@
-package ssafy.gateway.filter;
+package ssafy.gateway.validator;
 
 import static ssafy.gateway.exception.BizErrorCode.TOKEN_EXPIRED;
 import static ssafy.gateway.exception.BizErrorCode.TOKEN_INVALID;
