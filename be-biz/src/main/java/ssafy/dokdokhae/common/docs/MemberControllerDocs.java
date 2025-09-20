@@ -1,6 +1,5 @@
 package ssafy.dokdokhae.common.docs;
 
-import java.util.List;
 import java.util.Map;
 
 import io.swagger.v3.oas.annotations.Operation;
@@ -8,7 +7,7 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import ssafy.dokdokhae.article.domain.WordStatus;
 import ssafy.dokdokhae.common.response.ApiSuccessResponse;
 import ssafy.dokdokhae.member.controller.request.WordStatusUpdateRequest;
-import ssafy.dokdokhae.member.controller.response.BookmarkWordGetResponse;
+import ssafy.dokdokhae.member.controller.response.BookmarkWordGetListResponse;
 import ssafy.dokdokhae.member.controller.response.MemberScoreGetResponse;
 import ssafy.dokdokhae.member.domain.Member;
 
@@ -28,7 +27,7 @@ public interface MemberControllerDocs {
 	ApiSuccessResponse<Map<String, String>> info(Member member);
 
 	@Operation(summary = "학습 상태별 단어장 조회", description = "나의 단어장에서 특정 학습 상태(STUDYING, COMPLETED)에 있는 단어 목록을 조회합니다. wordStatus 파라미터가 없을 경우, 모든 상태의 단어를 조회합니다.")
-	ApiSuccessResponse<List<BookmarkWordGetResponse>> getBookmarkWords(Member member, WordStatus wordStatus);
+	ApiSuccessResponse<BookmarkWordGetListResponse> getBookmarkWords(Member member, WordStatus wordStatus);
 
 	@Operation(summary = "단어 학습 상태 변경", description = "단어장에서 특정 단어의 학습 상태(STUDYING, COMPLETED)를 변경합니다.")
 	ApiSuccessResponse<Void> changeBookmarkWord(Member member, WordStatusUpdateRequest request);

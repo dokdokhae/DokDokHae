@@ -1,3 +1,5 @@
+use dokdokhae;
+
 db.article.insertOne({
     "news_id": "world/2025/jun/26/south-korea-birthrate-surge",
     "title": "South Korea births surge to fastest rate in a generation",

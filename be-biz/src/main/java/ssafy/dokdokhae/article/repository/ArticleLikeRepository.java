@@ -10,5 +10,5 @@ import ssafy.dokdokhae.article.domain.ArticleLike;
 public interface ArticleLikeRepository extends JpaRepository<ArticleLike, Long> {
 	Optional<ArticleLike> findByMemberIdAndArticleId(Long memberId, String articleId);
 
-	List<ArticleLike> findByMemberId(Long memberId);
+	List<ArticleLike> findByMemberIdOrderByModifiedAtDesc(Long memberId);
 }

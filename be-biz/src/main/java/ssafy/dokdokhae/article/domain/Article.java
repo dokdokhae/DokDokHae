@@ -51,6 +51,9 @@ public class Article {
 
 	private Double difficulty;
 
+	private LocalDateTime createdAt;
+	private LocalDateTime updatedAt;
+
 	public void validateSentenceExists(Integer sentenceId) {
 		boolean sentenceExists = this.sentences.stream()
 			.anyMatch(sentence -> sentence.getSentenceId().equals(sentenceId));

@@ -42,7 +42,7 @@ public class ArticleLikeAdapter {
 	}
 
 	public List<ArticleLike> findByMember(Member member) {
-		return articleLikeRepository.findByMemberId(member.getId());
+		return articleLikeRepository.findByMemberIdOrderByModifiedAtDesc(member.getId());
 	}
 }
 

@@ -15,10 +15,10 @@ import ssafy.dokdokhae.member.domain.Member;
 @Repository
 @RequiredArgsConstructor
 public class EvaluateAdapter {
-	private final  EvaluateRepository evaluateRepository;
+	private final EvaluateRepository evaluateRepository;
 
 	public List<Evaluate> findByMember(Member member){
-		return evaluateRepository.findByMemberId(member.getId());
+		return evaluateRepository.findByMemberIdOrderByUpdatedAt(member.getId());
 	}
 
 	public boolean existByMemberAndArticle(Member member, Article article) {
