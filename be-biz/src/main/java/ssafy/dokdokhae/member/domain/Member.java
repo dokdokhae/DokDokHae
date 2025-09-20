@@ -44,4 +44,5 @@ public class Member extends BaseEntity {
 		}
 		this.isInit = true;
 	}
+
 }
