@@ -5,6 +5,7 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import ssafy.dokdokhae.article.controller.request.WordBookmarkDeleteRequest;
 import ssafy.dokdokhae.article.controller.request.WordBookmarkPostRequest;
 import ssafy.dokdokhae.article.controller.response.ArticleDetailGetResponse;
+import ssafy.dokdokhae.article.controller.response.ArticleEvaluationGetResponse;
 import ssafy.dokdokhae.article.controller.response.ArticleGetResponse;
 import ssafy.dokdokhae.common.response.ApiSuccessResponse;
 import ssafy.dokdokhae.member.domain.Member;
@@ -38,4 +39,7 @@ public interface ArticleControllerDocs {
 
 	@Operation(summary = "읽은 뉴스 기사 목록 조회", description = "현재 로그인한 사용자가 읽은 뉴스 기사 목록을 조회합니다.")
 	ApiSuccessResponse<ArticleGetResponse> getReadArticles(Member member);
+
+	@Operation(summary = "읽은 뉴스 기사 상세 조회", description = "현재 로그인한 사용자가 읽은 뉴스 기사를 상세하게 조회합니다.")
+	ApiSuccessResponse<ArticleEvaluationGetResponse> getArticleEvaluation(Member member, String articleId);
 }

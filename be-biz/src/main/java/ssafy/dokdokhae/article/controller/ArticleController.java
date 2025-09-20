@@ -13,6 +13,7 @@ import lombok.RequiredArgsConstructor;
 import ssafy.dokdokhae.article.controller.request.WordBookmarkDeleteRequest;
 import ssafy.dokdokhae.article.controller.request.WordBookmarkPostRequest;
 import ssafy.dokdokhae.article.controller.response.ArticleDetailGetResponse;
+import ssafy.dokdokhae.article.controller.response.ArticleEvaluationGetResponse;
 import ssafy.dokdokhae.article.controller.response.ArticleGetResponse;
 import ssafy.dokdokhae.article.service.ArticleLikeService;
 import ssafy.dokdokhae.article.service.ArticleService;
@@ -77,11 +78,16 @@ public class ArticleController implements ArticleControllerDocs {
 
 	@GetMapping("/likes")
 	public ApiSuccessResponse<ArticleGetResponse> getLikeArticles(@AuthMember Member member){
-		return ApiSuccessResponse.of(new ArticleGetResponse(memberService.getLikeArticles(member)));
+		return ApiSuccessResponse.of(new ArticleGetResponse(articleService.getLikeArticles(member)));
 	}
 
 	@GetMapping("/reads")
 	public ApiSuccessResponse<ArticleGetResponse> getReadArticles(@AuthMember Member member){
-		return ApiSuccessResponse.of(new ArticleGetResponse(memberService.getReadArticles(member)));
+		return ApiSuccessResponse.of(new ArticleGetResponse(articleService.getReadArticles(member)));
+	}
+
+	@GetMapping("/{articleId}/report")
+	public ApiSuccessResponse<ArticleEvaluationGetResponse> getArticleEvaluation(@AuthMember Member member, @PathVariable(name = "articleId") String articleId){
+		return ApiSuccessResponse.of(articleService.getArticleEvaluation(member, articleId));
 	}
 }

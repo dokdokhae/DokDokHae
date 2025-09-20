@@ -12,11 +12,13 @@ import ssafy.dokdokhae.article.domain.Article;
 import ssafy.dokdokhae.article.domain.SentenceBookmark;
 import ssafy.dokdokhae.common.exception.BizException;
 import ssafy.dokdokhae.member.domain.Member;
+import ssafy.dokdokhae.member.service.MemberService;
 
 @Repository
 @RequiredArgsConstructor
 public class SentenceBookmarkAdapter {
 	private final SentenceBookmarkRepository sentenceBookmarkRepository;
+	private final MemberService memberService;
 
 	@Transactional
 	public void bookmarkSentence(Member member, Article article, Integer sentenceId) {
@@ -36,7 +38,7 @@ public class SentenceBookmarkAdapter {
 		sentenceBookmarkRepository.delete(sentenceBookmark);
 	}
 
-	public List<SentenceBookmark> findAllBy(Member member, Article article) {
+	public List<SentenceBookmark> findAllByMemberAndArticle(Member member, Article article) {
 		return sentenceBookmarkRepository.findAllByMemberIdAndArticleId(member.getId(), article.getId());
 	}
 }

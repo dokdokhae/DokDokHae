@@ -1,6 +1,7 @@
 package ssafy.dokdokhae.article.repository;
 
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.data.mongodb.repository.MongoRepository;
 
@@ -10,5 +11,7 @@ public interface EvaluateRepository extends MongoRepository<Evaluate, String> {
 	List<Evaluate> findByMemberId(Long memberId);
 
 	boolean existsByMemberIdAndArticleId(Long memberId, String articleId);
+
+	Optional<Evaluate> findByMemberIdAndArticleId(Long memberId, String articleId);
 }
 
