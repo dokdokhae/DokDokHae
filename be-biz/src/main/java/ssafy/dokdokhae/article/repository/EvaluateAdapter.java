@@ -6,13 +6,14 @@ import org.springframework.stereotype.Repository;
 
 import lombok.RequiredArgsConstructor;
 import ssafy.dokdokhae.article.domain.Evaluate;
+import ssafy.dokdokhae.member.domain.Member;
 
 @Repository
 @RequiredArgsConstructor
 public class EvaluateAdapter {
 	private final  EvaluateRepository evaluateRepository;
 
-	public List<Evaluate> findByMemberId(Long memberId){
-		return evaluateRepository.findByMemberId(memberId);
+	public List<Evaluate> findByMember(Member member){
+		return evaluateRepository.findByMemberId(member.getId());
 	}
 }
