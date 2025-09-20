@@ -28,6 +28,7 @@ public enum BizErrorCode implements ErrorCode {
 	 * 회원(B000)
 	 */
 	MEMBER_NOT_FOUND(NOT_FOUND, "B001", "회원을 찾을 수 없습니다."),
+	MEMBER_INIT_CONFLICT(CONFLICT, "B002", "이미 테스트를 진행한 회원입니다"),
 
 
 	/**
@@ -40,6 +41,8 @@ public enum BizErrorCode implements ErrorCode {
 	SENTENCE_NOT_FOUND(BAD_REQUEST, "C004", "해당 기사에 없는 문장입니다."),
 	SENTENCE_ALREADY_BOOKMARK(CONFLICT, "C005", "이미 좋아요를 누른 문장입니다."),
 	SENTENCE_BOOKMARK_NOT_FOUND(NOT_FOUND, "C006", "즐겨찾기를 누르지 않는 문장입니다."),
+
+	WORD_BOOKMARK_NOT_FOUND(NOT_FOUND, "C007", "즐겨찾기를 누르지 않은 단어입니다."),
 
 	/**
 	 * ETC(Z000)

@@ -35,6 +35,7 @@ public class AuthController implements AuthControllerDocs {
 	public ApiSuccessResponse<Void> reissue(@CookieValue(name = REFRESH_COOKIE_KEY_PROPERTY) String refreshToken, HttpServletResponse response) {
 		String newAccessToken = authService.reissueToken(refreshToken);
 		response.setHeader(HEADER, PREFIX + newAccessToken);
+
 		return ApiSuccessResponse.of();
 	}
 

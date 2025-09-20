@@ -13,6 +13,7 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
 import ssafy.dokdokhae.common.domain.BaseEntity;
 
@@ -20,6 +21,7 @@ import ssafy.dokdokhae.common.domain.BaseEntity;
 @Table(name = "BOOKMARK_LOCATION")
 @NoArgsConstructor(access = PROTECTED)
 @AllArgsConstructor(access = PRIVATE)
+@Getter
 public class BookmarkLocation extends BaseEntity {
 	@Id
 	@GeneratedValue(strategy = IDENTITY)

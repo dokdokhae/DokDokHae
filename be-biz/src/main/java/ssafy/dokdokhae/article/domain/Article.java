@@ -47,6 +47,8 @@ public class Article {
 
 	private List<Sentence> sentences;
 
+	private Double difficulty;
+
 	public void validateSentenceExists(Integer sentenceId) {
 		boolean sentenceExists = this.sentences.stream()
 			.anyMatch(sentence -> sentence.getSentenceId().equals(sentenceId));

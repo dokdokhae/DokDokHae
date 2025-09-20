@@ -2,6 +2,7 @@ package ssafy.dokdokhae.member.domain;
 
 import static jakarta.persistence.EnumType.*;
 import static jakarta.persistence.GenerationType.*;
+import static ssafy.dokdokhae.common.exception.BizErrorCode.*;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -14,6 +15,7 @@ import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import ssafy.dokdokhae.common.domain.BaseEntity;
+import ssafy.dokdokhae.common.exception.BizException;
 
 @Entity
 @Table(name = "MEMBER")
@@ -33,4 +35,14 @@ public class Member extends BaseEntity {
 
 	@Enumerated(STRING)
 	private Provider provider;
+
+	private boolean isInit;
+
+	public void updateInit() {
+		if (this.isInit) {
+			throw new BizException(MEMBER_INIT_CONFLICT);
+		}
+		this.isInit = true;
+	}
+
 }
