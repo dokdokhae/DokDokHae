@@ -14,11 +14,10 @@ from app.common.utils import fail, success
 from fastapi.exceptions import RequestValidationError
 from fastapi import HTTPException
 
-<<<<<<< HEAD
 async def collect_news():
     news_service = NewsService()
     await news_service.fetch_api_news()
-=======
+    
 async def news_collection_and_preprocess():
     NewsService().fetch_api_news()
     ### mongo db 연결 전
@@ -26,7 +25,6 @@ async def news_collection_and_preprocess():
     articles = service.get_raw_articles("c:/PJT/S13P21A104/be-ai/articles.txt")
     for article in articles:
         await service.process_news_article(article)
->>>>>>> origin/main
 
 @asynccontextmanager
 async def lifeSpan(app: FastAPI):
@@ -34,13 +32,8 @@ async def lifeSpan(app: FastAPI):
 
     scheduler = AsyncIOScheduler()
     scheduler.add_job(
-<<<<<<< HEAD
         collect_news,
         trigger=CronTrigger(hour=11, minute=42),
-=======
-        news_collection_and_preprocess,
-        trigger=CronTrigger(hour=2, minute=0),
->>>>>>> origin/main
         id="news_collection_job",
         name="Daily News Collection Job",
         replace_existing=True,
