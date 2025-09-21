@@ -1,4 +1,5 @@
 from contextlib import asynccontextmanager
+import asyncio
 
 from fastapi import FastAPI
 from apscheduler.schedulers.asyncio import AsyncIOScheduler
@@ -7,14 +8,15 @@ from apscheduler.triggers.cron import CronTrigger
 from app.core.config import settings
 from app.db.mongo import connect_mongo, close_mongo
 from app.news.service import NewsService
-from app.recommend.api import router as eventsRouter
-from fastapi import Request
+from app.recommend.api import router as events_router
+from app.recommend.worker import run_consumer_forever
+from app.db.redis import ensure_stream_group
+from fastapi import Request, HTTPException
 from app.common.utils import fail, success
 from fastapi.exceptions import RequestValidationError
-from fastapi import HTTPException
 
 @asynccontextmanager
-async def lifeSpan(app: FastAPI):
+async def lifespan(app: FastAPI):
     await connect_mongo()
 
     scheduler = AsyncIOScheduler()
@@ -26,39 +28,47 @@ async def lifeSpan(app: FastAPI):
         replace_existing=True,
     )
     scheduler.start()
+
+    await ensure_stream_group()
+    consumer_task = asyncio.create_task(run_consumer_forever())
+    app.state.redis_consumer_task = consumer_task
     yield
 
-    scheduler.shutdown()
+    scheduler.shutdown(wait=False)
+
+    consumer_task = getattr(app.state, "redis_consumer_task", None)
+    if consumer_task:
+        consumer_task.cancel()
     await close_mongo()
 
-def createApp() -> FastAPI:
+def create_app() -> FastAPI:
     app = FastAPI(
         title=settings.APP_NAME,
         version="1.0.0",
         docs_url="/docs",
         openapi_url="/openapi.json",
-        lifespan=lifeSpan,
+        lifespan=lifespan,
     )
 
     @app.get("/health")
     async def health():
         return success({"health": "ok"})
 
-    app.include_router(eventsRouter)
-
-    @app.exception_handler(Exception)
-    async def unhandledExceptionHandler(request: Request, exc: Exception):
-        return fail("Internal Server Error", statusCode=500)
+    app.include_router(events_router)
 
     @app.exception_handler(RequestValidationError)
-    async def validationExceptionHandler(request: Request, exc: RequestValidationError):
+    async def validation_exception_handler(request: Request, exc: RequestValidationError):
         errors = [{"field": e["loc"][-1] if e.get("loc") else None, "message": e.get("msg")} for e in exc.errors()]
-        return fail("Validation Error", statusCode=422, errors=errors)
+        return fail("Validation Error", status_code=422, errors=errors)
 
     @app.exception_handler(HTTPException)
-    async def httpExceptionHandler(request: Request, exc: HTTPException):
-        return fail(str(exc.detail), statusCode=exc.status_code)
+    async def http_exception_handler(request: Request, exc: HTTPException):
+        return fail(str(exc.detail), status_code=exc.status_code)
+
+    @app.exception_handler(Exception)
+    async def unhandled_exception_handler(request: Request, exc: Exception):
+        return fail("Internal Server Error", status_code=500)
 
     return app
 
-app = createApp()
+app = create_app()
