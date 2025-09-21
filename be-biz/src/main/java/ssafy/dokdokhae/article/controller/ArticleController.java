@@ -13,6 +13,8 @@ import lombok.RequiredArgsConstructor;
 import ssafy.dokdokhae.article.controller.request.WordBookmarkDeleteRequest;
 import ssafy.dokdokhae.article.controller.request.WordBookmarkPostRequest;
 import ssafy.dokdokhae.article.controller.response.ArticleDetailGetResponse;
+import ssafy.dokdokhae.article.controller.response.ArticleEvaluationGetResponse;
+import ssafy.dokdokhae.article.controller.response.ArticleGetResponse;
 import ssafy.dokdokhae.article.service.ArticleLikeService;
 import ssafy.dokdokhae.article.service.ArticleService;
 import ssafy.dokdokhae.article.service.SentenceBookmarkService;
@@ -21,6 +23,7 @@ import ssafy.dokdokhae.common.docs.ArticleControllerDocs;
 import ssafy.dokdokhae.common.response.ApiSuccessResponse;
 import ssafy.dokdokhae.common.security.annotation.AuthMember;
 import ssafy.dokdokhae.member.domain.Member;
+import ssafy.dokdokhae.member.service.MemberService;
 
 @RestController
 @RequiredArgsConstructor
@@ -30,6 +33,7 @@ public class ArticleController implements ArticleControllerDocs {
 	private final ArticleService articleService;
 	private final SentenceBookmarkService sentenceBookmarkService;
 	private final WordBookmarkService wordBookmarkService;
+	private final MemberService memberService;
 
 	@PostMapping("/{articleId}/like")
 	public ApiSuccessResponse<Void> likeArticle(@AuthMember Member member, @PathVariable(name = "articleId") String articleId) {
@@ -70,5 +74,20 @@ public class ArticleController implements ArticleControllerDocs {
 	public ApiSuccessResponse<Void> unbookmarkWord(@AuthMember Member member, @Valid @RequestBody WordBookmarkDeleteRequest request) {
 		wordBookmarkService.unbookmarkWord(member, request);
 		return ApiSuccessResponse.of();
+	}
+
+	@GetMapping("/likes")
+	public ApiSuccessResponse<ArticleGetResponse> getLikeArticles(@AuthMember Member member){
+		return ApiSuccessResponse.of(new ArticleGetResponse(articleService.getLikeArticles(member)));
+	}
+
+	@GetMapping("/reads")
+	public ApiSuccessResponse<ArticleGetResponse> getReadArticles(@AuthMember Member member){
+		return ApiSuccessResponse.of(new ArticleGetResponse(articleService.getReadArticles(member)));
+	}
+
+	@GetMapping("/{articleId}/report")
+	public ApiSuccessResponse<ArticleEvaluationGetResponse> getArticleEvaluation(@AuthMember Member member, @PathVariable(name = "articleId") String articleId){
+		return ApiSuccessResponse.of(articleService.getArticleEvaluation(member, articleId));
 	}
 }

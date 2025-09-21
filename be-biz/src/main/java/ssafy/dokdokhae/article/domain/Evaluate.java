@@ -2,6 +2,7 @@ package ssafy.dokdokhae.article.domain;
 
 import static org.springframework.data.mongodb.core.mapping.FieldType.*;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 import org.springframework.data.mongodb.core.mapping.Document;
@@ -31,6 +32,9 @@ public class Evaluate {
 	private int score;
 
 	private List<EvaluateDetail> analysis;
+
+	private LocalDateTime createdAt;
+	private LocalDateTime updatedAt;
 
 	public double calculatePoint(Article article) {
 		if (article == null || article.getDifficulty() == null) {

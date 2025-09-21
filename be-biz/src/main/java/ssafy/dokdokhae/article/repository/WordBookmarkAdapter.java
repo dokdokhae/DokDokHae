@@ -41,11 +41,11 @@ public class WordBookmarkAdapter {
 	}
 
 	public List<WordBookmark> findAllByMemberId(Member member) {
-		return wordBookmarkRepository.findByMemberId(member.getId());
+		return wordBookmarkRepository.findByMemberIdOrderByModifiedAt(member.getId());
 	}
 
 	public List<WordBookmark> findAllByMemberIdAndLearnedStatus(Member member, WordStatus wordStatus) {
-		return wordBookmarkRepository.findAllByMemberIdAndStatus(member.getId(), wordStatus);
+		return wordBookmarkRepository.findAllByMemberIdAndStatusOrderByModifiedAt(member.getId(), wordStatus);
 	}
 
 	public WordBookmark findByMemberAndWord(Member member, String word) {

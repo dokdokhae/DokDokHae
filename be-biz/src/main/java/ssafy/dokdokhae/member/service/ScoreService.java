@@ -22,7 +22,7 @@ public class ScoreService {
 	private final ScoreCalculator scoreCalculator;
 
 	public double getTotalScoreByMember(Member member) {
-		List<Evaluate> evaluations = evaluateAdapter.findByMemberId(member.getId());
+		List<Evaluate> evaluations = evaluateAdapter.findByMember(member);
 
 		List<String> articleIds = evaluations.stream()
 			.map(Evaluate::getArticleId)

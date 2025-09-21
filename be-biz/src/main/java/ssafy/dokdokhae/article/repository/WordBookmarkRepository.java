@@ -11,8 +11,8 @@ import ssafy.dokdokhae.article.domain.WordStatus;
 public interface WordBookmarkRepository extends JpaRepository<WordBookmark, Long> {
 	Optional<WordBookmark> findByMemberIdAndWord(Long memberId, String word);
 
-	List<WordBookmark> findByMemberId(Long memberId);
+	List<WordBookmark> findByMemberIdOrderByModifiedAt(Long memberId);
 
-	List<WordBookmark> findAllByMemberIdAndStatus(Long memberId, WordStatus status);
+	List<WordBookmark> findAllByMemberIdAndStatusOrderByModifiedAt(Long memberId, WordStatus status);
 }
 
