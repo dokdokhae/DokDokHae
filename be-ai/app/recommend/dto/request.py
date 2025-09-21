@@ -6,6 +6,6 @@ from app.recommend.schema import EventType
 
 
 class EventCreateRequest(BaseModel):
-    article_id: Optional[str] = None  # API에서는 String으로 받고, worker에서 ObjectId로 변환
+    article_id: Optional[str] = None
     event_type: EventType
     timestamp: datetime
