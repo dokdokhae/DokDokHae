@@ -35,7 +35,7 @@ class NewsService:
             "api-key": self.api_key,
             "from-date": "2020-01-01",
             "to-date": today_str,
-            "show-fields": "body, headline",
+            "show-fields": "body, headline, thumbnail",
             "page-size": 50,
             "order-by": "newest",
         }
