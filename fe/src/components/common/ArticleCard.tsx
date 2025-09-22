@@ -1,5 +1,7 @@
 import "./articleCard.css";
 import FavoriteFilled from "../../assets/icons/favorite_24dp_1F1F1F_FILL1_wght400_GRAD0_opsz24.svg?react";
+import { useState } from "react";
+import { likeArticle, unlikeArticle } from "../../services/api/article";
 
 export interface ArticleProps {
   /** 고유 ID */
@@ -19,9 +21,9 @@ export interface ArticleProps {
   /** 대표 이미지 */
   urlToImage?: string | null;
   /** kB 단위의 용량 */
-  storage?: number;
+  exp?: number;
   /** 좋아요 여부 */
-  isLike: boolean;
+  articleLike: boolean;
   /** 읽었는지 여부 */
   isRead?: boolean;
 };
@@ -34,8 +36,8 @@ export const ArticleCard = ({
   publishedAt,
   // author,
   urlToImage,
-  storage,
-  isLike,
+  exp,
+  articleLike,
   isRead
 }: ArticleProps) => {
 
@@ -44,10 +46,24 @@ export const ArticleCard = ({
     console.log(`Navigate to article ${articleId} ${isRead ? '(읽음)' : ''}`);
   }
 
-  const LikeToggle = (e: React.MouseEvent<HTMLButtonElement>) => {
-    e.stopPropagation(); // 이미지로 이벤트 전파 차단
-    console.log(`Toggle like for article ${articleId}`);
-  }
+  const [like, setLike] = useState(articleLike);
+
+  // const handleToggleLike = async (e: React.MouseEvent<HTMLButtonElement>) => {
+
+  //   e.stopPropagation(); // 이미지로 이벤트 전파 차단
+  //   setLike((prev) => !prev);
+
+  const handleLike = async () => {
+    try {
+      setLike((v) => !v);
+      if (!like) await likeArticle(articleId.toString());
+      else await unlikeArticle(articleId.toString());
+    } catch (e) {
+      // 실패 시 롤백
+      setLike((v) => !v);
+      console.error('기사 좋아요 토글 실패', e);
+    }
+  };
 
   function loadReal(img: HTMLImageElement) {
     img.onload = null;
@@ -67,11 +83,11 @@ export const ArticleCard = ({
           : <img src="/src/assets/images/Logo_pic.png" alt="no image" className="loaded" />}
         <button
           type="button"
-          onClick={LikeToggle}
+          onClick={handleLike}
         >
           <FavoriteFilled
-            className={`icon ${isLike ? "liked" : ""}`}
-            fill={isLike ? "var(--color-error-900)" : "transparent"}
+            className={`icon ${like ? "liked" : ""}`}
+            fill={like ? "var(--color-error-900)" : "transparent"}
           />
         </button>
       </div>
@@ -79,9 +95,9 @@ export const ArticleCard = ({
         <div className="article-card-info">
           <p className="category">{category}</p>
           <p>{publishedAt}</p>
-          {storage && <p>{storage} kB</p>}
+          {exp && <p>{exp} kB</p>}
         </div>
-        <div className="article-card-title">
+        <div className="article-card-title" onClick={handleNavigate}>
           <h3>{title}</h3>
         </div>
       </div>

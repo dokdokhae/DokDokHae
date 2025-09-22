@@ -1,8 +1,8 @@
-// import { useState } from "react";
 import "./xlCard.css";
 import FavoriteFilled from "../../assets/icons/favorite_24dp_1F1F1F_FILL1_wght400_GRAD0_opsz24.svg?react";
 import type { ArticleProps } from "../../components/common/ArticleCard";
-
+import { useState } from "react";
+import { likeArticle, unlikeArticle } from "../../services/api/article";
 
 
 export const XLCard = ({
@@ -13,23 +13,30 @@ export const XLCard = ({
   publishedAt,
   // author,
   urlToImage,
-  storage,
-  isLike,
+  exp,
+  articleLike,
   isRead
 }: ArticleProps) => {
 
-  // const [isLikedState, setIsLikedState] = useState<boolean>(isLiked);
-
-  const LikeToggle = (e: React.MouseEvent<HTMLButtonElement>) => {
-    e.stopPropagation(); // 이미지로 이벤트 전파 차단
-    console.log(`Toggle like for article ${articleId}`);
-  }
-
-
+  
+  const [like, setLike] = useState(articleLike);
+  
   const handleNavigate = () => {
     // 카드 클릭 시 상세 페이지로 이동하는 로직 구현
     console.log(`Navigate to article ${articleId} ${isRead ? '(읽음)' : ''}`);
   }
+
+  const handleLike = async () => {
+    try {
+      setLike((v) => !v);
+      if (!like) await likeArticle(articleId.toString());
+      else await unlikeArticle(articleId.toString());
+    } catch (e) {
+      // 실패 시 롤백
+      setLike((v) => !v);
+      console.error('기사 좋아요 토글 실패', e);
+    }
+  };
 
   function loadReal(img: HTMLImageElement) {
     img.onload = null;
@@ -48,18 +55,18 @@ export const XLCard = ({
           : <img src="/src/assets/images/Logo_pic.png" alt="no image" className="loaded" />}
         <button
           type="button"
-          onClick={LikeToggle}
+          onClick={handleLike}
         >
           <FavoriteFilled
-            className={`icon ${isLike ? "liked" : ""}`}
-            fill={isLike ? "var(--color-error-900)" : "transparent"} />
+            className={`icon ${like ? "liked" : ""}`}
+            fill={like ? "var(--color-error-900)" : "transparent"} />
         </button>
       </div>
       <div className="article-card-XL-content">
         <div className="article-card-XL-info">
           <p className="category">{category}</p>
           <p>{publishedAt}</p>
-          {storage && <p>{storage} kB</p>}
+          {exp && <p>{exp} kB</p>}
         </div>
         <div className="article-card-XL-title">
           <h2 className="heading">{title}</h2>
