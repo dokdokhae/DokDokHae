@@ -19,6 +19,8 @@ import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 import lombok.RequiredArgsConstructor;
 import ssafy.dokdokhae.common.security.jwt.filter.JwtAuthenticationFilter;
 import ssafy.dokdokhae.common.security.oauth2.cookie.CookieOAuth2AuthorizationRequestRepository;
+import ssafy.dokdokhae.common.security.oauth2.handler.CustomAccessDeniedHandler;
+import ssafy.dokdokhae.common.security.oauth2.handler.CustomAuthenticationEntryPoint;
 import ssafy.dokdokhae.common.security.oauth2.handler.Oauth2AuthenticationFailureHandler;
 import ssafy.dokdokhae.common.security.oauth2.handler.Oauth2AuthenticationSuccessHandler;
 import ssafy.dokdokhae.common.security.oauth2.service.CustomOAuth2UserService;
@@ -30,7 +32,7 @@ public class SecurityConfig {
 	private static final String[] HEALTH_CHECK = {"/api/check"};
 	private static final String[] AUTH = {
 		"/oauth2/authorization/**",
-		"/oauth/callback/**",
+		"/login/oauth2/code/*", // 명시적으로 허용 추가
 		"/api/v1/token/**",
 		"/api/v1/auth/**"
 	};
@@ -40,6 +42,8 @@ public class SecurityConfig {
 	private final Oauth2AuthenticationSuccessHandler oauth2AuthenticationSuccessHandler;
 	private final Oauth2AuthenticationFailureHandler oauth2AuthenticationFailureHandler;
 	private final JwtAuthenticationFilter jwtAuthenticationFilter;
+	private final CustomAccessDeniedHandler customAccessDeniedHandler;
+	private final CustomAuthenticationEntryPoint customAuthenticationEntryPoint;
 
 	@Bean
 	public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
@@ -49,7 +53,18 @@ public class SecurityConfig {
 			.formLogin(AbstractHttpConfigurer::disable)
 			.httpBasic(AbstractHttpConfigurer::disable)
 			.sessionManagement(session -> session.sessionCreationPolicy(STATELESS))
-			.addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class)
+
+			.exceptionHandling(exceptions -> exceptions
+				.authenticationEntryPoint(customAuthenticationEntryPoint)
+				.accessDeniedHandler(customAccessDeniedHandler)
+			)
+
+			.authorizeHttpRequests(authorize -> authorize
+				.requestMatchers(HEALTH_CHECK).permitAll()
+				.requestMatchers(AUTH).permitAll()
+				.anyRequest().authenticated()
+			)
+
 			.oauth2Login(oauth2 -> oauth2
 				.authorizationEndpoint(authorization -> authorization
 					.baseUri("/oauth2/authorization")
@@ -59,17 +74,14 @@ public class SecurityConfig {
 				.userInfoEndpoint(userInfo -> userInfo
 					.userService(oauth2UserService))
 				.successHandler(oauth2AuthenticationSuccessHandler)
-				.failureHandler(oauth2AuthenticationFailureHandler));
+				.failureHandler(oauth2AuthenticationFailureHandler))
 
-		http
-			.authorizeHttpRequests(authorize -> authorize
-				.requestMatchers(HEALTH_CHECK).permitAll()
-				.requestMatchers(AUTH).permitAll()
-				.anyRequest().permitAll());
+			.addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
 
 		return http.build();
 	}
 
+	@Bean
 	CorsConfigurationSource corsConfigurationSource() {
 		CorsConfiguration config = new CorsConfiguration();
 		config.setAllowedOrigins(List.of("http://localhost:5173", "https://localhost:5173"));
