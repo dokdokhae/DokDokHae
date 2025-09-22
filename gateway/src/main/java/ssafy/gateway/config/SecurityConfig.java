@@ -19,8 +19,11 @@ public class SecurityConfig {
 
     http.authorizeExchange(exchanges -> exchanges
         .pathMatchers("/actuator/**").permitAll()
-        .pathMatchers("/auth/**").permitAll()
-        .pathMatchers("/**").permitAll());
+        .pathMatchers("/oauth2/**").permitAll()
+        .pathMatchers("/api/biz/**").permitAll()
+        .pathMatchers("/api/ai/**").permitAll()
+        .anyExchange().authenticated()
+    );
 
     return http.build();
   }

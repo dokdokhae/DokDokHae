@@ -5,8 +5,7 @@ import java.util.List;
 import java.util.Set;
 
 import ssafy.dokdokhae.article.domain.Article;
-import ssafy.dokdokhae.article.domain.Sentence;
-import ssafy.dokdokhae.article.domain.Token;
+import ssafy.dokdokhae.article.service.dto.SentenceDto;
 
 public record ArticleDetailGetResponse(
 	String id,
@@ -41,47 +40,5 @@ public record ArticleDetailGetResponse(
 			isArticleLike,
 			sentenceDtos
 		);
-	}
-
-	public record SentenceDto(
-		Integer sentenceId,
-		String text,
-		String translation,
-		boolean paragraphEnd,
-		boolean sentenceLike,
-		List<TokenDto> tokens
-	) {
-		public static SentenceDto of(Sentence sentence, boolean isLiked) {
-			List<TokenDto> tokenDtos = sentence.getTokens().stream()
-				.map(TokenDto::from)
-				.toList();
-
-			return new SentenceDto(
-				sentence.getSentenceId(),
-				sentence.getText(),
-				sentence.getTranslation(),
-				sentence.isParagraphEnd(),
-				isLiked,
-				tokenDtos
-			);
-		}
-
-		public record TokenDto(
-			String text,
-			String lemma,
-			String nerTag,
-			String depTag,
-			String headTokenText
-		) {
-			public static TokenDto from(Token token) {
-				return new TokenDto(
-					token.getText(),
-					token.getLemma(),
-					token.getNerTag(),
-					token.getDepTag(),
-					token.getHeadTokenText()
-				);
-			}
-		}
 	}
 }

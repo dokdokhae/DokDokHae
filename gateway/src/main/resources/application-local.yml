@@ -27,3 +27,11 @@ spring:
                 - Path=/api/ai/v1/**
               filters:
                 - StripPrefix=2
+
+server:
+  host: ${DOMAIN.LOCAL}
+
+jwt:
+  whitelist:
+    - ${JWT.WHITELIST.1}
+    - ${JWT.WHITELIST.2}

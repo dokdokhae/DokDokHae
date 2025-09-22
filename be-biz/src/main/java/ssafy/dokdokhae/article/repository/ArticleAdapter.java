@@ -2,6 +2,8 @@ package ssafy.dokdokhae.article.repository;
 
 import static ssafy.dokdokhae.common.exception.BizErrorCode.*;
 
+import java.util.List;
+
 import org.springframework.stereotype.Repository;
 
 import lombok.RequiredArgsConstructor;
@@ -16,5 +18,9 @@ public class ArticleAdapter {
 	public Article findById(String articleId) {
 		return articleRepository.findById(articleId)
 			.orElseThrow(() -> new BizException(ARTICLE_NOT_FOUND));
+	}
+
+	public List<Article> findAllById(List<String> articleIds) {
+		return articleRepository.findAllById(articleIds);
 	}
 }
