@@ -24,8 +24,8 @@ async def update_or_create_member_profile(repo: RecommendRepository, member_id: 
     사용자 프로필을 업데이트하고, 없으면 새로 생성
     """
     # 먼저 업데이트 시도
-    result = await repo.update_member_profile(member_id, updates)
-    if result.matched_count == 0:  # 업데이트된 문서가 없으면
+    updated = await repo.update_member_profile(member_id, updates)
+    if updated == 0:  # 매칭 없음 → 생성
         # 새로 생성
         profile = MemberProfile(member_id=member_id, **updates)
         await repo.create_member_profile(profile)
