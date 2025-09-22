@@ -1,5 +1,7 @@
 package ssafy.dokdokhae.common.security.oauth2.handler;
 
+import static ssafy.dokdokhae.common.exception.BizErrorCode.*;
+
 import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
@@ -32,7 +34,7 @@ public class CustomAccessDeniedHandler implements AccessDeniedHandler {
 		Map<String, Object> body = new HashMap<>();
 		body.put("status", 403);
 		body.put("error", "Forbidden");
-		body.put("message", "해당 리소스에 접근할 권한이 없습니다.");
+		body.put("message", TOKEN_UNSUPPORTED);
 
 		objectMapper.writeValue(response.getWriter(), body);
 	}

@@ -1,5 +1,7 @@
 package ssafy.dokdokhae.common.security.oauth2.handler;
 
+import static ssafy.dokdokhae.common.exception.BizErrorCode.*;
+
 import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
@@ -32,7 +34,7 @@ public class CustomAuthenticationEntryPoint implements AuthenticationEntryPoint 
 		Map<String, Object> body = new HashMap<>();
 		body.put("status", 401);
 		body.put("error", "Unauthorized");
-		body.put("message", "인증이 필요합니다. 유효한 토큰을 포함하여 요청해주세요.");
+		body.put("message", TOKEN_INVALID);
 
 		objectMapper.writeValue(response.getWriter(), body);
 	}
