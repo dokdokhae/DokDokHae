@@ -7,7 +7,7 @@ httpBearer = HTTPBearer(auto_error=True)
 
 ALGORITHM = "HS256"
 
-def getCurrentMemberId(credentials: HTTPAuthorizationCredentials = Depends(httpBearer)) -> int:
+def get_current_member_id(credentials: HTTPAuthorizationCredentials = Depends(httpBearer)) -> int:
     try:
         token = credentials.credentials
         payload = jwt.decode(token, settings.JWT_SECRET, algorithms=[ALGORITHM])
