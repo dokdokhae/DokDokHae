@@ -52,13 +52,18 @@ public class MemberController implements MemberControllerDocs {
 	}
 
 	@GetMapping("/words")
-	public ApiSuccessResponse<BookmarkWordGetListResponse> getBookmarkWords(@AuthMember Member member,
-		@RequestParam(value = "learnedStatus", required = false) WordStatus wordStatus) {
+	public ApiSuccessResponse<BookmarkWordGetListResponse> getBookmarkWords(
+		@AuthMember Member member,
+		@RequestParam(value = "learnedStatus", required = false) WordStatus wordStatus
+	) {
 		return ApiSuccessResponse.of(new BookmarkWordGetListResponse(memberService.findBookmarkedWordsByStatus(member, wordStatus)));
 	}
 
 	@PutMapping("/word")
-	public ApiSuccessResponse<Void> changeBookmarkWord(@AuthMember Member member, @RequestBody WordStatusUpdateRequest request) {
+	public ApiSuccessResponse<Void> changeBookmarkWord(
+		@AuthMember Member member,
+		@RequestBody WordStatusUpdateRequest request
+	) {
 		memberService.updateBookmarkWord(member, request);
 		return ApiSuccessResponse.of();
 	}
