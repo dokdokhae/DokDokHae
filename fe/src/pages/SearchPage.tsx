@@ -11,56 +11,56 @@ import ListLoading from "./ListLoading";
 const articleList: ArticleProps[] = [
   {
     articleId: 1,
-    title: "AI breakthroughs in 2025 are reshaping the tech landscape",
+    title: "AI breakthroughs in 2025 are reshaping the tech landscape AI breakthroughs in 2025 are reshaping the tech landscape AI breakthroughs in 2025 are reshaping the tech landscape",
     description: "Discover how AI is transforming industries worldwide.",
-    category: "Science & Tech",
+    category: "Science & Technology",
     publishedAt: "2025-09-01",
     // author: "BBC News",
     url: "https://www.bbc.co.uk/news/articles/ai-2025",
     urlToImage: "https://picsum.photos/400?random=3",
-    storage: 3,
-    isLike: true,
+    exp: 3,
+    articleLike: true,
     isRead: false,
   },
   {
     articleId: 2,
     title: "Global markets see unexpected growth in Q3",
     description: "Stock exchanges are reporting a surprising rebound.",
-    category: "Business",
+    category: "Business & Economy",
     publishedAt: "2025-08-28",
     // author: "Financial Ti/mes",
     url: "https://www.ft.com/content/markets-growth",
     urlToImage: "https://picsum.photos/400?random=10",
-    storage: 4,
-    isLike: true,
+    exp: 3,
+    articleLike: true,
     isRead: true,
   },
   {
     articleId: 3,
     title: "New discoveries in quantum computing",
     description: "Scientists have developed faster algorithms for quantum processors.",
-    category: "Culture",
+    category: "Culture & Arts",
     publishedAt: "2025-08-20",
     // author: "Nature",
     url: "https://www.nature.com/articles/quantum-2025",
     urlToImage: "https://picsum.photos/400?random=4",
-    storage: 5,
-    isLike: false,
+    exp: 3,
+    articleLike: true,
     isRead: true,
   },
 ];
 
 // 나중엔 url에서 받아올 것.
-const searchKeyword: string = "AI";
+const searchKeyword: string = "검색어";
 
 
 const categoryInitialStates: CategoryProps[] = [
-  { item: "Politics", state: "deactivated" },
-  { item: "Business", state: "deactivated" },
-  { item: "Science & Tech", state: "deactivated" },
-  { item: "Culture", state: "deactivated" },
+  { item: "News & Politics", state: "deactivated" },
+  { item: "Business & Economy", state: "deactivated" },
+  { item: "Science & Technology", state: "deactivated" },
+  { item: "Culture & Arts", state: "deactivated" },
   { item: "Sports", state: "deactivated" },
-  { item: "Lifestyle", state: "deactivated" },
+  { item: "Lifestyle & Health", state: "deactivated" },
   { item: "Society", state: "deactivated" },
   { item: "Opinion", state: "deactivated" },
 ]
