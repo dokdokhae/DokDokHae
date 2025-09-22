@@ -1,0 +1,84 @@
+import { apiClient } from "../axios";
+
+// Inline types
+export interface TokenDto {
+  text: string;
+  lemma: string;
+  nerTag: string;
+  depTag: string;
+  headTokenText: string;
+}
+
+export interface SentenceDto {
+  sentenceId: number;
+  text: string;
+  translation: string;
+  paragraphEnd: boolean;
+  sentenceLike: boolean;
+  tokens: TokenDto[];
+}
+
+export interface ArticleDetailGetResponse {
+  id: string;
+  newsId: string;
+  title: string;
+  url: string;
+  publishedAt: string;
+  category: string;
+  status: string;
+  rawContent: string;
+  thumbnail: string;
+  articleLike: boolean;
+  sentences: SentenceDto[];
+}
+
+export interface ApiSuccessResponse<T> {
+  status: 'SUCCESS' | string;
+  data: T;
+}
+
+// GET /api/biz/v1/articles/{articleId}
+export const getArticleDetail = async (articleId: string) => {
+  const { data } = await apiClient.get<ApiSuccessResponse<ArticleDetailGetResponse>>(
+    `/api/biz/v1/articles/${encodeURIComponent(articleId)}`
+  );
+  return data.data;
+};
+
+// POST /api/biz/v1/articles/{articleId}/like
+export const likeArticle = async (articleId: string) => {
+  const { data } = await apiClient.post<ApiSuccessResponse<void>>(
+    `/api/biz/v1/articles/${encodeURIComponent(articleId)}/like`
+  );
+  return data.status;
+};
+
+// DELETE /api/biz/v1/articles/{articleId}/like
+export const unlikeArticle = async (articleId: string) => {
+  const { data } = await apiClient.delete<ApiSuccessResponse<void>>(
+    `/api/biz/v1/articles/${encodeURIComponent(articleId)}/like`
+  );
+  return data.status;
+};
+
+// POST /api/biz/v1/articles/{articleId}/sentences/{sentenceId}
+export const bookmarkSentence = async (articleId: string, sentenceId: number) => {
+  const { data } = await apiClient.post<ApiSuccessResponse<void>>(
+    `/api/biz/v1/articles/${encodeURIComponent(articleId)}/sentences/${encodeURIComponent(
+      String(sentenceId)
+    )}`
+  );
+  return data.status;
+};
+
+// DELETE /api/biz/v1/articles/{articleId}/sentences/{sentenceId}
+export const unbookmarkSentence = async (articleId: string, sentenceId: number) => {
+  const { data } = await apiClient.delete<ApiSuccessResponse<void>>(
+    `/api/biz/v1/articles/${encodeURIComponent(articleId)}/sentences/${encodeURIComponent(
+      String(sentenceId)
+    )}`
+  );
+  return data.status;
+};
+
+

@@ -1,15 +1,18 @@
 import React from 'react';
 import { NewsLayout } from '../features/translate/NewsLayout';
-import { titleCard, sentenceCards } from '../features/translate/news';
-import { TranslationCard } from '../features/translate/TranslationCard';
+import { TranslationCard, type GrammarAnalysis } from '../features/translate/TranslationCard';
+import type { NewsToken } from '../features/translate/news';
 import { NewsButton } from '../features/translate/NewsButton';
 import { Button } from '../components/common/Button';
+import { getArticleDetail, likeArticle, unlikeArticle, bookmarkSentence, unbookmarkSentence, type ArticleDetailGetResponse, type TokenDto } from '../services/api/article';
 
 export const TranslatePage: React.FC = () => {
   const [selected, setSelected] = React.useState<number | null>(null);
+  const [article, setArticle] = React.useState<ArticleDetailGetResponse | null>(null);
+  const [loading, setLoading] = React.useState<boolean>(true);
+  const [error, setError] = React.useState<string | null>(null);
+  const [liked, setLiked] = React.useState<boolean>(false);
   const [scraps, setScraps] = React.useState<Set<number>>(new Set());
-  const [isLiked, setIsLiked] = React.useState(false);
-  const [isTitleScrapped, setIsTitleScrapped] = React.useState(false);
   const [translations, setTranslations] = React.useState<Record<number, string>>({});
 
   const leftRefs = React.useRef<Record<number, HTMLDivElement | null>>({});
@@ -25,40 +28,135 @@ export const TranslatePage: React.FC = () => {
   const scrollToLeft = (n: number) => leftRefs.current[n]?.scrollIntoView({ behavior: 'smooth', block: 'center' });
   const scrollToRight = (n: number) => rightRefs.current[n]?.scrollIntoView({ behavior: 'smooth', block: 'center' });
 
-  const toggleScrap = (n: number) => {
-    setScraps((prev) => {
-      const next = new Set(prev);
-      if (next.has(n)) next.delete(n);
-      else next.add(n);
-      return next;
-    });
+  const articleId = React.useMemo(() => {
+    const params = new URLSearchParams(window.location.search);
+    return params.get('articleId');
+  }, []);
+
+  const mapToken = (t: TokenDto): NewsToken => ({
+    text: t.text,
+    lemma: t.lemma,
+    ner_tag: t.nerTag,
+    dep_tag: t.depTag,
+    head_token_text: t.headTokenText,
+  });
+
+  const rangeOf = (text: string, sub: string): { start: number; end: number } => {
+    const start = text.indexOf(sub);
+    return { start, end: start >= 0 ? start + sub.length : -1 };
+  };
+
+  const buildGrammar = (text: string, tokens: NewsToken[]): GrammarAnalysis[] => {
+    const subject = tokens.find((k) => k.dep_tag === 'nsubj');
+    const verb = tokens.find((k) => k.dep_tag === 'ROOT');
+    const grammar: GrammarAnalysis[] = [];
+    if (subject) {
+      const r = rangeOf(text, subject.text);
+      grammar.push({ type: 'subject', start: r.start, end: r.end, label: 'S', badge: 'below' });
+    }
+    if (verb) {
+      const r = rangeOf(text, verb.text);
+      grammar.push({ type: 'verb', start: r.start, end: r.end, label: 'V', badge: 'below' });
+    }
+    return grammar;
+  };
+
+  React.useEffect(() => {
+    let mounted = true;
+    (async () => {
+      if (!articleId) {
+        setLoading(false);
+        setError('articleId가 필요합니다.');
+        return;
+      }
+      try {
+        setLoading(true);
+        const data = await getArticleDetail(articleId);
+        if (!mounted) return;
+        setArticle(data);
+        setLiked(Boolean(data.articleLike));
+        // 초기 번역/스크랩 상태 반영
+        const initTranslations: Record<number, string> = {};
+        const initScraps = new Set<number>();
+        data.sentences.forEach((s) => {
+          initTranslations[s.sentenceId] = s.translation || '';
+          if (s.sentenceLike) initScraps.add(s.sentenceId);
+        });
+        // 제목 번역은 초기값 공란으로 관리 (사용자 입력 대상)
+        initTranslations[0] = '';
+        setTranslations(initTranslations);
+        setScraps(initScraps);
+      } catch (e: any) {
+        if (!mounted) return;
+        setError(e?.message ?? '기사 로드 실패');
+      } finally {
+        if (mounted) setLoading(false);
+      }
+    })();
+    return () => { mounted = false; };
+  }, [articleId]);
+
+  const handleLike = async () => {
+    if (!article) return;
+    const id = article.id;
+    try {
+      setLiked((v) => !v);
+      if (!liked) await likeArticle(id);
+      else await unlikeArticle(id);
+    } catch (e) {
+      // 실패 시 롤백
+      setLiked((v) => !v);
+      console.error('기사 좋아요 토글 실패', e);
+    }
+  };
+
+  const handleLink = () => {
+    if (article?.url) window.open(article.url, '_blank');
+  };
+
+  const handleToggleSentenceScrap = async (sentenceId: number) => {
+    if (!article) return;
+    const id = article.id;
+    const next = new Set(scraps);
+    const willAdd = !next.has(sentenceId);
+    try {
+      // 낙관적 업데이트
+      if (willAdd) next.add(sentenceId); else next.delete(sentenceId);
+      setScraps(next);
+      if (willAdd) await bookmarkSentence(id, sentenceId);
+      else await unbookmarkSentence(id, sentenceId);
+    } catch (e) {
+      // 롤백
+      const rollback = new Set(scraps);
+      setScraps(rollback);
+      console.error('문장 스크랩 토글 실패', e);
+    }
   };
 
   const handleTranslationChange = (sentenceNumber: number, text: string) => {
     setTranslations(prev => ({ ...prev, [sentenceNumber]: text }));
   };
 
-  // 모든 번역칸에 글자가 1개라도 있는지 확인
   const isAllTranslated = React.useMemo(() => {
-    // 제목(0번)과 모든 문장 카드들 확인
-    const titleTranslation = translations[0] || '';
-    const sentenceTranslations = sentenceCards.map(c => translations[c.sentenceNumber] || '');
-    
-    return titleTranslation.trim().length > 0 && 
-           sentenceTranslations.every(translation => translation.trim().length > 0);
-  }, [translations, sentenceCards]);
+    const sentenceTranslations = (article?.sentences ?? []).map((s) => (translations[s.sentenceId] || '').trim());
+    return sentenceTranslations.every((t) => t.length > 0);
+  }, [translations, article]);
 
-  const handleLike = () => {
-    setIsLiked(prev => !prev);
-  };
+  if (loading) {
+    return <div style={{ padding: '24px' }}>불러오는 중...</div>;
+  }
+  if (error) {
+    return <div style={{ padding: '24px', color: 'var(--color-error-900)' }}>{error}</div>;
+  }
+  if (!article) {
+    return <div style={{ padding: '24px' }}>데이터가 없습니다.</div>;
+  }
 
-  const handleLink = () => {
-    window.open('https://example.com', '_blank');
-  };
-
-  const handleTitleScrap = () => {
-    setIsTitleScrapped(prev => !prev);
-  };
+  const firstSentence = article.sentences[0];
+  const leftSentences = article.sentences.slice(1).map((s) => ({
+    sentenceNumber: s.sentenceId,
+    originalText: s.text,
+  }));
 
   return (
     <div style={{ padding: '24px' }}>
@@ -67,57 +165,73 @@ export const TranslatePage: React.FC = () => {
         <div style={{ maxHeight: '80vh', overflowY: 'auto' }}>
           <div style={{ padding: '8px' }}>
             <NewsLayout
-              title={titleCard.originalText}
-              sentences={sentenceCards}
+              title={firstSentence?.text || ''}
+              sentences={leftSentences}
               selected={selected}
               scraps={[...scraps]}
               onSelect={(n) => {
                 setSelected(n);
-                scrollToRight(n);
+                if (n === 0 && firstSentence) {
+                  scrollToRight(firstSentence.sentenceId);
+                } else {
+                  scrollToRight(n);
+                }
               }}
-              onTitleScrap={handleTitleScrap}
-              isTitleScrapped={isTitleScrapped}
+              onTitleScrap={() => firstSentence && handleToggleSentenceScrap(firstSentence.sentenceId)}
+              isTitleScrapped={firstSentence ? scraps.has(firstSentence.sentenceId) : false}
               setSentenceRef={setLeftRef}
             />
           </div>
           <div style={{ display: 'flex', justifyContent: 'center', margin: '16px 0', gap: 16 }}>
-            <NewsButton type="heart" onClick={handleLike} isActive={isLiked} />
+            <NewsButton type="heart" onClick={handleLike} isActive={liked} />
             <NewsButton type="link" onClick={handleLink} />
           </div>
         </div>
 
         {/* 오른쪽 패널 */}
         <div style={{ maxHeight: '80vh', overflowY: 'auto', padding: '8px', justifyContent: 'center' }}>
-          <TranslationCard
-            type="title"
-            sentenceNumber={0}
-            originalText={titleCard.originalText}
-            translatedText={translations[0] || ''}
-            grammarAnalysis={titleCard.grammarAnalysis}
-            tokens={[]} // 제목은 토큰이 없으므로 빈 배열
-            isBookmarked={isTitleScrapped}
-            onToggleBookmark={handleTitleScrap}
-            onTranslationChange={(text) => handleTranslationChange(0, text)}
-          />
-          {sentenceCards.map((c) => (
-            <div key={c.sentenceNumber} ref={setRightRef(c.sentenceNumber)} style={{ margin: '12px 0px' }}>
+          {firstSentence && (() => {
+            const firstTokens: NewsToken[] = (firstSentence.tokens ?? []).map(mapToken);
+            const firstGrammar = buildGrammar(firstSentence.text, firstTokens);
+            return (
               <TranslationCard
-                type="sentence"
-                sentenceNumber={c.sentenceNumber}
-                originalText={c.originalText}
-                translatedText={translations[c.sentenceNumber] || ''}
-                grammarAnalysis={c.grammarAnalysis}
-                tokens={c.tokens}
-                isBookmarked={scraps.has(c.sentenceNumber)}
-                onToggleBookmark={() => toggleScrap(c.sentenceNumber)}
-                onTranslationChange={(text) => handleTranslationChange(c.sentenceNumber, text)}
-                onHintClick={() => {
-                  setSelected(c.sentenceNumber);
-                  scrollToLeft(c.sentenceNumber);
-                }}
+                key={`title-${firstSentence.sentenceId}`}
+                type="title"
+                sentenceNumber={firstSentence.sentenceId}
+                originalText={firstSentence.text}
+                translatedText={translations[firstSentence.sentenceId] || ''}
+                grammarAnalysis={firstGrammar}
+                tokens={firstTokens}
+                isBookmarked={scraps.has(firstSentence.sentenceId)}
+                onToggleBookmark={() => handleToggleSentenceScrap(firstSentence.sentenceId)}
+                onTranslationChange={(text) => handleTranslationChange(firstSentence.sentenceId, text)}
+                onHintClick={() => setSelected(0)}
               />
-            </div>
-          ))}
+            );
+          })()}
+          {article.sentences.slice(1).map((s) => {
+            const tokens: NewsToken[] = (s.tokens ?? []).map(mapToken);
+            const grammar = buildGrammar(s.text, tokens);
+            return (
+              <div key={s.sentenceId} ref={setRightRef(s.sentenceId)} style={{ margin: '12px 0px' }}>
+                <TranslationCard
+                  type="sentence"
+                  sentenceNumber={s.sentenceId}
+                  originalText={s.text}
+                  translatedText={translations[s.sentenceId] || ''}
+                  grammarAnalysis={grammar}
+                  tokens={tokens}
+                  isBookmarked={scraps.has(s.sentenceId)}
+                  onToggleBookmark={() => handleToggleSentenceScrap(s.sentenceId)}
+                  onTranslationChange={(text) => handleTranslationChange(s.sentenceId, text)}
+                  onHintClick={() => {
+                    setSelected(s.sentenceId);
+                    scrollToLeft(s.sentenceId);
+                  }}
+                />
+              </div>
+            );
+          })}
           <div style={{ margin: '12px 0px', display: 'flex', justifyContent: 'center' }} >
             <Button 
               label="채점하기" 

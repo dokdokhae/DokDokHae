@@ -13,7 +13,8 @@ interface LoginModalProps {
 }
 
 const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose }) => {
-  if (!isOpen) return null;
+  const hasToken = typeof window !== 'undefined' && Boolean(localStorage.getItem('accessToken'));
+  if (!isOpen || hasToken) return null;
 
   const handleKakaoLogin = () => {
     // 카카오 로그인 로직
