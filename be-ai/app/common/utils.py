@@ -1,14 +1,14 @@
 from fastapi.responses import JSONResponse
 from typing import Optional, List, Dict, Any
 
-def success(data: dict | None = None, statusCode: int = 200) -> JSONResponse:
+def success(data: dict | None = None, status_code: int = 200) -> JSONResponse:
     if data is None:
         data = {}
-    return JSONResponse(content={"status": "SUCCESS", "data": data}, status_code=statusCode)
+    return JSONResponse(content={"status": "SUCCESS", "data": data}, status_code=status_code)
 
-def fail(message: str, statusCode: int = 400, code: Optional[str] = "ERROR", errors: Optional[List[Dict[str, Any]]] = None) -> JSONResponse:
+def fail(message: str, status_code: int = 400, code: Optional[str] = "ERROR", errors: Optional[List[Dict[str, Any]]] = None) -> JSONResponse:
     body: Dict[str, Any] = {"status": "ERROR", "code": code or "ERROR", "message": message}
     if errors:
         body["errors"] = errors
-    return JSONResponse(content=body, status_code=statusCode)
+    return JSONResponse(content=body, status_code=status_code)
 
