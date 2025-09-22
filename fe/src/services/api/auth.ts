@@ -2,6 +2,12 @@ import { apiClient } from "../axios";
 
 
 export const startSocialLogin = (provider: string) => {
+  const existingToken = localStorage.getItem('accessToken');
+  if (existingToken) {
+    // 이미 로그인된 경우 재로그인 방지
+    window.location.replace('/');
+    return;
+  }
   const frontendRedirectUrl = `${window.location.origin}/social/callback`;
   const authorizationUrl = `${apiClient.defaults.baseURL}/oauth2/authorization/${provider}?redirectUrl=${frontendRedirectUrl}`;
   window.location.href = authorizationUrl;
