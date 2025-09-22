@@ -8,7 +8,7 @@ import "./ListStyle.css";
 import ListLoading from "./ListLoading";
 
 // api 요청해서 받아올 것.
-const articleList: ArticleProps[] = [
+const dummy: ArticleProps[] = [
   {
     articleId: 1,
     title: "AI breakthroughs in 2025 are reshaping the tech landscape AI breakthroughs in 2025 are reshaping the tech landscape AI breakthroughs in 2025 are reshaping the tech landscape",
@@ -68,6 +68,8 @@ const categoryInitialStates: CategoryProps[] = [
 
 const SearchPage = () => {
 
+  const [articleList, setArticleList] = useState<ArticleProps[]>([]);
+
   const isResult: boolean = articleList.length > 0;
 
   const [categories, setCategories] = useState<CategoryProps[]>(
@@ -106,6 +108,7 @@ const SearchPage = () => {
 
   // articleList가 변경될 때마다 categories를 업데이트
   useEffect(() => {
+    setArticleList(dummy);
     setCategories(
       categoryInitialStates.map(cat =>
         articleList.some(article => article.category === cat.item)
