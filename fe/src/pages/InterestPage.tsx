@@ -14,7 +14,7 @@ export const InterestPage: React.FC = () => {
 
   const handleNext = () => {
     if (canProceed) {
-      console.log('다음 단계로 이동');
+      window.location.href = '/level-test';
     }
   };
 

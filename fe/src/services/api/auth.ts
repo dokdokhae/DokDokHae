@@ -48,3 +48,15 @@ export const handleSocialLoginCallback = async () => {
     throw error;
   }
 };
+
+export const logout = async () => {
+  try {
+    const response = await apiClient.post('/api/biz/v1/auth/logout');
+    console.log('로그아웃 성공:', response);
+    localStorage.removeItem('accessToken');
+    window.location.href = '/';
+  } catch (error) {
+    console.error('로그아웃 실패:', error);
+    throw error;
+  }
+};
