@@ -11,7 +11,7 @@ export interface ArticleProps {
   /** 요약 */
   description?: string;
   /** 카테고리 */
-  category: "category" | "News & Politics" | "Business & Economy" | "Science & Technology" | "Culture & Arts" | "Sports" | "Lifestyle & Health" | "Society" | "Opinion";
+  category: "News & Politics" | "Business & Economy" | "Science & Technology" | "Culture & Arts" | "Sports" | "Lifestyle & Health" | "Society" | "Opinion";
   /** 발행일 */
   publishedAt: string;
   // /** 신문사 */
