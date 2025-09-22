@@ -6,6 +6,6 @@ from app.recommend.schema import EventType
 
 
 class EventCreateRequest(BaseModel):
-    article_id: Optional[str] = None
-    event_type: EventType
+    articleId: Optional[str] = None
+    eventType: EventType
     timestamp: datetime
