@@ -1,3 +1,9 @@
+header {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
 .header {
   position: relative;
   display: flex;
@@ -6,9 +12,10 @@
   border-bottom: 1px solid rgba(0, 0, 0, 0.1);
   height: 80px;
   /* 헤더 넘쳐서 40px 줄임 */
-  width: 1400px;
+  width: 90%;
+  max-width: 1400px;
   margin: 0 auto;
-  
+
 }
 
 .header-logo {
@@ -23,20 +30,25 @@
   height: 46px;
 }
 
+.wide-content {
+  display: none;
+}
+
 .header-search {
   box-sizing: border-box;
 
   /* 오토레이아웃 */
-  display: flex;
+  display: none;
   flex-direction: row;
   align-items: center;
   padding: 9px 24px;
   gap: 16px;
 
   position: absolute;
-  width: 582px;
+  width: 400px;
   height: 44px;
-  left: 414px;
+  left: 50%;
+  margin-left: -200px;
   top: 18px;
 
   border: 1px solid var(--color-neutral-light-500);
@@ -73,3 +85,65 @@
   cursor: pointer;
 }
 
+.header-hamburger {
+  display: none;
+  padding: 16px;
+  width: 90%;
+  flex-direction: column;
+  gap: 16px;
+  justify-content: center;
+  align-items: center;
+
+}
+.header-hamburger.open {
+  display: flex;
+}
+
+.header-hamburger-search {
+  box-sizing: border-box;
+
+  /* 오토레이아웃 */
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 9px 24px;
+  gap: 16px;
+
+  width: 300px;
+  height: 44px;
+
+  border: 1px solid var(--color-neutral-light-500);
+  border-radius: 6px;
+}
+
+.hamburger-icon {
+  width: 24px;
+  height: 24px;
+}
+
+.hamburger-button {
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+@media (min-width: 880px) {
+  .header-search {
+    display: flex;
+  }
+
+  .wide-content {
+    display: block;
+  }
+
+  .hamburger-button {
+    display: none;
+  }
+}
+
+@media (min-width: 1320px) {
+  .header-search {
+    width: 582px;
+    margin-left: -291px;
+  }
+}

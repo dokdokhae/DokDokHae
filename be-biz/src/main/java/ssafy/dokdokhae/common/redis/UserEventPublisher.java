@@ -18,7 +18,7 @@ import lombok.extern.slf4j.Slf4j;
 @RequiredArgsConstructor
 public class UserEventPublisher {
 
-    private static final String STREAM_KEY = "user-events";
+    private static final String STREAM_KEY = "user_event";
     private static final DateTimeFormatter ISO = DateTimeFormatter.ISO_OFFSET_DATE_TIME;
 
     private final StringRedisTemplate stringRedisTemplate;
@@ -28,9 +28,9 @@ public class UserEventPublisher {
             MapRecord<String, String, String> record = MapRecord.create(
                 STREAM_KEY,
                 Map.of(
-                    "memberId", String.valueOf(memberId),
-                    "articleId", articleId,
-                    "type", type,
+                    "member_id", String.valueOf(memberId),
+                    "article_id", articleId,
+                    "event_type", type,
                     "timestamp", ISO.format(timestamp.atOffset(ZoneOffset.UTC))
                 )
             );

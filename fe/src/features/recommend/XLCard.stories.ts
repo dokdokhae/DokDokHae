@@ -24,7 +24,7 @@ export const Default: Story = {
     description: "기본 형태의 요약 영역",
     category: "category",
     publishedAt: "yyyy-mm-dd",
-    isLike: false,
+    articleLike: false,
   },
 };
 
@@ -35,7 +35,7 @@ export const Liked: Story = {
     description: "기본 형태의 요약 영역",
     category: "category",
     publishedAt: "yyyy-mm-dd",
-    isLike: false,
+    articleLike: true,
   },
 };
 
@@ -47,6 +47,6 @@ export const WithImage: Story = {
     category: "category", 
     publishedAt: "yyyy-mm-dd",  
     urlToImage: "https://placehold.co/640x426",
-    isLike: false,
+    articleLike: false,
   },
 };
