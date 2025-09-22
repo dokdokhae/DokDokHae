@@ -13,6 +13,8 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClient;
+import ssafy.dokdokhae.common.exception.BizErrorCode;
+import ssafy.dokdokhae.common.exception.BizException;
 import ssafy.dokdokhae.common.util.PromptUtil;
 import ssafy.dokdokhae.word.controller.request.WordInfoRequest;
 import ssafy.dokdokhae.word.domain.service.response.OpenAiWordInterpretResponse;
@@ -36,18 +38,22 @@ public class WordService {
     String prompt = generatePrompt(request);
     String requestBody = getFormattedPrompt(prompt);
 
-    OpenAiWordInterpretResponse openAiWordInterpretResponse = restClient.post()
-        .uri(GMS_API_URI)
-        .header(CONTENT_TYPE, APPLICATION_JSON_VALUE)
-        .header(AUTHORIZATION, BEARER_PREFIX + gmsKey)
-        .body(requestBody)
-        .retrieve()
-        .body(OpenAiWordInterpretResponse.class);
+    try {
+      OpenAiWordInterpretResponse openAiWordInterpretResponse = restClient.post()
+          .uri(GMS_API_URI)
+          .header(CONTENT_TYPE, APPLICATION_JSON_VALUE)
+          .header(AUTHORIZATION, BEARER_PREFIX + gmsKey)
+          .body(requestBody)
+          .retrieve()
+          .body(OpenAiWordInterpretResponse.class);
 
-    String content = openAiWordInterpretResponse.choices().get(0).message().content();
-    WordResponse response = objectMapper.readValue(content, WordResponse.class);
-    wordCacheService.putIfAbsentInCache(request.word(), response);
-    return response;
+      String content = openAiWordInterpretResponse.choices().get(0).message().content();
+      WordResponse response = objectMapper.readValue(content, WordResponse.class);
+      wordCacheService.putIfAbsentInCache(request.word(), response);
+      return response;
+    } catch (Exception e) {
+      throw new BizException(BizErrorCode.GMS_DESERIALIZATION_ERROR);
+    }
   }
 
   private static String generatePrompt(WordInfoRequest request) throws IOException {
