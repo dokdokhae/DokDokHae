@@ -82,4 +82,6 @@ public class ArticleService {
 
 		return ArticleEvaluationGetResponse.of(evaluate, article, likedSentenceIds);
 	}
+
+
 }

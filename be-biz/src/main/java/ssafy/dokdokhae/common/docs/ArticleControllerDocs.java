@@ -1,9 +1,12 @@
 package ssafy.dokdokhae.common.docs;
 
+import java.util.Map;
+
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import ssafy.dokdokhae.article.controller.request.WordBookmarkDeleteRequest;
 import ssafy.dokdokhae.article.controller.request.WordBookmarkPostRequest;
+import ssafy.dokdokhae.article.controller.request.WordRequest;
 import ssafy.dokdokhae.article.controller.response.ArticleDetailGetResponse;
 import ssafy.dokdokhae.article.controller.response.ArticleEvaluationGetResponse;
 import ssafy.dokdokhae.article.controller.response.ArticleGetResponse;
@@ -42,4 +45,10 @@ public interface ArticleControllerDocs {
 
 	@Operation(summary = "읽은 뉴스 기사 상세 조회", description = "현재 로그인한 사용자가 읽은 뉴스 기사를 상세하게 조회합니다.")
 	ApiSuccessResponse<ArticleEvaluationGetResponse> getArticleEvaluation(Member member, String articleId);
+
+	@Operation(summary = "단어 즐겨찾기 여부 조회", description = "현재 로그인한 사용자의 단어 즐겨찾기 여부를 조회합니다.")
+	ApiSuccessResponse<Map<String, Boolean>> isBookmarkWord(Member member, String articleId, Integer sentenceId, String word);
+
+	@Operation(summary = "기사 내 즐겨찾기한 단어에 해당하는 문장 삭제", description = "현재 로그인한 사용자의 기사 내 즐겨찾기한 단어에 해당하는 문장을 삭제합니다.")
+	ApiSuccessResponse<Map<String, Boolean>> deleteBookmarkWord(Member member, String articleId, Integer sentenceId, WordRequest request);
 }
