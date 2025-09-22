@@ -1,7 +1,13 @@
 import ImgLocation from "../assets/images/logo_error.png";
 import { Button } from "../components/common/Button";
+import { useNavigate } from "react-router-dom";
 
 const NotFoundPage = () => {
+  const navigate = useNavigate();
+
+  const navigateHome = () => {
+    navigate("/", { replace: true })
+  }
 
   return (
     <div
@@ -39,8 +45,7 @@ const NotFoundPage = () => {
           gap: "20px",
         }}
       >
-        <Button backgroundColor={"var(--color-neutral-light-400)"} label="메인으로" onClick={() => console.log("메인으로 이동")} />
-        <Button backgroundColor={"var(--color-neutral-light-400)"} label="이전으로" onClick={() => console.log("이전 페이지로 이동")} />
+        <Button backgroundColor={"var(--color-neutral-light-400)"} label="메인으로" onClick={navigateHome} />
       </div>
     </div>
   );

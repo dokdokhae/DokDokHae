@@ -54,7 +54,8 @@ export const logout = async () => {
     const response = await apiClient.post('/api/biz/v1/auth/logout');
     console.log('로그아웃 성공:', response);
     localStorage.removeItem('accessToken');
-    window.location.href = '/';
+    // 랜딩페이지로 이동 필요함
+    window.location.href = '/landing';
   } catch (error) {
     console.error('로그아웃 실패:', error);
     throw error;
