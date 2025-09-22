@@ -14,7 +14,6 @@ from app.recommend.dto.response import (
     DebugFeedArticle,
     DebugFeedResponse,
 )
-from app.recommend.dto.request import FeedRequest
 from app.recommend.repository import RecommendRepository
 from app.recommend.scoring import compute_article_score, cosine_similarity
 
@@ -112,18 +111,18 @@ class RecommendService:
         new_score = max(0.0, min(100.0, new_score))
         return new_score, new_count
 
-    async def get_feed(self, member_id: int, request: FeedRequest) -> FeedResponse:
+    async def get_feed(self, member_id: int, page: int, size: int) -> FeedResponse:
         """일반 피드 응답 생성 (breakdown 미포함)."""
-        articles, _, pagination = await self._build_feed_core(member_id, request)
+        articles, _, pagination = await self._build_feed_core(member_id, page, size)
         return self._to_feed_response(articles, pagination)
 
-    async def get_feed_debug(self, member_id: int, request: FeedRequest) -> DebugFeedResponse:
+    async def get_feed_debug(self, member_id: int, page: int, size: int) -> DebugFeedResponse:
         """디버그 피드 응답 생성 (breakdown 포함)."""
-        _, slice_items, pagination = await self._build_feed_core(member_id, request)
+        _, slice_items, pagination = await self._build_feed_core(member_id, page, size)
         return self._to_debug_response(slice_items, pagination)
 
     async def _build_feed_core(
-        self, member_id: int, request: FeedRequest
+        self, member_id: int, page: int, size: int
     ) -> tuple[List[FeedArticle], List[tuple[FeedArticle, dict, float]], PaginationInfo]:
         # 1) 프로필 및 분기
         profile = await self.get_or_create_member_profile(member_id)
@@ -131,7 +130,7 @@ class RecommendService:
         level_margin = self._get_level_margin()
 
         # 2) 후보 선택 → 필터링
-        candidates = await self._select_candidates(profile, request, level_margin, is_cold_start)
+        candidates = await self._select_candidates(profile, size, level_margin, is_cold_start)
         recent_read = await self.repository.get_recent_read_articles(member_id, days=7)
         liked_articles = await self.repository.get_user_liked_articles(member_id)
         unique_candidates = self._filter_and_dedupe(candidates, recent_read)
@@ -147,7 +146,7 @@ class RecommendService:
         )
 
         # 4) 페이지네이션 조립
-        articles, slice_items, pagination = self._paginate_and_build(scored_items, request)
+        articles, slice_items, pagination = self._paginate_and_build(scored_items, page, size)
         return articles, slice_items, pagination
 
     def _remove_duplicate_articles(self, candidates: List[ArticleCandidate], threshold: float = 0.8) -> List[ArticleCandidate]:
@@ -236,7 +235,7 @@ class RecommendService:
     async def _select_candidates(
         self,
         profile: MemberProfile,
-        request: FeedRequest,
+        size: int,
         level_margin: float,
         is_cold_start: bool,
     ) -> List[ArticleCandidate]:
@@ -245,25 +244,25 @@ class RecommendService:
                 categories=self._get_user_categories(profile),
                 user_level=profile.level_score,
                 level_margin=level_margin,
-                limit=request.size * 5,
+                limit=size * 5,
             )
         else:
             candidates = await self.repository.get_warm_start_candidates(
             user_vec=profile.user_vec,
             user_level=profile.level_score,
             level_margin=level_margin,
-            limit=request.size * 5,
+            limit=size * 5,
             )
             ranked: List[tuple[ArticleCandidate, float]] = []
             for c in candidates:
                 if c.embedding_vector:
                     ranked.append((c, cosine_similarity(profile.user_vec, c.embedding_vector)))
             ranked.sort(key=lambda x: x[1], reverse=True)
-            candidates = [c for c, _ in ranked[: request.size * 3]]
+            candidates = [c for c, _ in ranked[: size * 3]]
 
         # 폴백: 후보가 비면 최신 processed 문서 일부 반환
         if not candidates:
-            candidates = await self.repository.get_latest_processed_articles(limit=request.size * 3)
+            candidates = await self.repository.get_latest_processed_articles(limit=size * 3)
 
         return candidates
 
@@ -319,21 +318,22 @@ class RecommendService:
     def _paginate_and_build(
         self,
         scored_items: List[tuple[FeedArticle, dict, float]],
-        request: FeedRequest,
+        page: int,
+        size: int,
     ) -> tuple[List[FeedArticle], List[tuple[FeedArticle, dict, float]], PaginationInfo]:
         total_count = len(scored_items)
-        total_pages = (total_count + request.size - 1) // request.size
-        start_idx = (request.page - 1) * request.size
-        end_idx = start_idx + request.size
+        total_pages = (total_count + size - 1) // size
+        start_idx = (page - 1) * size
+        end_idx = start_idx + size
         slice_items = scored_items[start_idx:end_idx]
         articles = [it[0] for it in slice_items]
         pagination = PaginationInfo(
-            page=request.page,
-            size=request.size,
+            page=page,
+            size=size,
             total_count=total_count,
             total_pages=total_pages,
-            has_next=request.page < total_pages,
-            has_prev=request.page > 1,
+            has_next=page < total_pages,
+            has_prev=page > 1,
         )
         return articles, slice_items, pagination
 
