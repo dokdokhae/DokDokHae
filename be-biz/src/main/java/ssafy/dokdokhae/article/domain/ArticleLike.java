@@ -10,6 +10,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
 import ssafy.dokdokhae.common.domain.BaseEntity;
 import ssafy.dokdokhae.member.domain.Member;
@@ -18,6 +19,7 @@ import ssafy.dokdokhae.member.domain.Member;
 @Table(name = "ARTICLE_LIKE")
 @NoArgsConstructor(access = PROTECTED)
 @AllArgsConstructor(access = PRIVATE)
+@Getter
 public class ArticleLike extends BaseEntity {
 	@Id
 	@GeneratedValue(strategy = IDENTITY)
