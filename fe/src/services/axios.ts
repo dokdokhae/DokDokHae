@@ -82,7 +82,7 @@ clients.forEach((client) => {
     async (error) => {
       const status = error?.response?.status;
       const originalRequest = (error?.config ?? {}) as RetriableRequestConfig;
-      if (status === 500 && !originalRequest._retry) {
+      if (status === 401 && !originalRequest._retry) {
         originalRequest._retry = true;
         try {
           const token = await refreshAccessToken();
