@@ -19,6 +19,7 @@ import ssafy.dokdokhae.member.domain.Member;
 @RequiredArgsConstructor
 public class WordBookmarkAdapter {
 	private final WordBookmarkRepository wordBookmarkRepository;
+	private final BookmarkLocationRepository bookmarkLocationRepository;
 
 	@Transactional
 	public void bookmarkWord(Member member, String word, Article article, Integer sentenceId) {
@@ -51,5 +52,22 @@ public class WordBookmarkAdapter {
 	public WordBookmark findByMemberAndWord(Member member, String word) {
 		return wordBookmarkRepository.findByMemberIdAndWord(member.getId(), word)
 			.orElseThrow(() -> new BizException(WORD_BOOKMARK_NOT_FOUND));
+	}
+
+	@Transactional
+	public void deleteBookmarkWordLocation(Member member, String word, Article article, Integer sentenceId) {
+		WordBookmark wordBookmark = wordBookmarkRepository.findByMemberIdAndWord(member.getId(), word)
+			.orElseThrow(() -> new BizException(WORD_BOOKMARK_NOT_FOUND));
+
+		BookmarkLocation bookmarkLocation = bookmarkLocationRepository.findByWordBookmarkAndArticleIdAndSentenceId(wordBookmark, article.getId(), sentenceId)
+			.orElseThrow(() -> new BizException(WORD_BOOKMARK_NOT_FOUND));
+
+		wordBookmark.getLocations().remove(bookmarkLocation);
+
+		bookmarkLocationRepository.delete(bookmarkLocation);
+
+		if (wordBookmark.getLocations().isEmpty()) {
+			wordBookmarkRepository.delete(wordBookmark);
+		}
 	}
 }

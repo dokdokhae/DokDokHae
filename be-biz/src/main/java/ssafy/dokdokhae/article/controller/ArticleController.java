@@ -15,6 +15,7 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import ssafy.dokdokhae.article.controller.request.WordBookmarkDeleteRequest;
 import ssafy.dokdokhae.article.controller.request.WordBookmarkPostRequest;
+import ssafy.dokdokhae.article.controller.request.WordRequest;
 import ssafy.dokdokhae.article.controller.response.ArticleDetailGetResponse;
 import ssafy.dokdokhae.article.controller.response.ArticleEvaluationGetResponse;
 import ssafy.dokdokhae.article.controller.response.ArticleGetResponse;
@@ -102,4 +103,14 @@ public class ArticleController implements ArticleControllerDocs {
 		return ApiSuccessResponse.of(Map.of("bookmark", wordBookmarkService.isBookmarkWord(member, articleId, sentenceId, word)));
 	}
 
+	@DeleteMapping("/{articleId}/sentences/{sentenceId}/bookmark")
+	public ApiSuccessResponse<Map<String, Boolean>> deleteBookmarkWord(
+		@AuthMember Member member,
+		@PathVariable(name = "articleId") String articleId,
+		@PathVariable(name = "sentenceId") Integer sentenceId,
+		@RequestBody WordRequest request
+	) {
+		wordBookmarkService.deleteBookmarkWordLocation(member, articleId, sentenceId, request.word());
+		return ApiSuccessResponse.of();
+	}
 }
