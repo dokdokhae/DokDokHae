@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import './header.css';
 import SearchIcon from "../../assets/icons/search_24dp_1F1F1F_FILL0_wght400_GRAD0_opsz24.svg?react";
 import MenuIcon from "../../assets/icons/menu_24dp_1F1F1F_FILL0_wght400_GRAD0_opsz24.svg?react";
@@ -8,12 +9,17 @@ export interface HeaderProps {
 }
 
 export const Header = ({ }: HeaderProps) => {
+  const navigate = useNavigate();
+  const inputRef = useRef<HTMLInputElement>(null);
+
   const [keyword, setKeyword] = useState<string>("");
   const [isHamburgerOpen, setIsHamburgerOpen] = useState<boolean>(false);
 
-  const onClick = (targetPage: string) => {
-    // targetPage (마이페이지 / 메인페이지 / 로그아웃) 이동
+
+  const handleNavigate = (targetPage: string) => {
+    // targetPage (마이페이지 / 메인페이지) 이동
     console.log(`Navigate to ${targetPage}`);
+    navigate(`/${targetPage}`);
   };
 
   const handleLogout = () => {
@@ -21,47 +27,44 @@ export const Header = ({ }: HeaderProps) => {
     logout();
   };
 
-  const handleSearch = () => {
-    if (!keyword.trim()) return;
-    console.log("검색 요청:", keyword);
-    // 👉 이 부분에서 API 요청 or 라우터 이동 처리
-  };
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
 
-  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === "Enter") {
-      handleSearch();
+    if (keyword.trim()) {
+      navigate(`/search?keyword=${encodeURIComponent(keyword)}`);
+      inputRef.current?.blur(); // ⬅️ 입력창 포커스 해제
     }
   };
 
   const handleHamburger = () => {
-    setIsHamburgerOpen((prev)=>!prev);
+    setIsHamburgerOpen((prev) => !prev);
   }
 
   return (
     <header>
       <div className="header">
-        <div className="header-logo" onClick={() => onClick('mainPage')}>
+        <div className="header-logo" onClick={() => handleNavigate('')}>
           <img src="/favicon.png" alt="logo" />
           <h3>독독해</h3>
         </div>
         <div className="wide-content">
 
-          <div className="header-search">
+          <form className="header-search" onSubmit={handleSubmit}>
             <label htmlFor="header-search-input" className="header-search-label">
               <SearchIcon className="header-search-icon" />
             </label>
             <input
+              ref={inputRef}
               id="header-search-input"
               className="header-search-input p1"
               type="text"
               value={keyword}
               placeholder="Search"
               onChange={(e) => setKeyword(e.target.value)}
-              onKeyDown={handleKeyDown}
             />
-          </div>
+          </form>
           <div className="header-buttons">
-            <button className="header-buttons-item" onClick={() => onClick('mypage')}>
+            <button className="header-buttons-item" onClick={() => handleNavigate('mypage')}>
               <span className="p1">MyPage</span>
             </button>
             <button className="header-buttons-item" onClick={handleLogout}>
@@ -73,14 +76,14 @@ export const Header = ({ }: HeaderProps) => {
           <MenuIcon className="hamburger-icon" />
         </button>
       </div>
-      <div className={`header-hamburger ${isHamburgerOpen? "open": ""}`}>
-        <button className="header-buttons-item" onClick={() => onClick('mypage')}>
+      <div className={`header-hamburger ${isHamburgerOpen ? "open" : ""}`}>
+        <button className="header-buttons-item" onClick={() => handleNavigate('mypage')}>
           <span className="p1">MyPage</span>
         </button>
         <button className="header-buttons-item" onClick={handleLogout}>
           <span className="p1">Logout</span>
         </button>
-        <div className="header-hamburger-search">
+        <form className="header-hamburger-search" onSubmit={handleSubmit}>
           <label htmlFor="header-search-input" className="header-search-label">
             <SearchIcon className="header-search-icon" />
           </label>
@@ -91,9 +94,8 @@ export const Header = ({ }: HeaderProps) => {
             value={keyword}
             placeholder="Search"
             onChange={(e) => setKeyword(e.target.value)}
-            onKeyDown={handleKeyDown}
           />
-        </div>
+        </form>
       </div>
     </header>
   )

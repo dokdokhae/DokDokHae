@@ -82,3 +82,10 @@ export const unbookmarkSentence = async (articleId: string, sentenceId: number) 
 };
 
 
+// GET /api/biz/v1/articles/{articleId}
+export const getSearchResult = async (keyword: string) => {
+  const { data } = await apiClient.get(
+    `/api/biz/v1/articles/search?keyword=${encodeURIComponent(keyword)}`
+  );
+  return data.data;
+};
