@@ -16,6 +16,7 @@ from app.recommend.dto.response import (
 )
 from app.recommend.repository import RecommendRepository
 from app.recommend.scoring import compute_article_score, cosine_similarity
+from fastapi import HTTPException, status
 
 
 class RecommendService:
@@ -110,6 +111,51 @@ class RecommendService:
         # 최종 점수를 0~100 범위로 강제
         new_score = max(0.0, min(100.0, new_score))
         return new_score, new_count
+
+    async def save_level_test_result(self, member_id: int, *, score: int, categories: Optional[List[str]] = None) -> None:
+        """
+        레벨 테스트 결과를 사용자 프로필에 반영한다.
+        - level_score, level_count 러닝 평균 갱신
+        - 카테고리는 시스템 설정의 기본 카테고리 사용
+        프로필이 없으면 생성한다.
+        """
+        profile = await self.get_or_create_member_profile(member_id)
+
+        # 레벨 테스트는 최초 1회만 허용
+        if (profile.level_count or 0) > 0:
+            raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="레벨 테스트는 이미 완료되었습니다.")
+        updated_level_score, updated_level_count = self.update_user_level_score(
+            prev_score=profile.level_score or 0.0,
+            prev_count=profile.level_count or 0,
+            estimated_skill=float(score),
+        )
+
+        updates: Dict[str, Any] = {
+            "level_score": updated_level_score,
+            "level_count": updated_level_count,
+        }
+
+        # 카테고리 처리:
+        # - None이면 기본 카테고리 저장
+        # - 값이 있으면 기본 카테고리 목록에 포함되는지 검증 후 저장
+        if categories is None:
+            updates["categories"] = settings.RECOMMEND_DEFAULT_CATEGORIES
+        else:
+            base_set = set(settings.RECOMMEND_DEFAULT_CATEGORIES)
+            normalized: List[str] = []
+            for c in categories:
+                if not isinstance(c, str):
+                    raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="카테고리는 문자열 배열이어야 합니다.")
+                name = c.strip()
+                if not name:
+                    continue
+                if name not in base_set:
+                    raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=f"유효하지 않은 카테고리: {name}")
+                if name not in normalized:
+                    normalized.append(name)
+            updates["categories"] = normalized if normalized else settings.RECOMMEND_DEFAULT_CATEGORIES
+
+        await self.update_or_create_member_profile(member_id, updates)
 
     async def get_feed(self, member_id: int, page: int, size: int) -> FeedResponse:
         """일반 피드 응답 생성 (breakdown 미포함)."""
