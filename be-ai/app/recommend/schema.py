@@ -63,6 +63,7 @@ class ArticleCandidate(BaseModel):
     category: Optional[str] = None
     difficulty: Optional[float] = None
     embedding_vector: Optional[List[float]] = None
+    popularity_score: Optional[float] = None
     view_7d: int = 0
     like_7d: int = 0
     grade_7d: int = 0

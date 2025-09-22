@@ -74,7 +74,7 @@ class RecommendRepository:
 
         pipeline = [
             {"$match": match_stage},
-            {"$sort": {"published_at": -1, "view_7d": -1}},
+            {"$sort": {"popularity_score": -1, "published_at": -1}},
             {"$limit": limit}
         ]
         
@@ -101,11 +101,11 @@ class RecommendRepository:
             {
                 "$match": {
                     "status": "processed",
-                    "difficulty": {"$gte": min_difficulty, "$lte": max_difficulty},
-                    "embedding_vector": {"$exists": True, "$ne": []}
+                    "difficulty": {"$gte": min_difficulty, "$lte": max_difficulty}
                 }
             },
-            {"$limit": limit * 2}  # 더 많이 가져와서 유사도 계산 후 필터링
+            {"$sort": {"popularity_score": -1, "published_at": -1}},
+            {"$limit": limit * 2}
         ]
         
         cursor = self.db["article"].aggregate(pipeline)
@@ -117,8 +117,8 @@ class RecommendRepository:
     async def get_latest_processed_articles(self, limit: int = 50) -> List[ArticleCandidate]:
         """후보가 없을 때 사용할 최신 처리 문서 폴백."""
         pipeline = [
-            {"$match": {"status": "processed", "embedding_vector": {"$exists": True, "$ne": []}}},
-            {"$sort": {"published_at": -1}},
+            {"$match": {"status": "processed"}},
+            {"$sort": {"popularity_score": -1, "published_at": -1}},
             {"$limit": limit}
         ]
         cursor = self.db["article"].aggregate(pipeline)

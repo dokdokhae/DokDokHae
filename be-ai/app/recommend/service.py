@@ -1,8 +1,8 @@
 from __future__ import annotations
 
 from typing import List, Tuple, Optional, Dict, Any
-from datetime import datetime
-from math import isfinite
+from datetime import datetime, timezone
+from math import isfinite, exp
 from bson import ObjectId
 
 from app.recommend.schema import MemberProfile, ArticleCandidate
@@ -136,13 +136,12 @@ class RecommendService:
         unique_candidates = self._filter_and_dedupe(candidates, recent_read)
 
         # 3) 스코어링
-        scored_items = self._score_candidates(
+        scored_items = self._score_candidates_weighted(
             profile=profile,
             candidates=unique_candidates,
-            level_margin=level_margin,
+            use_similarity=not is_cold_start,
             liked_articles=liked_articles,
             recent_read=recent_read,
-            use_similarity=not is_cold_start,
         )
 
         # 4) 페이지네이션 조립
@@ -272,31 +271,54 @@ class RecommendService:
     def _filter_and_dedupe(self, candidates: List[ArticleCandidate], recent_read: set) -> List[ArticleCandidate]:
         return self._remove_duplicate_articles(self._filter_candidates(candidates, recent_read))
 
-    def _score_candidates(
+    def _score_candidates_weighted(
         self,
         *,
         profile: MemberProfile,
         candidates: List[ArticleCandidate],
-        level_margin: float,
+        use_similarity: bool,
         liked_articles: set,
         recent_read: set,
-        use_similarity: bool,
     ) -> List[tuple[FeedArticle, dict, float]]:
         items: List[tuple[FeedArticle, dict, float]] = []
+        now = datetime.now(timezone.utc)
+
         for c in candidates:
-            if not c.embedding_vector:
-                continue
-            score, breakdown = compute_article_score(
-                user_vec=profile.user_vec if use_similarity else None,
-                article_vec=c.embedding_vector,
-                user_level=profile.level_score,
-                article_difficulty=c.difficulty or 50.0,
-                published_at=c.published_at,
-                popularity_inputs=(c.view_7d, c.like_7d, c.grade_7d),
-                level_margin=level_margin,
-            )
-            if not isfinite(score):
-                continue
+            # 구성 요소 점수 계산 (0~1)
+            sim_score = 0.0
+            if use_similarity and c.embedding_vector and profile.user_vec:
+                try:
+                    cos = cosine_similarity(profile.user_vec, c.embedding_vector)
+                    # [-1,1] → [0,1] 정규화
+                    sim_score = max(0.0, min(1.0, (float(cos) + 1.0) / 2.0))
+                except Exception:
+                    sim_score = 0.0
+
+            # 난이도 매칭 (level_score 0~100, difficulty 0~100 가정)
+            user_level = float(profile.level_score or 0.0)
+            article_level = float(c.difficulty or 50.0)
+            level_score = 1.0 - abs(user_level - article_level) / 100.0
+            level_score = max(0.0, min(1.0, level_score))
+
+            # 신선도 점수: 날짜 없을 경우 0
+            fresh = 0.0
+            if isinstance(c.published_at, datetime):
+                # days 단위 감쇠, λ=0.05
+                days = max(0.0, (now - c.published_at).total_seconds() / 86400.0)
+                try:
+                    fresh = float(exp(-0.05 * days))
+                except Exception:
+                    fresh = 0.0
+
+            # 인기도 점수 (이미 0~1 범위로 저장된다고 가정)
+            pop = float(c.popularity_score) if c.popularity_score is not None else 0.0
+
+            # 최종 점수 가중치 합산
+            if use_similarity:
+                final_score = sim_score * 0.4 + level_score * 0.3 + fresh * 0.2 + pop * 0.1
+            else:
+                final_score = level_score * 0.5 + fresh * 0.3 + pop * 0.2
+
             preview = self._build_preview_content(getattr(c, "sentences", None))
             article = FeedArticle(
                 articleId=str(c.id),
@@ -311,8 +333,19 @@ class RecommendService:
                 articleLike=c.id in liked_articles,
                 articleRead=c.id in recent_read,
             )
-            items.append((article, breakdown, float(score)))
-        items.sort(key=lambda x: x[2], reverse=True)
+
+            breakdown = {
+                "sim": sim_score if use_similarity else None,
+                "level": level_score,
+                "fresh": fresh,
+                "pop": pop,
+                "final": final_score,
+            }
+
+            items.append((article, breakdown, float(final_score)))
+
+        # 1차: final_score 내림차순, 2차: published_at 최신순
+        items.sort(key=lambda x: (x[2], x[0].published_at), reverse=True)
         return items
 
     def _paginate_and_build(
