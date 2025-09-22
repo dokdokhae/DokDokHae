@@ -1,529 +1,109 @@
-작성 시간: 2025-09-10T15:55:02.025467
+작성 시간: 2025-09-16T11:23:22.317323
 
-{'category': 'Politics',
- 'difficulty': None,
- 'news_id': 'world/2025/jul/31/hot-weather-japan-south-korea-record-breaking-heat',
- 'processed_at': None,
- 'published_at': '2025-07-31T05:29:47Z',
- 'raw_content': 'Authorities in Japan and South Korea have urged people to '
-                'take precautions to prevent heatstroke, as the region reels '
-                'from record-breaking temperatures and pressure on hospitals.\n'
-                '\n'
-                'On Thursday, South Korea’s meteorological office said the '
-                'country had experienced a record-breaking streak of “tropical '
-                'nights” for 22 consecutive days this month.\n'
-                '\n'
-                'A day earlier, Japan saw its hottest day on record, with the '
-                'mercury reaching 41.2C, as hospitals across the country were '
-                'inundated with people who had fallen ill as a result of the '
-                'heatwave.\n'
-                '\n'
-                'Overnight temperatures in Seoul stayed above 25C for 22 '
-                'consecutive days in July, meteorological officials said – the '
-                'longest period since modern weather records were first kept '
-                'in 1907.\n'
-                '\n'
-                'The South Korean capital was also due to record its hottest '
-                'July night in history on Wednesday, with the lowest '
-                'temperature of the day at 29.3C. Media reports said the '
-                'record could be broken again on Thursday.\n'
-                '\n'
-                'The intense heat in Seoul is expected to continue, according '
-                'to the meteorology office. “The warm air from the North '
-                'Pacific High began affecting South Korea a bit earlier than '
-                'usual,” Youn Ki-han, director of Seoul’s meteorology forecast '
-                'division, told Agence France-Presse.\n'
-                '\n'
-                'Youn added: “Normally, if it’s hot for just a day, '
-                'temperatures spike and then quickly return to normal. But '
-                'when warm conditions persist for several days, the heat '
-                'doesn’t fully dissipate, it lingers and accumulates with each '
-                'day.”\n'
-                '\n'
-                'Related: Amid stifling summers Japan warns of future '
-                'restrictions on children’s sport\n'
-                '\n'
-                'Japanese weather officials said the temperature on Wednesday '
-                'had risen to 41.2C in Tamba, in the western prefecture of '
-                'Hyogo, and urged people to stay hydrated and use air '
-                'conditioners and electric fans to prevent heat-related '
-                'illnesses.\n'
-                '\n'
-                'Japan’s temperature record was broken as a high-pressure '
-                'system brought clear skies and blistering heat to many parts '
-                'of the country, the meteorological agency said, adding that '
-                'the brutal weather was expected to continue into Thursday.\n'
-                '\n'
-                'The agency said temperatures on Wednesday had exceeded 35C at '
-                '271 of its 914 observation points, with new highs seen in 39 '
-                'places.\n'
-                '\n'
-                'The previous record of 41.1C was set in Hamamatsu in Shizuoka '
-                'prefecture, in August 2020, and in Kumagaya, Saitama '
-                'prefecture near Tokyo in July 2018.\n'
-                '\n'
-                'The extreme heat poses a particular threat to the countries’ '
-                'large populations of older people.\n'
-                '\n'
-                'Thirteen people have died in South Korea from suspected '
-                'heat-related causes so far this year – three times the number '
-                'over the same period last year – according to the Korea’s '
-                'disease control and prevention agency.\n'
-                '\n'
-                'In Japan, 10,804 people, more than half of whom were aged '
-                'over 64, were taken to hospital suffering from exhaustion and '
-                'other heat-related illnesses in the week up to 21 July – the '
-                'highest weekly number so far this year. Sixteen people died, '
-                'according to the fire and disaster management agency.\n'
-                '\n'
-                'Summer temperatures in Japan have soared in recent years as a '
-                'result of more erratic weather patterns that scientists '
-                'attribute to the climate crisis.\n'
-                '\n'
-                'Last summer was Japan’s joint hottest on record, with '
-                'temperatures matching those of 2023, which was followed by '
-                'the warmest autumn since records began 126 years ago.\n'
-                '\n'
-                'The heat is also affecting overseas visitors. On Wednesday, '
-                'the temperature reached 40C for the first time on record in '
-                'Kyoto, which last year attracted a record 10.88 million '
-                'foreign tourists.\n'
-                '\n'
-                'Human-caused climate breakdown is supercharging extreme '
-                'weather across the world, driving more frequent and more '
-                'deadly disasters from heatwaves to floods to wildfires.\n'
-                '\n'
-                'Agence France-Presse contributed reporting.',
- 'sentences': [],
- 'source': 'The Guardian',
- 'status': 'raw',
- 'title': 'Japan and South Korea reel from record-breaking heat ',
- 'url': 'https://www.theguardian.com/world/2025/jul/31/hot-weather-japan-south-korea-record-breaking-heat'}
-
-{'category': 'Sports',
- 'difficulty': None,
- 'news_id': 'football/2025/sep/05/three-things-to-know-about-south-korea-ahead-of-usmnt-friendly',
- 'processed_at': None,
- 'published_at': '2025-09-05T12:00:49Z',
- 'raw_content': 'Exactly two years ago today (if you factor in the time '
-                'difference), South Korea played against Wales in Cardiff, and '
-                'Son Heung-min took the train from London for what felt like a '
-                'low-key affair all around. This game will be very different '
-                'for the team, and maybe even more so for the player.\n'
-                '\n'
-                'Fans around the world are just getting accustomed to Son’s '
-                'move from Tottenham to Los Angeles FC in MLS. Any hint that '
-                'the 33-year-old is not as sharp in Los Angeles as he was in '
-                'London will be seized upon and debated, especially given '
-                'recent comments from his coach.\n'
-                '\n'
-                'Hong Myung-bo, former LA Galaxy defender and captain of the '
-                'South Korea team that reached the semi-finals of the 2002 '
-                'World Cup, has suggested that Son’s seven-year stint as '
-                'captain may not extend to next summer. “I mentioned the '
-                'possibility of change in the future,” Hong said. “Of course, '
-                'I will make the final decision, but before that, I have to '
-                'listen to all the players’ opinions, listen to the players’ '
-                'opinions, and make a decision.”\n'
-                '\n'
-                'Related: Son Heung-min fever mounts in LA’s Koreatown as home '
-                'debut approaches\n'
-                '\n'
-                'Perhaps Hong sees Son more of a finisher now than a leader, '
-                'and wants to reduce the burden on a player who has '
-                'occasionally struggled with the huge expectations he carries '
-                'on the national team. It did not escape the notice of many '
-                'that, for the first time in years, Son has been listed in the '
-                'roster as a forward and not a midfielder.\n'
-                '\n'
-                'At the 2022 World Cup, four teams did not have a single '
-                'foreign-born player on their rosters: Brazil, Argentina, '
-                'Saudi Arabia and South Korea. That could change for the '
-                'Koreans in 2026, as Jens Castrop will surely make his debut '
-                'this weekend.\n'
-                '\n'
-                'The Borussia Mönchengladbach midfielder was born in '
-                'Düsseldorf to a German father and Korean mother and had been '
-                'on the radar for a while. After appearances for the European '
-                'country at various youth levels, the player had apparently '
-                'been told that with his time with the main Mannschaft would '
-                'come, but not yet. When he filed a one-time switch, which '
-                'Fifa approved this summer, a call-up was inevitable. He will '
-                'be the first foreign-born player to suit up for South Korea, '
-                'and the reaction in Seoul has been fairly positive. It helps '
-                'that he, and his mother, have said the right things about the '
-                'language, culture and military service.\n'
-                '\n'
-                'Related: From Hiddink to Pochettino: How the US’s journey to '
-                'a home World Cup compares with South Korea 2002\n'
-                '\n'
-                'The latter of those factors thought to be part of the reason '
-                'why South Korea has lagged behind other countries in the use '
-                'of naturalized players. Most male citizens have to do 18 -21 '
-                'months during the prime years of an athlete’s career. That’s '
-                'not exactly an incentive for football stars contemplating a '
-                'nation switch, even if they are able to spend their time '
-                'playing for the K-League’s armed forces club (one member of '
-                'the current roster, Lee Dong-gyeong, is playing there now, '
-                'easily spotted as he will salute during the national anthem). '
-                'It remains to be seen what happens with Castrop as he has '
-                'never lived in the country.\n'
-                '\n'
-                'For now though, the benefits for both parties are clear. The '
-                'player has a great chance to go to the World Cup. For Korea, '
-                'there is a great chance to look at a young player already '
-                'active in one of Europe’s top leagues. “Castrop brings a '
-                'different style from existing midfielders,” said Hong. “He’s '
-                'a real fighter.”\n'
-                '\n'
-                'And a potential trendsetter too. If all goes well, it could '
-                'be a catalyst for the large Korean population in the US to '
-                'explore a move to the Land of the Morning Calm.\n'
-                '\n'
-                'Lee Kang-in of Paris Saint-Germain is South Korea’s most '
-                'exciting talent at the moment, but the 24-year-old '
-                'midfielder, who scored against Tottenham in last month’s Uefa '
-                'Super Cup final, has been struggling for playing time at the '
-                'European champion. Despite reports of Italian and English '
-                'interest, the transfer window shut with Lee still in the '
-                'French capital. He needs minutes. It’s the same for Kim '
-                'Min-jae – the centre-back who has been on the bench this '
-                'season for Bayern Munich and will welcome some game time.\n'
-                '\n'
-                'Related: Farewell McKennie and Weah in chaos: Predictions for '
-                'USMNT players abroad this season\n'
-                '\n'
-                '“It’s still early in their seasons, and so we will see how '
-                'things play out,” Hong said. “I can’t control their playing '
-                'time from over here. I hope the players will try to step up '
-                'their game and earn more minutes. I will have some in-depth '
-                'conversations with those players during this trip.”\n'
-                '\n'
-                'There is pressure on Hong too. Loved as a player but not a '
-                'coach after his first spell at the 2014 World Cup went badly, '
-                'few wanted him to succeed Jürgen Klinsmann, who was fired '
-                'after a chaotic 12 months in charge last summer. Under Hong, '
-                'Korea qualified fairly comfortably but didn’t impress. There '
-                'is a sense that Asia’s most successful World Cup team – 11 '
-                'successive appearances and counting with only Spain, Germany, '
-                'Argentina and Brazil having longer streaks – has fallen '
-                'behind Japan.\n'
-                '\n'
-                'Korea still lacks an identity, and it may be asking too much '
-                'for Hong to come up with that during his tenure. What he is '
-                'talking of doing in the short-term however is experimenting. '
-                'For example, It could well be that he starts with three at '
-                'the back, as opposed to the four used during qualification.\n'
-                '\n'
-                'A fresh start could be good for a team that has been a little '
-                'lacklustre in recent years. A sixth win against the US would '
-                'be welcome, but mostly fans will be looking for signs that '
-                'the Taeguk Warriors are moving in the right direction.',
- 'sentences': [],
- 'source': 'The Guardian',
- 'status': 'raw',
- 'title': 'Three things to know about South Korea ahead of USMNT friendly',
- 'url': 'https://www.theguardian.com/football/2025/sep/05/three-things-to-know-about-south-korea-ahead-of-usmnt-friendly'}
-
-{'category': 'Politics',
- 'difficulty': None,
- 'news_id': 'world/2025/aug/08/south-korea-google-maps-geographic-data-restrictions',
- 'processed_at': None,
- 'published_at': '2025-08-08T13:44:59Z',
- 'raw_content': 'For tourists visiting South Korea, one of the world’s most '
-                'technologically advanced nations, navigating the country’s '
-                'urban heartlands can prove surprisingly frustrating for one '
-                'simple reason: Google Maps just doesn’t work effectively.\n'
-                '\n'
-                'That could change soon, as South Korean authorities discuss '
-                'whether to finally grant Google’s request to export the '
-                'country’s detailed mapping data to overseas servers. But a '
-                'decision on the matter was postponed for a second time this '
-                'year on Friday to allow for further review of security '
-                'concerns.\n'
-                '\n'
-                'Such a move would open up functionality that allows the app '
-                'to give detailed directions and show users the best routes to '
-                'travel.\n'
-                '\n'
-                'It is a debate spanning nearly two decades which has evolved '
-                'into a broader test of how democracies balance digital '
-                'sovereignty with economic openness. Local industry groups are '
-                'warning of market domination from foreign companies, while '
-                'those who back Google’s request argue restrictions harm '
-                'tourism and innovation.\n'
-                '\n'
-                'Related: Integration classes and complaints offices: South '
-                'Korea charts a path to a cohesive multicultural future\n'
-                '\n'
-                'South Korea is one of only a handful of countries – alongside '
-                'China and North Korea – in which Google Maps fails to '
-                'function properly.\n'
-                '\n'
-                'While Google dominates online services in most of the world, '
-                'South Korea’s digital landscape is instead controlled by '
-                'local “portal” companies Naver and Kakao.\n'
-                '\n'
-                'These platforms provide comprehensive services including '
-                'search engines, email, news, messaging, music and maps, '
-                'creating a formidable ecosystem that has long resisted '
-                'foreign tech dominance. The firms provide precise public '
-                'mapping data but store it on domestic servers as required by '
-                'law.\n'
-                '\n'
-                'Google already licenses the same data from a domestic '
-                'provider but can use it only to display information like '
-                'landmarks and local businesses – and, crucially, cannot '
-                'provide directions for users.\n'
-                '\n'
-                'Google says it needs to distribute and process the data '
-                'through its global server network to provide real-time '
-                'navigation for billions of users worldwide, including those '
-                'researching Korean destinations from abroad.\n'
-                '\n'
-                'The government has consistently refused, citing national '
-                'security risks.\n'
-                '\n'
-                'However, Google argues that the mapping data it seeks has '
-                'already undergone security review and had sensitive locations '
-                'removed – and the same data is used by domestic competitors. '
-                'Google has said it will blur satellite imagery of any '
-                'sensitive facilities if required by authorities.\n'
-                '\n'
-                'Opposition to Google’s request is fierce. The Korean '
-                'Association of Spatial Information, Surveying and Mapping '
-                '(Kasm), which represents 2,600 local companies, reports 90% '
-                'opposition from 239 member companies surveyed, fearing market '
-                'domination by the US tech company.\n'
-                '\n'
-                '“The government must listen to industry concerns,” says Kim '
-                'Seok-jong, chair of Kasm, warning of potential “industry '
-                'devastation”.\n'
-                '\n'
-                'Critics also warn that approving the request could set a '
-                'precedent for other foreign companies, particularly from '
-                'China. Apple has also applied for similar permissions, '
-                'according to local media reports.\n'
-                '\n'
-                'The government has offered an alternative, saying Google '
-                'could access the detailed mapping data if it built local '
-                'datacentres, as domestic competitors do, although this would '
-                'still not resolve the issue of processing data on Google '
-                'servers around the world.\n'
-                '\n'
-                'In 2022, the vulnerability of such an approach came to light '
-                'when one of Kakao’s datacentres caught fire, leaving millions '
-                'without access to the company’s messaging, mapping and '
-                'ride-hailing services.\n'
-                '\n'
-                'Korea Tourism Organisation data shows complaints increased '
-                '71% last year, with Google Maps accounting for 30% of all '
-                'app-related grievances, primarily due to the non-functioning '
-                'directions functionality.\n'
-                '\n'
-                'Francesco from Italy said he was “surprised” to find that '
-                'Google Maps didn’t work well when he arrived in Seoul for a '
-                '1-week trip.\n'
-                '\n'
-                '“It’s just so annoying. I search for a reviewed restaurant on '
-                'Google, then I have to switch to Naver Maps (a local app) '
-                'just for the walking directions,” he said.\n'
-                '\n'
-                '“I heard it’s a security issue,” said Loic, a tourist from '
-                'France. “But I feel it’s more about protecting local '
-                'businesses.”\n'
-                '\n'
-                'The restrictions have also drawn criticism from tourism '
-                'startups and tech advocates, who argue that without access to '
-                'internationally standard mapping tools, they will struggle to '
-                'build globally competitive services, stifling growth.\n'
-                '\n'
-                'Previous government reviews in 2007 and 2016 both resulted in '
-                'rejection.\n'
-                '\n'
-                'This time, an inter-agency committee including defence and '
-                'intelligence representatives has twice extended the deadline '
-                '– first from May to August, then again to October – citing '
-                'the need for deeper consultation with security agencies and '
-                'industry stakeholders.\n'
-                '\n'
-                'The issue has featured in broader US-Korea trade tensions, '
-                'with Washington’s trade office listing South Korea’s mapping '
-                'restrictions as a “non-tariff trade barrier”.\n'
-                '\n'
-                'South Korea recently concluded trade negotiations that '
-                'secured 15% tariffs rather than the initially threatened 25%, '
-                'with President Lee Jae Myung scheduled to meet President '
-                'Donald Trump at the White House in the coming days or weeks.\n'
-                '\n'
-                'South Korea’s transport ministry was unavailable for comment '
-                'ahead of the decision.\n'
-                '\n'
-                'Google says its Maps software helps people “navigate and '
-                'explore with confidence using fresh information about places, '
-                'roads and traffic” and that it works closely with “local '
-                'governments to make Maps helpful for locals and visitors”.',
- 'sentences': [],
- 'source': 'The Guardian',
- 'status': 'raw',
- 'title': 'South Korea postpones decision to let Google Maps work properly – '
-          'again',
- 'url': 'https://www.theguardian.com/world/2025/aug/08/south-korea-google-maps-geographic-data-restrictions'}
-
-{'category': 'Science',
- 'difficulty': None,
- 'news_id': 'environment/2025/aug/04/weather-tracker-record-heat-japan-and-south-korea',
- 'processed_at': None,
- 'published_at': '2025-08-04T11:05:57Z',
- 'raw_content': 'The heat continues in Japan and South Korea, after both '
-                'countries experienced their warmest Junes on record and hit '
-                'the same benchmark for July.\n'
-                '\n'
-                'In Japan, the national temperature record fell on Wednesday, '
-                'as the city of Tamba in western Honshu reached 41.2C, '
-                'breaking the previous record from 2020 by 0.1C. On the same '
-                'day, local temperature records were broken in 39 locations – '
-                'including in Kyoto, which reached 40C for the first time – '
-                'with almost a third of the Japan Meteorological Agency’s '
-                'weather stations reporting highs above 35C. This is the third '
-                'year in a row that the July average temperature record has '
-                'been broken, with July 2025 closing out at 2.89C above the '
-                '1991-2020 average.\n'
-                '\n'
-                'In a similarly sweltering South Korea, Seoul had a '
-                'record-breaking 22 consecutive “tropical nights”, a term used '
-                'by the Korea Meteorological Administration when overnight '
-                'temperatures fail to fall below 25C. On Thursday, the minimum '
-                'overnight temperature in the capital was 29.3C.\n'
-                '\n'
-                'With August typically the hottest month of the year for both '
-                'countries, fears are now growing for what may lie ahead. '
-                'There is some respite on the horizon. Temperatures are '
-                'expected to fall back to climate average by the weekend. '
-                'However, long-term forecast models suggest that temperatures '
-                'will trend above average throughout the latter part of August '
-                'and into September. The summers of 2023 and 2024 were jointly '
-                'the warmest recorded in Japan, while 2024 was one of South '
-                'Korea’s warmest years overall – records that could fall by '
-                'the end of 2025.\n'
-                '\n'
-                'Meanwhile, the start of August was unusually wet and chilly '
-                'for parts of eastern Australia. Complex low pressure systems '
-                'to the east of the continent brought frequent rain to New '
-                'South Wales, with large swathes of the eastern coast '
-                'recording 100-200mm since the start of the month – around '
-                'double the August average. This moist air flowing in from the '
-                'Tasman Sea collided with colder air already sitting over '
-                'eastern Australia. The fallout was a rare significant '
-                'snowfall event over higher ground in northern New South Wales '
-                'and southern Queensland, where as much as 40cm fell in places '
-                '– the heaviest for at least 20 years.\n'
-                '\n'
-                'While there was significant disruption, with more than 27,000 '
-                'homes losing power and about 200 vehicles becoming stranded, '
-                'the snowfall was a positive experience for many. “Snow '
-                'tourists” flocked to affected areas from further afield to '
-                'enjoy the rare winter wonderland, some of whom came to see '
-                'snow for the first time in their lives.',
- 'sentences': [],
- 'source': 'The Guardian',
- 'status': 'raw',
- 'title': 'Weather tracker: Heat records fall as Japan and South Korea swelter',
- 'url': 'https://www.theguardian.com/environment/2025/aug/04/weather-tracker-record-heat-japan-and-south-korea'}
-
-{'category': 'Politics',
- 'difficulty': None,
- 'news_id': 'world/2025/jun/26/south-korea-birthrate-surge',
- 'processed_at': None,
- 'published_at': '2025-06-26T05:15:02Z',
- 'raw_content': 'South Korea’s birthrate surged at its fastest pace in more '
-                'than three decades in April, offering tentative signs of '
-                'recovery in a country grappling with the world’s lowest '
-                'fertility rate, official data showed.\n'
-                '\n'
-                'The number of babies born in April reached 20,717, marking an '
-                '8.7% increase from the same month last year and the steepest '
-                'monthly growth since April 1991, according to Statistics '
-                'Korea.\n'
-                '\n'
-                'The increase extends a positive trend that began last year, '
-                'with births rising for 10 consecutive months.\n'
-                '\n'
-                '“The rise in births appears to be influenced by increased '
-                'marriages since last year, growth in the population of women '
-                'in their early 30s, and various birth promotion policies,” a '
-                'Statistics Korea official said.\n'
-                '\n'
-                'April saw 18,921 couples marry, a 4.9% increase year-on-year '
-                'and the 13th consecutive month of marriage growth.\n'
-                '\n'
-                'Related: South Korea thinktank suggests girls start school '
-                'earlier to raise birthrate\n'
-                '\n'
-                'South Korea’s strong correlation between marriage and '
-                'childbirth, with few children born outside marriage, tends to '
-                'make wedding figures a key indicator for future birth '
-                'trends.\n'
-                '\n'
-                'The so-called “echo boomers” might also be contributing. The '
-                'large cohort born between 1991 and 1995 is now aged 29-34 and '
-                'entering prime marriage and childbearing years. Data shows '
-                'that women aged 30-34 increased from 1.51 million in 2020 to '
-                '1.65 million in May this year.\n'
-                '\n'
-                'However, officials remain cautious about the sustainability '
-                'of the trend. The country’s total fertility rate – or the '
-                'average number of babies a woman is expected to have in her '
-                'lifetime – remains at a crisis level of 0.75, well below the '
-                '2.1 needed to maintain population stability without '
-                'large-scale immigration.\n'
-                '\n'
-                'A recent United Nations report classified South Korea among '
-                'nations experiencing “ultra-low fertility”, calculating a '
-                '0.1% probability that the country will recover to sustainable '
-                'birthrates within three decades.\n'
-                '\n'
-                'In recent years, authorities at all levels and even large '
-                'corporations have launched aggressive campaigns to reverse '
-                'the demographic decline, ranging from generous cash handouts '
-                'to dating programmes.\n'
-                '\n'
-                'Experts attribute South Korea’s demographic crisis to a '
-                'variety of factors, including soaring housing costs, intense '
-                'educational competition, demanding work culture, and changing '
-                'attitudes towards marriage and family life among younger '
-                'generations.\n'
-                '\n'
-                'Women are also increasingly delaying or forgoing childbirth '
-                'due to career concerns and the burden of traditional gender '
-                'roles.\n'
-                '\n'
-                'President Lee Jae Myung, elected last month, has made '
-                'demographic recovery a cornerstone of his new '
-                'administration.\n'
-                '\n'
-                'His proposals include providing all newlywed couples with '
-                '100m won (£53,800) loans with debt forgiveness based on the '
-                'number of children born, expanding child allowances to age '
-                '18, and implementing family-friendly tax reforms modelled on '
-                'France’s family quotient system, which lowers taxes for '
-                'families by adjusting for the number of children in the '
-                'household.\n'
-                '\n'
-                'Experts have questioned whether financial incentives alone '
-                'can reverse the demographic decline.\n'
-                '\n'
-                'Hong Sok-chul, an economist at Seoul National University, '
-                'told local media that while the government’s policies '
-                'appeared aimed at reducing costs related to marriage and '
-                'childbearing, he had doubts about whether this would lead to '
-                'a birthrate rebound.\n'
-                '\n'
-                '“There needs to be effort to solve structural social '
-                'problems,” he said.',
- 'sentences': [],
- 'source': 'The Guardian',
- 'status': 'raw',
- 'title': 'South Korea births surge to fastest rate in a generation',
- 'url': 'https://www.theguardian.com/world/2025/jun/26/south-korea-birthrate-surge'}
-
+[
+  {
+    "news_id": "world/2025/jul/31/hot-weather-japan-south-korea-record-breaking-heat",
+    "title": "Japan and South Korea reel from record-breaking heat ",
+    "url": "https://www.theguardian.com/world/2025/jul/31/hot-weather-japan-south-korea-record-breaking-heat",
+    "raw_content": "Authorities in Japan and South Korea have urged people to take precautions to prevent heatstroke, as the region reels from record-breaking temperatures and pressure on hospitals.\n\nOn Thursday, South Korea’s meteorological office said the country had experienced a record-breaking streak of “tropical nights” for 22 consecutive days this month.\n\nA day earlier, Japan saw its hottest day on record, with the mercury reaching 41.2C, as hospitals across the country were inundated with people who had fallen ill as a result of the heatwave.\n\nOvernight temperatures in Seoul stayed above 25C for 22 consecutive days in July, meteorological officials said – the longest period since modern weather records were first kept in 1907.\n\nThe South Korean capital was also due to record its hottest July night in history on Wednesday, with the lowest temperature of the day at 29.3C. Media reports said the record could be broken again on Thursday.\n\nThe intense heat in Seoul is expected to continue, according to the meteorology office. “The warm air from the North Pacific High began affecting South Korea a bit earlier than usual,” Youn Ki-han, director of Seoul’s meteorology forecast division, told Agence France-Presse.\n\nYoun added: “Normally, if it’s hot for just a day, temperatures spike and then quickly return to normal. But when warm conditions persist for several days, the heat doesn’t fully dissipate, it lingers and accumulates with each day.”\n\nRelated: Amid stifling summers Japan warns of future restrictions on children’s sport\n\nJapanese weather officials said the temperature on Wednesday had risen to 41.2C in Tamba, in the western prefecture of Hyogo, and urged people to stay hydrated and use air conditioners and electric fans to prevent heat-related illnesses.\n\nJapan’s temperature record was broken as a high-pressure system brought clear skies and blistering heat to many parts of the country, the meteorological agency said, adding that the brutal weather was expected to continue into Thursday.\n\nThe agency said temperatures on Wednesday had exceeded 35C at 271 of its 914 observation points, with new highs seen in 39 places.\n\nThe previous record of 41.1C was set in Hamamatsu in Shizuoka prefecture, in August 2020, and in Kumagaya, Saitama prefecture near Tokyo in July 2018.\n\nThe extreme heat poses a particular threat to the countries’ large populations of older people.\n\nThirteen people have died in South Korea from suspected heat-related causes so far this year – three times the number over the same period last year – according to the Korea’s disease control and prevention agency.\n\nIn Japan, 10,804 people, more than half of whom were aged over 64, were taken to hospital suffering from exhaustion and other heat-related illnesses in the week up to 21 July – the highest weekly number so far this year. Sixteen people died, according to the fire and disaster management agency.\n\nSummer temperatures in Japan have soared in recent years as a result of more erratic weather patterns that scientists attribute to the climate crisis.\n\nLast summer was Japan’s joint hottest on record, with temperatures matching those of 2023, which was followed by the warmest autumn since records began 126 years ago.\n\nThe heat is also affecting overseas visitors. On Wednesday, the temperature reached 40C for the first time on record in Kyoto, which last year attracted a record 10.88 million foreign tourists.\n\nHuman-caused climate breakdown is supercharging extreme weather across the world, driving more frequent and more deadly disasters from heatwaves to floods to wildfires.\n\nAgence France-Presse contributed reporting.",
+    "published_at": "2025-07-31T05:29:47Z",
+    "status": "raw",
+    "difficulty": null,
+    "sentences": [],
+    "category": "News & Politics",
+    "thumbnail": "",
+    "embedding_vector": [],
+    "view_7d": 0,
+    "like_7d": 0,
+    "grade_7d": 0,
+    "popularity_7d": 0,
+    "popularity_updated_at": null,
+    "processed_at": null,
+    "created_at": "2025-09-16T11:23:22.309272",
+    "updated_at": "2025-09-16T11:23:22.309272"
+  },
+  {
+    "news_id": "football/2025/sep/05/three-things-to-know-about-south-korea-ahead-of-usmnt-friendly",
+    "title": "Three things to know about South Korea ahead of USMNT friendly",
+    "url": "https://www.theguardian.com/football/2025/sep/05/three-things-to-know-about-south-korea-ahead-of-usmnt-friendly",
+    "raw_content": "Exactly two years ago today (if you factor in the time difference), South Korea played against Wales in Cardiff, and Son Heung-min took the train from London for what felt like a low-key affair all around. This game will be very different for the team, and maybe even more so for the player.\n\nFans around the world are just getting accustomed to Son’s move from Tottenham to Los Angeles FC in MLS. Any hint that the 33-year-old is not as sharp in Los Angeles as he was in London will be seized upon and debated, especially given recent comments from his coach.\n\nHong Myung-bo, former LA Galaxy defender and captain of the South Korea team that reached the semi-finals of the 2002 World Cup, has suggested that Son’s seven-year stint as captain may not extend to next summer. “I mentioned the possibility of change in the future,” Hong said. “Of course, I will make the final decision, but before that, I have to listen to all the players’ opinions, listen to the players’ opinions, and make a decision.”\n\nRelated: Son Heung-min fever mounts in LA’s Koreatown as home debut approaches\n\nPerhaps Hong sees Son more of a finisher now than a leader, and wants to reduce the burden on a player who has occasionally struggled with the huge expectations he carries on the national team. It did not escape the notice of many that, for the first time in years, Son has been listed in the roster as a forward and not a midfielder.\n\nAt the 2022 World Cup, four teams did not have a single foreign-born player on their rosters: Brazil, Argentina, Saudi Arabia and South Korea. That could change for the Koreans in 2026, as Jens Castrop will surely make his debut this weekend.\n\nThe Borussia Mönchengladbach midfielder was born in Düsseldorf to a German father and Korean mother and had been on the radar for a while. After appearances for the European country at various youth levels, the player had apparently been told that with his time with the main Mannschaft would come, but not yet. When he filed a one-time switch, which Fifa approved this summer, a call-up was inevitable. He will be the first foreign-born player to suit up for South Korea, and the reaction in Seoul has been fairly positive. It helps that he, and his mother, have said the right things about the language, culture and military service.\n\nRelated: From Hiddink to Pochettino: How the US’s journey to a home World Cup compares with South Korea 2002\n\nThe latter of those factors thought to be part of the reason why South Korea has lagged behind other countries in the use of naturalized players. Most male citizens have to do 18 -21 months during the prime years of an athlete’s career. That’s not exactly an incentive for football stars contemplating a nation switch, even if they are able to spend their time playing for the K-League’s armed forces club (one member of the current roster, Lee Dong-gyeong, is playing there now, easily spotted as he will salute during the national anthem). It remains to be seen what happens with Castrop as he has never lived in the country.\n\nFor now though, the benefits for both parties are clear. The player has a great chance to go to the World Cup. For Korea, there is a great chance to look at a young player already active in one of Europe’s top leagues. “Castrop brings a different style from existing midfielders,” said Hong. “He’s a real fighter.”\n\nAnd a potential trendsetter too. If all goes well, it could be a catalyst for the large Korean population in the US to explore a move to the Land of the Morning Calm.\n\nLee Kang-in of Paris Saint-Germain is South Korea’s most exciting talent at the moment, but the 24-year-old midfielder, who scored against Tottenham in last month’s Uefa Super Cup final, has been struggling for playing time at the European champion. Despite reports of Italian and English interest, the transfer window shut with Lee still in the French capital. He needs minutes. It’s the same for Kim Min-jae – the centre-back who has been on the bench this season for Bayern Munich and will welcome some game time.\n\nRelated: Farewell McKennie and Weah in chaos: Predictions for USMNT players abroad this season\n\n“It’s still early in their seasons, and so we will see how things play out,” Hong said. “I can’t control their playing time from over here. I hope the players will try to step up their game and earn more minutes. I will have some in-depth conversations with those players during this trip.”\n\nThere is pressure on Hong too. Loved as a player but not a coach after his first spell at the 2014 World Cup went badly, few wanted him to succeed Jürgen Klinsmann, who was fired after a chaotic 12 months in charge last summer. Under Hong, Korea qualified fairly comfortably but didn’t impress. There is a sense that Asia’s most successful World Cup team – 11 successive appearances and counting with only Spain, Germany, Argentina and Brazil having longer streaks – has fallen behind Japan.\n\nKorea still lacks an identity, and it may be asking too much for Hong to come up with that during his tenure. What he is talking of doing in the short-term however is experimenting. For example, It could well be that he starts with three at the back, as opposed to the four used during qualification.\n\nA fresh start could be good for a team that has been a little lacklustre in recent years. A sixth win against the US would be welcome, but mostly fans will be looking for signs that the Taeguk Warriors are moving in the right direction.",
+    "published_at": "2025-09-05T12:00:49Z",
+    "status": "raw",
+    "difficulty": null,
+    "sentences": [],
+    "category": "Sports",
+    "thumbnail": "",
+    "embedding_vector": [],
+    "view_7d": 0,
+    "like_7d": 0,
+    "grade_7d": 0,
+    "popularity_7d": 0,
+    "popularity_updated_at": null,
+    "processed_at": null,
+    "created_at": "2025-09-16T11:23:22.311286",
+    "updated_at": "2025-09-16T11:23:22.311286"
+  },
+  {
+    "news_id": "world/2025/aug/08/south-korea-google-maps-geographic-data-restrictions",
+    "title": "South Korea postpones decision to let Google Maps work properly – again",
+    "url": "https://www.theguardian.com/world/2025/aug/08/south-korea-google-maps-geographic-data-restrictions",
+    "raw_content": "For tourists visiting South Korea, one of the world’s most technologically advanced nations, navigating the country’s urban heartlands can prove surprisingly frustrating for one simple reason: Google Maps just doesn’t work effectively.\n\nThat could change soon, as South Korean authorities discuss whether to finally grant Google’s request to export the country’s detailed mapping data to overseas servers. But a decision on the matter was postponed for a second time this year on Friday to allow for further review of security concerns.\n\nSuch a move would open up functionality that allows the app to give detailed directions and show users the best routes to travel.\n\nIt is a debate spanning nearly two decades which has evolved into a broader test of how democracies balance digital sovereignty with economic openness. Local industry groups are warning of market domination from foreign companies, while those who back Google’s request argue restrictions harm tourism and innovation.\n\nRelated: Integration classes and complaints offices: South Korea charts a path to a cohesive multicultural future\n\nSouth Korea is one of only a handful of countries – alongside China and North Korea – in which Google Maps fails to function properly.\n\nWhile Google dominates online services in most of the world, South Korea’s digital landscape is instead controlled by local “portal” companies Naver and Kakao.\n\nThese platforms provide comprehensive services including search engines, email, news, messaging, music and maps, creating a formidable ecosystem that has long resisted foreign tech dominance. The firms provide precise public mapping data but store it on domestic servers as required by law.\n\nGoogle already licenses the same data from a domestic provider but can use it only to display information like landmarks and local businesses – and, crucially, cannot provide directions for users.\n\nGoogle says it needs to distribute and process the data through its global server network to provide real-time navigation for billions of users worldwide, including those researching Korean destinations from abroad.\n\nThe government has consistently refused, citing national security risks.\n\nHowever, Google argues that the mapping data it seeks has already undergone security review and had sensitive locations removed – and the same data is used by domestic competitors. Google has said it will blur satellite imagery of any sensitive facilities if required by authorities.\n\nOpposition to Google’s request is fierce. The Korean Association of Spatial Information, Surveying and Mapping (Kasm), which represents 2,600 local companies, reports 90% opposition from 239 member companies surveyed, fearing market domination by the US tech company.\n\n“The government must listen to industry concerns,” says Kim Seok-jong, chair of Kasm, warning of potential “industry devastation”.\n\nCritics also warn that approving the request could set a precedent for other foreign companies, particularly from China. Apple has also applied for similar permissions, according to local media reports.\n\nThe government has offered an alternative, saying Google could access the detailed mapping data if it built local datacentres, as domestic competitors do, although this would still not resolve the issue of processing data on Google servers around the world.\n\nIn 2022, the vulnerability of such an approach came to light when one of Kakao’s datacentres caught fire, leaving millions without access to the company’s messaging, mapping and ride-hailing services.\n\nKorea Tourism Organisation data shows complaints increased 71% last year, with Google Maps accounting for 30% of all app-related grievances, primarily due to the non-functioning directions functionality.\n\nFrancesco from Italy said he was “surprised” to find that Google Maps didn’t work well when he arrived in Seoul for a 1-week trip.\n\n“It’s just so annoying. I search for a reviewed restaurant on Google, then I have to switch to Naver Maps (a local app) just for the walking directions,” he said.\n\n“I heard it’s a security issue,” said Loic, a tourist from France. “But I feel it’s more about protecting local businesses.”\n\nThe restrictions have also drawn criticism from tourism startups and tech advocates, who argue that without access to internationally standard mapping tools, they will struggle to build globally competitive services, stifling growth.\n\nPrevious government reviews in 2007 and 2016 both resulted in rejection.\n\nThis time, an inter-agency committee including defence and intelligence representatives has twice extended the deadline – first from May to August, then again to October – citing the need for deeper consultation with security agencies and industry stakeholders.\n\nThe issue has featured in broader US-Korea trade tensions, with Washington’s trade office listing South Korea’s mapping restrictions as a “non-tariff trade barrier”.\n\nSouth Korea recently concluded trade negotiations that secured 15% tariffs rather than the initially threatened 25%, with President Lee Jae Myung scheduled to meet President Donald Trump at the White House in the coming days or weeks.\n\nSouth Korea’s transport ministry was unavailable for comment ahead of the decision.\n\nGoogle says its Maps software helps people “navigate and explore with confidence using fresh information about places, roads and traffic” and that it works closely with “local governments to make Maps helpful for locals and visitors”.",
+    "published_at": "2025-08-08T13:44:59Z",
+    "status": "raw",
+    "difficulty": null,
+    "sentences": [],
+    "category": "News & Politics",
+    "thumbnail": "",
+    "embedding_vector": [],
+    "view_7d": 0,
+    "like_7d": 0,
+    "grade_7d": 0,
+    "popularity_7d": 0,
+    "popularity_updated_at": null,
+    "processed_at": null,
+    "created_at": "2025-09-16T11:23:22.313298",
+    "updated_at": "2025-09-16T11:23:22.313298"
+  },
+  {
+    "news_id": "environment/2025/aug/04/weather-tracker-record-heat-japan-and-south-korea",
+    "title": "Weather tracker: Heat records fall as Japan and South Korea swelter",
+    "url": "https://www.theguardian.com/environment/2025/aug/04/weather-tracker-record-heat-japan-and-south-korea",
+    "raw_content": "The heat continues in Japan and South Korea, after both countries experienced their warmest Junes on record and hit the same benchmark for July.\n\nIn Japan, the national temperature record fell on Wednesday, as the city of Tamba in western Honshu reached 41.2C, breaking the previous record from 2020 by 0.1C. On the same day, local temperature records were broken in 39 locations – including in Kyoto, which reached 40C for the first time – with almost a third of the Japan Meteorological Agency’s weather stations reporting highs above 35C. This is the third year in a row that the July average temperature record has been broken, with July 2025 closing out at 2.89C above the 1991-2020 average.\n\nIn a similarly sweltering South Korea, Seoul had a record-breaking 22 consecutive “tropical nights”, a term used by the Korea Meteorological Administration when overnight temperatures fail to fall below 25C. On Thursday, the minimum overnight temperature in the capital was 29.3C.\n\nWith August typically the hottest month of the year for both countries, fears are now growing for what may lie ahead. There is some respite on the horizon. Temperatures are expected to fall back to climate average by the weekend. However, long-term forecast models suggest that temperatures will trend above average throughout the latter part of August and into September. The summers of 2023 and 2024 were jointly the warmest recorded in Japan, while 2024 was one of South Korea’s warmest years overall – records that could fall by the end of 2025.\n\nMeanwhile, the start of August was unusually wet and chilly for parts of eastern Australia. Complex low pressure systems to the east of the continent brought frequent rain to New South Wales, with large swathes of the eastern coast recording 100-200mm since the start of the month – around double the August average. This moist air flowing in from the Tasman Sea collided with colder air already sitting over eastern Australia. The fallout was a rare significant snowfall event over higher ground in northern New South Wales and southern Queensland, where as much as 40cm fell in places – the heaviest for at least 20 years.\n\nWhile there was significant disruption, with more than 27,000 homes losing power and about 200 vehicles becoming stranded, the snowfall was a positive experience for many. “Snow tourists” flocked to affected areas from further afield to enjoy the rare winter wonderland, some of whom came to see snow for the first time in their lives.",
+    "published_at": "2025-08-04T11:05:57Z",
+    "status": "raw",
+    "difficulty": null,
+    "sentences": [],
+    "category": "Science & Technology",
+    "thumbnail": "",
+    "embedding_vector": [],
+    "view_7d": 0,
+    "like_7d": 0,
+    "grade_7d": 0,
+    "popularity_7d": 0,
+    "popularity_updated_at": null,
+    "processed_at": null,
+    "created_at": "2025-09-16T11:23:22.313298",
+    "updated_at": "2025-09-16T11:23:22.313298"
+  },
+  {
+    "news_id": "world/2025/jun/26/south-korea-birthrate-surge",
+    "title": "South Korea births surge to fastest rate in a generation",
+    "url": "https://www.theguardian.com/world/2025/jun/26/south-korea-birthrate-surge",
+    "raw_content": "South Korea’s birthrate surged at its fastest pace in more than three decades in April, offering tentative signs of recovery in a country grappling with the world’s lowest fertility rate, official data showed.\n\nThe number of babies born in April reached 20,717, marking an 8.7% increase from the same month last year and the steepest monthly growth since April 1991, according to Statistics Korea.\n\nThe increase extends a positive trend that began last year, with births rising for 10 consecutive months.\n\n“The rise in births appears to be influenced by increased marriages since last year, growth in the population of women in their early 30s, and various birth promotion policies,” a Statistics Korea official said.\n\nApril saw 18,921 couples marry, a 4.9% increase year-on-year and the 13th consecutive month of marriage growth.\n\nRelated: South Korea thinktank suggests girls start school earlier to raise birthrate\n\nSouth Korea’s strong correlation between marriage and childbirth, with few children born outside marriage, tends to make wedding figures a key indicator for future birth trends.\n\nThe so-called “echo boomers” might also be contributing. The large cohort born between 1991 and 1995 is now aged 29-34 and entering prime marriage and childbearing years. Data shows that women aged 30-34 increased from 1.51 million in 2020 to 1.65 million in May this year.\n\nHowever, officials remain cautious about the sustainability of the trend. The country’s total fertility rate – or the average number of babies a woman is expected to have in her lifetime – remains at a crisis level of 0.75, well below the 2.1 needed to maintain population stability without large-scale immigration.\n\nA recent United Nations report classified South Korea among nations experiencing “ultra-low fertility”, calculating a 0.1% probability that the country will recover to sustainable birthrates within three decades.\n\nIn recent years, authorities at all levels and even large corporations have launched aggressive campaigns to reverse the demographic decline, ranging from generous cash handouts to dating programmes.\n\nExperts attribute South Korea’s demographic crisis to a variety of factors, including soaring housing costs, intense educational competition, demanding work culture, and changing attitudes towards marriage and family life among younger generations.\n\nWomen are also increasingly delaying or forgoing childbirth due to career concerns and the burden of traditional gender roles.\n\nPresident Lee Jae Myung, elected last month, has made demographic recovery a cornerstone of his new administration.\n\nHis proposals include providing all newlywed couples with 100m won (£53,800) loans with debt forgiveness based on the number of children born, expanding child allowances to age 18, and implementing family-friendly tax reforms modelled on France’s family quotient system, which lowers taxes for families by adjusting for the number of children in the household.\n\nExperts have questioned whether financial incentives alone can reverse the demographic decline.\n\nHong Sok-chul, an economist at Seoul National University, told local media that while the government’s policies appeared aimed at reducing costs related to marriage and childbearing, he had doubts about whether this would lead to a birthrate rebound.\n\n“There needs to be effort to solve structural social problems,” he said.",
+    "published_at": "2025-06-26T05:15:02Z",
+    "status": "raw",
+    "difficulty": null,
+    "sentences": [],
+    "category": "News & Politics",
+    "thumbnail": "",
+    "embedding_vector": [],
+    "view_7d": 0,
+    "like_7d": 0,
+    "grade_7d": 0,
+    "popularity_7d": 0,
+    "popularity_updated_at": null,
+    "processed_at": null,
+    "created_at": "2025-09-16T11:23:22.315310",
+    "updated_at": "2025-09-16T11:23:22.315310"
+  }
+]

@@ -2,8 +2,10 @@ import ErrorIcon from "../assets/icons/error_24dp_1F1F1F_FILL1_wght400_GRAD0_ops
 import { CategoryGroup } from "../features/search/CategoryGroup";
 import type { ArticleProps } from "../components/common/ArticleCard";
 import { ArticleCard } from "../components/common/ArticleCard";
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import type { CategoryProps } from "../features/search/Category";
+import "./ListStyle.css";
+import ListLoading from "./ListLoading";
 
 // api 요청해서 받아올 것.
 const articleList: ArticleProps[] = [
@@ -15,8 +17,8 @@ const articleList: ArticleProps[] = [
     publishedAt: "2025-09-01",
     // author: "BBC News",
     url: "https://www.bbc.co.uk/news/articles/ai-2025",
-    urlToImage: "https://picsum.photos/2500/1667?random=3",
-    readTime: 3,
+    urlToImage: "https://picsum.photos/400?random=3",
+    storage: 3,
     isLike: true,
     isRead: false,
   },
@@ -28,8 +30,8 @@ const articleList: ArticleProps[] = [
     publishedAt: "2025-08-28",
     // author: "Financial Ti/mes",
     url: "https://www.ft.com/content/markets-growth",
-    urlToImage: "https://picsum.photos/2500/1667?random=10",
-    readTime: 4,
+    urlToImage: "https://picsum.photos/400?random=10",
+    storage: 4,
     isLike: true,
     isRead: true,
   },
@@ -37,12 +39,12 @@ const articleList: ArticleProps[] = [
     articleId: 3,
     title: "New discoveries in quantum computing",
     description: "Scientists have developed faster algorithms for quantum processors.",
-    category: "Science & Tech",
+    category: "Culture",
     publishedAt: "2025-08-20",
     // author: "Nature",
     url: "https://www.nature.com/articles/quantum-2025",
-    urlToImage: "https://picsum.photos/2500/1667?random=4",
-    readTime: 5,
+    urlToImage: "https://picsum.photos/400?random=4",
+    storage: 5,
     isLike: false,
     isRead: true,
   },
@@ -114,60 +116,72 @@ const SearchPage = () => {
   }, [articleList]);
 
   return (
-    <div
-      style={{
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "flex-start",
-        justifyContent: "center",
-        width: "1280px",
-        margin: "0 auto",
-        gap: "20px",
-        padding: "50px 0",
-      }}
-    >
-      {/* 검색어와 결과의 길이 */}
+    <Suspense fallback={<ListLoading />}>
+
       <div
         style={{
-          display: "flex",
-          flexDirection: "column",
-          gap: "10px",
-          alignItems: "flex-start",
+          display: 'flex',
+          flexDirection: 'column',
+          justifyContent: "center",
+          alignItems: 'flex-start',
+          margin: "0 auto"
         }}
+        className="flex-item"
       >
-        <h2>"{searchKeyword}" 검색 결과</h2>
-        <p>{articleList.length}개의 기사를 찾았습니다.</p>
-      </div>
-      {/* 카테고리 필터링 */}
-      <CategoryGroup categoryStates={categories} onSelect={handleSelect} />
-      {/* 결과 리스트 */}
-      {isResult ? (
         <div
           style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(3, 1fr)',
-            gap: '40px',
-          }}
-        >
-          {filteredArticles.map((article) => (
-            <ArticleCard key={article.articleId} {...article} />
-          ))}
-        </div>
-      ) : (
-        <div
-          style={{
-            display: "flex",
-            flexDirection: "column",
-            width: "100%",
+            display: 'flex',
+            flexDirection: 'column',
             justifyContent: "center",
-            alignItems: "center",
+            alignItems: 'flex-start',
+            padding: '50px 0',
+            gap: '20px',
           }}
         >
-          <ErrorIcon style={{ marginTop: "100px", width: "125px", height: "125px", fill: "var(--color-neutral-light-500)" }} />
-          <p>검색어의 철자가 정확한지 다시 한 번 확인해 주세요.</p>
+          {/* 검색어와 결과의 길이 */}
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              gap: "10px",
+              alignItems: "flex-start",
+            }}
+          >
+            <h2>"{searchKeyword}" 검색 결과</h2>
+            <p>{articleList.length}개의 기사를 찾았습니다.</p>
+          </div>
+          {/* 카테고리 필터링 */}
+          <CategoryGroup categoryStates={categories} onSelect={handleSelect} />
+          {/* 결과 리스트 */}
+          {isResult ? (
+            <div
+              style={{
+                display: 'flex',
+                gap: "40px",
+                flexWrap: "wrap",
+              }}
+            >
+              {filteredArticles.map((article) => (
+                <ArticleCard key={article.articleId} {...article} />
+              ))}
+            </div>
+          ) : (
+            <div
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                width: "100%",
+                justifyContent: "center",
+                alignItems: "center",
+              }}
+            >
+              <ErrorIcon style={{ marginTop: "100px", width: "125px", height: "125px", fill: "var(--color-neutral-light-500)" }} />
+              <p>검색어의 철자가 정확한지 다시 한 번 확인해 주세요.</p>
+            </div>
+          )}
         </div>
-      )}
-    </div>
+      </div>
+    </Suspense>
   );
 };
 

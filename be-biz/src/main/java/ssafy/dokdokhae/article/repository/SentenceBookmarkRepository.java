@@ -10,5 +10,5 @@ import ssafy.dokdokhae.article.domain.SentenceBookmark;
 public interface SentenceBookmarkRepository extends JpaRepository<SentenceBookmark, Long> {
 	Optional<SentenceBookmark> findByMemberIdAndArticleIdAndSentenceId(Long memberId, String articleId, Integer sentenceId);
 
-	List<SentenceBookmark> findAllByMemberIdAndArticleId(Long memberId, String articleId);
+	List<SentenceBookmark> findAllByMemberIdAndArticleIdOrderByModifiedAt(Long memberId, String articleId);
 }

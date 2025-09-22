@@ -6,7 +6,9 @@ import static ssafy.dokdokhae.common.exception.BizErrorCode.*;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.stream.Collectors;
 
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.data.mongodb.core.mapping.Document;
 import org.springframework.data.mongodb.core.mapping.Field;
 import org.springframework.data.mongodb.core.mapping.MongoId;
@@ -47,6 +49,11 @@ public class Article {
 
 	private List<Sentence> sentences;
 
+	private Double difficulty;
+
+	private LocalDateTime createdAt;
+	private LocalDateTime updatedAt;
+
 	public void validateSentenceExists(Integer sentenceId) {
 		boolean sentenceExists = this.sentences.stream()
 			.anyMatch(sentence -> sentence.getSentenceId().equals(sentenceId));
@@ -54,5 +61,15 @@ public class Article {
 		if (!sentenceExists) {
 			throw new BizException(SENTENCE_NOT_FOUND);
 		}
+	}
+
+	public String getSummary(int lineCount) {
+		if(StringUtils.isBlank(rawContent)){
+			return "";
+		}
+
+		return this.rawContent.lines()
+			.limit(lineCount)
+			.collect(Collectors.joining("\n"));
 	}
 }

@@ -36,7 +36,7 @@ public class SentenceBookmarkAdapter {
 		sentenceBookmarkRepository.delete(sentenceBookmark);
 	}
 
-	public List<SentenceBookmark> findAllBy(Member member, Article article) {
-		return sentenceBookmarkRepository.findAllByMemberIdAndArticleId(member.getId(), article.getId());
+	public List<SentenceBookmark> findAllByMemberAndArticle(Member member, Article article) {
+		return sentenceBookmarkRepository.findAllByMemberIdAndArticleIdOrderByModifiedAt(member.getId(), article.getId());
 	}
 }
