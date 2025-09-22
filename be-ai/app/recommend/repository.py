@@ -201,3 +201,131 @@ class RecommendRepository:
         async for doc in cursor:
             metadata[doc["_id"]] = doc
         return metadata
+
+    async def aggregate_recent_event_counts(self, days: int = 7) -> Dict[ObjectId, Dict[str, int]]:
+        """최근 N일 간 기사별 OPEN/LIKE/GRADE 이벤트 건수를 집계한다.
+
+        Returns:
+            Dict[ObjectId, Dict[str, int]]: { article_id: {"view_7d": int, "like_7d": int, "grade_7d": int} }
+        """
+        cutoff_date = datetime.now(timezone.utc) - timedelta(days=days)
+
+        pipeline: List[Dict[str, Any]] = [
+            {
+                "$match": {
+                    "timestamp": {"$gte": cutoff_date},
+                    "event_type": {"$in": ["OPEN", "LIKE", "GRADE"]},
+                    "article_id": {"$ne": None},
+                }
+            },
+            {
+                "$group": {
+                    "_id": {
+                        "article_id": "$article_id",
+                        "event_type": "$event_type",
+                    },
+                    "count": {"$sum": 1},
+                }
+            },
+            {
+                "$group": {
+                    "_id": "$_id.article_id",
+                    "view_7d": {
+                        "$sum": {
+                            "$cond": [
+                                {"$eq": ["$_id.event_type", "OPEN"]},
+                                "$count",
+                                0,
+                            ]
+                        }
+                    },
+                    "like_7d": {
+                        "$sum": {
+                            "$cond": [
+                                {"$eq": ["$_id.event_type", "LIKE"]},
+                                "$count",
+                                0,
+                            ]
+                        }
+                    },
+                    "grade_7d": {
+                        "$sum": {
+                            "$cond": [
+                                {"$eq": ["$_id.event_type", "GRADE"]},
+                                "$count",
+                                0,
+                            ]
+                        }
+                    },
+                }
+            },
+        ]
+
+        cursor = self.db["event"].aggregate(pipeline)
+        results: Dict[ObjectId, Dict[str, int]] = {}
+        async for doc in cursor:
+            results[doc["_id"]] = {
+                "view_7d": int(doc.get("view_7d", 0) or 0),
+                "like_7d": int(doc.get("like_7d", 0) or 0),
+                "grade_7d": int(doc.get("grade_7d", 0) or 0),
+            }
+        return results
+
+    async def bulk_update_article_popularity(self, updates: Dict[ObjectId, Dict[str, Any]]) -> int:
+        """articles(=article) 컬렉션의 인기 지표와 점수를 벌크 업데이트한다.
+
+        Args:
+            updates: { article_id: {"view_7d": int, "like_7d": int, "grade_7d": int, "popularity_score": float, "popularity_updated_at": datetime} }
+
+        Returns:
+            int: 업데이트 대상 문서 수 (matched 기준)
+        """
+        if not updates:
+            return 0
+
+        from pymongo import UpdateOne  # lazy import to avoid hard dependency at module import time
+
+        ops: List[UpdateOne] = []
+        for aid, fields in updates.items():
+            set_fields = {k: v for k, v in fields.items() if v is not None}
+            if not set_fields:
+                continue
+            ops.append(
+                UpdateOne({"_id": aid}, {"$set": set_fields})
+            )
+
+        if not ops:
+            return 0
+
+        result = await self.db["article"].bulk_write(ops, ordered=False)
+        # result.matched_count includes matched, modified_count includes actually changed
+        return int(result.matched_count)
+
+    async def reset_recent_popularity(self, now: datetime, match_filter: Optional[Dict[str, Any]] = None) -> int:
+        """최근 7일 집계 전 초기화: 매칭된 문서들의 *_7d 및 popularity_score를 0으로 리셋.
+
+        기본적으로 처리 완료 기사(status=="processed")만 대상으로 한다.
+
+        Args:
+            now: 업데이트 타임스탬프
+            match_filter: 추가 필터 (없으면 {"status": "processed"})
+
+        Returns:
+            int: 수정된 문서 수
+        """
+        if match_filter is None:
+            match_filter = {"status": "processed"}
+
+        result = await self.db["article"].update_many(
+            match_filter,
+            {
+                "$set": {
+                    "view_7d": 0,
+                    "like_7d": 0,
+                    "grade_7d": 0,
+                    "popularity_score": 0.0,
+                    "popularity_updated_at": now,
+                }
+            },
+        )
+        return int(result.modified_count)

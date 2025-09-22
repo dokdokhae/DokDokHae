@@ -65,3 +65,12 @@ async def save_level_test(
     return success({}, status_code=status.HTTP_201_CREATED)
 
 
+@router.post("/debug/popularity/recompute")
+async def recompute_popularity_debug(
+    days: int = Query(7, ge=1, le=30),
+    service: RecommendService = Depends(get_recommend_service),
+):
+    """인기도 배치를 수동 실행 (디버그용). 인증 우회."""
+    updated = await service.recompute_popularity(days=days)
+    return success({})
+

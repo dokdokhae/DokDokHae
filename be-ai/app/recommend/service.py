@@ -15,7 +15,8 @@ from app.recommend.dto.response import (
     DebugFeedResponse,
 )
 from app.recommend.repository import RecommendRepository
-from app.recommend.scoring import compute_article_score, cosine_similarity
+from app.recommend.scoring import compute_article_score, cosine_similarity, normalize_popularity
+from app.core.logging import logger
 from fastapi import HTTPException, status
 
 
@@ -449,4 +450,37 @@ class RecommendService:
                 )
             )
         return DebugFeedResponse(articles=debug_articles, pagination=pagination)
+
+    async def recompute_popularity(self, days: int = 7) -> int:
+        """인기도 배치(최근 N일)를 실행한다.
+        1) 전체 초기화 (processed 문서): *_7d, popularity_score = 0
+        2) 최근 N일 이벤트 집계 후 정규화 및 벌크 업데이트
+        """
+        start_ts = datetime.now(timezone.utc)
+        logger.info(f"[인기도 배치] 시작 - 기준 기간: 최근 {days}일")
+        now = start_ts
+        reset_modified = await self.repository.reset_recent_popularity(now)
+        logger.info(f"[인기도 배치] 초기화 완료 - 대상 문서 수: {reset_modified}")
+        counts = await self.repository.aggregate_recent_event_counts(days=days)
+        logger.info(f"[인기도 배치] 이벤트 집계 완료 - 기사 수: {len(counts)}")
+
+        updates: Dict[ObjectId, Dict[str, object]] = {}
+        for aid, c in counts.items():
+            v = int(c.get("view_7d", 0) or 0)
+            l = int(c.get("like_7d", 0) or 0)
+            g = int(c.get("grade_7d", 0) or 0)
+            score = normalize_popularity(v, l, g)
+            updates[aid] = {
+                "view_7d": v,
+                "like_7d": l,
+                "grade_7d": g,
+                "popularity_score": float(score),
+                "popularity_updated_at": now,
+            }
+
+        updated = await self.repository.bulk_update_article_popularity(updates)
+        end_ts = datetime.now(timezone.utc)
+        elapsed_ms = int((end_ts - start_ts).total_seconds() * 1000)
+        logger.info(f"[인기도 배치] 업데이트 완료 - 업데이트 문서 수: {updated}, 소요 시간: {elapsed_ms}ms")
+        return updated
 
