@@ -6,7 +6,8 @@ import ssafy.dokdokhae.article.domain.WordStatus;
 
 public record BookmarkWordGetResponse(
 	String word,
-	String meaning,
+	List<String> meaning,
+  List<String> pos,
 	WordStatus wordStatus,
 	boolean wordLike,
 	List<ExampleSentenceResponse> examples

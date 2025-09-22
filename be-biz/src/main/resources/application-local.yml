@@ -96,3 +96,6 @@ logging:
 cookie:
   domain: ${COOKIE.DOMAIN.LOCAL}
   secure-mode: ${COOKIE.SECURE-MODE.LOCAL}
+
+gms:
+  key: ${GMS.KEY}
