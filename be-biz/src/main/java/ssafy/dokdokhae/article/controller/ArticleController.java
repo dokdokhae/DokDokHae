@@ -113,4 +113,9 @@ public class ArticleController implements ArticleControllerDocs {
 		wordBookmarkService.deleteBookmarkWordLocation(member, articleId, sentenceId, request.word());
 		return ApiSuccessResponse.of();
 	}
+
+	@GetMapping("/search")
+	public ApiSuccessResponse<ArticleGetResponse> searchArticles(@AuthMember Member member, @RequestParam(name = "keyword") String keyword) {
+		return ApiSuccessResponse.of(new ArticleGetResponse(articleService.searchArticles(member, keyword)));
+	}
 }
