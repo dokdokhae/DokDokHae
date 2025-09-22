@@ -32,9 +32,11 @@ public class SecurityConfig {
 	private static final String[] HEALTH_CHECK = {"/api/check"};
 	private static final String[] AUTH = {
 		"/oauth2/authorization/**",
-		"/login/oauth2/code/*", // 명시적으로 허용 추가
-		"/api/v1/token/**",
-		"/api/v1/auth/**"
+		"/login/oauth2/code/*",
+		"/api/biz/v1/token/**",
+		"/api/biz/v1/auth/**",
+		"/swagger-ui/**",
+		"/v3/api-docs/**",
 	};
 
 	private final CustomOAuth2UserService oauth2UserService;

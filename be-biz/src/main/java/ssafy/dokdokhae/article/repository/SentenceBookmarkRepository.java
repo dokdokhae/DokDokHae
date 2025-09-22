@@ -11,4 +11,6 @@ public interface SentenceBookmarkRepository extends JpaRepository<SentenceBookma
 	Optional<SentenceBookmark> findByMemberIdAndArticleIdAndSentenceId(Long memberId, String articleId, Integer sentenceId);
 
 	List<SentenceBookmark> findAllByMemberIdAndArticleIdOrderByModifiedAt(Long memberId, String articleId);
+
+	boolean existsByMemberIdAndArticleIdAndSentenceId(Long memberId, String articleId, Integer sentenceId);
 }

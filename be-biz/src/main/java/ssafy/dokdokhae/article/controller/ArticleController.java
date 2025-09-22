@@ -1,11 +1,14 @@
 package ssafy.dokdokhae.article.controller;
 
+import java.util.Map;
+
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import jakarta.validation.Valid;
@@ -23,7 +26,6 @@ import ssafy.dokdokhae.common.docs.ArticleControllerDocs;
 import ssafy.dokdokhae.common.response.ApiSuccessResponse;
 import ssafy.dokdokhae.common.security.annotation.AuthMember;
 import ssafy.dokdokhae.member.domain.Member;
-import ssafy.dokdokhae.member.service.MemberService;
 
 @RestController
 @RequiredArgsConstructor
@@ -33,7 +35,6 @@ public class ArticleController implements ArticleControllerDocs {
 	private final ArticleService articleService;
 	private final SentenceBookmarkService sentenceBookmarkService;
 	private final WordBookmarkService wordBookmarkService;
-	private final MemberService memberService;
 
 	@PostMapping("/{articleId}/like")
 	public ApiSuccessResponse<Void> likeArticle(@AuthMember Member member, @PathVariable(name = "articleId") String articleId) {
@@ -90,4 +91,15 @@ public class ArticleController implements ArticleControllerDocs {
 	public ApiSuccessResponse<ArticleEvaluationGetResponse> getArticleEvaluation(@AuthMember Member member, @PathVariable(name = "articleId") String articleId){
 		return ApiSuccessResponse.of(articleService.getArticleEvaluation(member, articleId));
 	}
+
+	@GetMapping("/{articleId}/sentences/{sentenceId}/bookmark")
+	public ApiSuccessResponse<Map<String, Boolean>> isBookmarkWord(
+		@AuthMember Member member,
+		@PathVariable(name = "articleId") String articleId,
+		@PathVariable(name = "sentenceId") Integer sentenceId,
+		@RequestParam(name = "word") String word
+	) {
+		return ApiSuccessResponse.of(Map.of("bookmark", wordBookmarkService.isBookmarkWord(member, articleId, sentenceId, word)));
+	}
+
 }
