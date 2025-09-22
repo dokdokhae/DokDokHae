@@ -57,6 +57,30 @@ public class ArticleService {
 	}
 
 	@Transactional(readOnly = true)
+	public List<ArticleDto> searchArticles(Member member, String keyword) {
+		List<ArticleDto> articleDtos = new ArrayList<>();
+
+		List<Article> articles = articleAdapter.findByKeyword(keyword);
+
+		Set<String> articleLikes = articleLikeAdapter.findByMember(member)
+			.stream()
+			.map(ArticleLike::getArticleId)
+			.collect(Collectors.toSet());
+
+		Set<String> evaluates = evaluateAdapter.findByMember(member)
+			.stream()
+			.map(Evaluate::getArticleId)
+			.collect(Collectors.toSet());
+
+		for(Article article : articles) {
+			boolean articleRead = evaluates.contains(article.getId());
+			boolean articleLike = articleLikes.contains(article.getId());
+			articleDtos.add(ArticleDto.of(article, articleRead, articleLike));
+		}
+		return articleDtos;
+	}
+
+	@Transactional(readOnly = true)
 	public List<ArticleDto> getReadArticles(Member member) {
 		List<ArticleDto> articleDtos = new ArrayList<>();
 
@@ -82,6 +106,4 @@ public class ArticleService {
 
 		return ArticleEvaluationGetResponse.of(evaluate, article, likedSentenceIds);
 	}
-
-
 }

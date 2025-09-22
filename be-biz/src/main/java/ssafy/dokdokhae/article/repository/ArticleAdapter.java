@@ -23,4 +23,8 @@ public class ArticleAdapter {
 	public List<Article> findAllById(List<String> articleIds) {
 		return articleRepository.findAllById(articleIds);
 	}
+
+	public List<Article> findByKeyword(String keyword) {
+		return articleRepository.findByTitleContainingIgnoreCase(keyword);
+	}
 }
