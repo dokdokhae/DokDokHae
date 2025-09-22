@@ -47,8 +47,32 @@ class MemberProfile(BaseModel):
     read_count: float = 0.0
     level_score: float = 0.0
     level_count: int = 0
+    categories: Optional[List[str]] = None  # 사용자 선호 카테고리
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
     updated_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
 
     class Config:
         arbitrary_types_allowed = True
+
+
+class ArticleCandidate(BaseModel):
+    """추천 후보 기사 정보"""
+    id: ObjectId = Field(alias="_id")
+    title: str
+    published_at: datetime
+    category: Optional[str] = None
+    difficulty: Optional[float] = None
+    embedding_vector: Optional[List[float]] = None
+    view_7d: int = 0
+    like_7d: int = 0
+    grade_7d: int = 0
+    thumbnail: Optional[str] = None
+    url: Optional[str] = None
+    author: Optional[str] = None
+    urlToImage: Optional[str] = None
+    sentences: Optional[List[dict]] = None
+
+    class Config:
+        arbitrary_types_allowed = True
+
+
