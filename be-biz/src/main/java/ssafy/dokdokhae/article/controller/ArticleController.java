@@ -2,6 +2,7 @@ package ssafy.dokdokhae.article.controller;
 
 import java.util.Map;
 
+import org.bson.types.ObjectId;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -24,6 +25,8 @@ import ssafy.dokdokhae.article.service.ArticleService;
 import ssafy.dokdokhae.article.service.SentenceBookmarkService;
 import ssafy.dokdokhae.article.service.WordBookmarkService;
 import ssafy.dokdokhae.common.docs.ArticleControllerDocs;
+import ssafy.dokdokhae.common.exception.BizErrorCode;
+import ssafy.dokdokhae.common.exception.BizException;
 import ssafy.dokdokhae.common.response.ApiSuccessResponse;
 import ssafy.dokdokhae.common.security.annotation.AuthMember;
 import ssafy.dokdokhae.member.domain.Member;
@@ -39,35 +42,41 @@ public class ArticleController implements ArticleControllerDocs {
 
 	@PostMapping("/{articleId}/like")
 	public ApiSuccessResponse<Void> likeArticle(@AuthMember Member member, @PathVariable(name = "articleId") String articleId) {
+		validateArticleId(articleId);
 		articleLikeService.likeArticle(member, articleId);
 		return ApiSuccessResponse.of();
 	}
 
 	@DeleteMapping("/{articleId}/like")
 	public ApiSuccessResponse<Void> unlikeArticle(@AuthMember Member member, @PathVariable(name = "articleId") String articleId) {
+		validateArticleId(articleId);
 		articleLikeService.unlikeArticle(member, articleId);
 		return ApiSuccessResponse.of();
 	}
 
 	@GetMapping("/{articleId}")
 	public ApiSuccessResponse<ArticleDetailGetResponse> getArticle(@AuthMember Member member, @PathVariable(name = "articleId") String articleId) {
+		validateArticleId(articleId);
 		return ApiSuccessResponse.of(articleService.getArticleDetail(member, articleId));
 	}
 
 	@PostMapping("/{articleId}/sentences/{sentenceId}")
 	public ApiSuccessResponse<Void> bookmarkSentence(@AuthMember Member member, @PathVariable(name = "articleId") String articleId, @PathVariable(name = "sentenceId") Integer sentenceId) {
+		validateArticleId(articleId);
 		sentenceBookmarkService.bookmarkSentence(member, articleId, sentenceId);
 		return ApiSuccessResponse.of();
 	}
 
 	@DeleteMapping("/{articleId}/sentences/{sentenceId}")
 	public ApiSuccessResponse<Void> unbookmarkSentence(@AuthMember Member member, @PathVariable(name = "articleId") String articleId, @PathVariable(name = "sentenceId") Integer sentenceId) {
+		validateArticleId(articleId);
 		sentenceBookmarkService.unbookmarkSentence(member, articleId, sentenceId);
 		return ApiSuccessResponse.of();
 	}
 
 	@PostMapping("/{articleId}/word")
 	public ApiSuccessResponse<Void> bookmarkWord(@AuthMember Member member, @PathVariable(name = "articleId") String articleId, @Valid @RequestBody WordBookmarkPostRequest request) {
+		validateArticleId(articleId);
 		wordBookmarkService.bookmarkWord(member, articleId, request);
 		return ApiSuccessResponse.of();
 	}
@@ -90,6 +99,7 @@ public class ArticleController implements ArticleControllerDocs {
 
 	@GetMapping("/{articleId}/report")
 	public ApiSuccessResponse<ArticleEvaluationGetResponse> getArticleEvaluation(@AuthMember Member member, @PathVariable(name = "articleId") String articleId){
+		validateArticleId(articleId);
 		return ApiSuccessResponse.of(articleService.getArticleEvaluation(member, articleId));
 	}
 
@@ -100,6 +110,7 @@ public class ArticleController implements ArticleControllerDocs {
 		@PathVariable(name = "sentenceId") Integer sentenceId,
 		@RequestParam(name = "word") String word
 	) {
+		validateArticleId(articleId);
 		return ApiSuccessResponse.of(Map.of("bookmark", wordBookmarkService.isBookmarkWord(member, articleId, sentenceId, word)));
 	}
 
@@ -110,6 +121,7 @@ public class ArticleController implements ArticleControllerDocs {
 		@PathVariable(name = "sentenceId") Integer sentenceId,
 		@RequestBody WordRequest request
 	) {
+		validateArticleId(articleId);
 		wordBookmarkService.deleteBookmarkWordLocation(member, articleId, sentenceId, request.word());
 		return ApiSuccessResponse.of();
 	}
@@ -117,5 +129,11 @@ public class ArticleController implements ArticleControllerDocs {
 	@GetMapping("/search")
 	public ApiSuccessResponse<ArticleGetResponse> searchArticles(@AuthMember Member member, @RequestParam(name = "keyword") String keyword) {
 		return ApiSuccessResponse.of(new ArticleGetResponse(articleService.searchArticles(member, keyword)));
+	}
+
+	private void validateArticleId(String articleId) {
+		if (!ObjectId.isValid(articleId)) {
+			throw new BizException(BizErrorCode.INVALID_PARAMETER);
+		}
 	}
 }
