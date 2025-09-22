@@ -21,7 +21,7 @@ export const Default: Story = {
   args: {
     articleId: 123,
     title: "기본 형태의 제목 영역",
-    category: "category",
+    category: "Opinion",
     publishedAt: "yyyy-mm-dd",
     articleLike: false,
   },
@@ -31,7 +31,7 @@ export const Liked: Story = {
   args: {
     articleId: 1,
     title: "기본 형태의 제목 영역",
-    category: "category",
+    category: "Opinion",
     publishedAt: "yyyy-mm-dd",
     articleLike: true,
   },
@@ -41,7 +41,7 @@ export const WithImage: Story = {
   args: {
     articleId: 33,
     title: "기본 형태의 제목 영역",
-    category: "category",
+    category: "Opinion",
     publishedAt: "yyyy-mm-dd",
     urlToImage: "https://placehold.co/400x266",
     articleLike: false,
