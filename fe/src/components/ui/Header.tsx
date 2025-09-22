@@ -2,6 +2,7 @@ import { useState } from "react";
 import './header.css';
 import SearchIcon from "../../assets/icons/search_24dp_1F1F1F_FILL0_wght400_GRAD0_opsz24.svg?react";
 import MenuIcon from "../../assets/icons/menu_24dp_1F1F1F_FILL0_wght400_GRAD0_opsz24.svg?react";
+import { logout } from "../../services/api/auth";
 
 export interface HeaderProps {
 }
@@ -17,6 +18,7 @@ export const Header = ({ }: HeaderProps) => {
 
   const handleLogout = () => {
     // 로그아웃 처리
+    logout();
   };
 
   const handleSearch = () => {
@@ -62,7 +64,7 @@ export const Header = ({ }: HeaderProps) => {
             <button className="header-buttons-item" onClick={() => onClick('mypage')}>
               <span className="p1">MyPage</span>
             </button>
-            <button className="header-buttons-item" onClick={() => handleLogout}>
+            <button className="header-buttons-item" onClick={handleLogout}>
               <span className="p1">Logout</span>
             </button>
           </div>
@@ -75,7 +77,7 @@ export const Header = ({ }: HeaderProps) => {
         <button className="header-buttons-item" onClick={() => onClick('mypage')}>
           <span className="p1">MyPage</span>
         </button>
-        <button className="header-buttons-item" onClick={() => handleLogout}>
+        <button className="header-buttons-item" onClick={handleLogout}>
           <span className="p1">Logout</span>
         </button>
         <div className="header-hamburger-search">
