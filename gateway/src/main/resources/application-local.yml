@@ -41,3 +41,4 @@ jwt:
   whitelist:
     - ${JWT.WHITELIST.1}
     - ${JWT.WHITELIST.2}
+    - ${JWT.WHITELIST.3}
