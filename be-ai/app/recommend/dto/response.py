@@ -10,7 +10,6 @@ class FeedArticle(BaseModel):
     content: str = ""
     category: str
     published_at: datetime = Field(alias="publishedAt")
-    author: Optional[str] = None
     url: Optional[str] = None
     url_to_image: Optional[str] = Field(default=None, alias="urlToImage")
     exp: int = 1

@@ -177,7 +177,7 @@ class RecommendRepository:
         return article_ids
 
     async def get_article_metadata(self, article_ids: List[ObjectId]) -> Dict[ObjectId, Dict[str, Any]]:
-        """기사 메타데이터 일괄 조회 (author, 대표 이미지 포함)"""
+        """기사 메타데이터 일괄 조회 (대표 이미지 포함)"""
         cursor = self.db["article"].find(
             {"_id": {"$in": article_ids}},
             {
@@ -191,7 +191,6 @@ class RecommendRepository:
                 "grade_7d": 1,
                 "thumbnail": 1,
                 "url": 1,
-                "author": 1,
                 "urlToImage": 1,
                 "sentences": 1,
             }
