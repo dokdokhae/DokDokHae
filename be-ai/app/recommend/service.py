@@ -179,8 +179,13 @@ class RecommendService:
         # 2) 후보 선택 → 필터링
         candidates = await self._select_candidates(profile, size, level_margin, is_cold_start)
         recent_read = await self.repository.get_recent_read_articles(member_id, days=7)
-        liked_articles = await self.repository.get_user_liked_articles(member_id)
         unique_candidates = self._filter_and_dedupe(candidates, recent_read)
+
+        # 응답 필드용 조회: articleRead/articleLike (후보 기준)
+        read_ids = await self.repository.get_read_article_ids(member_id, [c.id for c in unique_candidates])
+        liked_ids_str = await self.repository.get_liked_article_ids(member_id, [str(c.id) for c in unique_candidates])
+        liked_articles = {c.id for c in unique_candidates if str(c.id) in liked_ids_str}
+        recent_read = set(read_ids)
 
         # 3) 스코어링
         scored_items = self._score_candidates_weighted(
