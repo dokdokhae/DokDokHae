@@ -25,6 +25,7 @@ export const Default: Story = {
     category: "Opinion",
     publishedAt: "yyyy-mm-dd",
     articleLike: false,
+    isRead: true,
   },
 };
 
@@ -36,6 +37,7 @@ export const Liked: Story = {
     category: "Opinion",
     publishedAt: "yyyy-mm-dd",
     articleLike: true,
+    isRead: true,
   },
 };
 
@@ -48,5 +50,6 @@ export const WithImage: Story = {
     publishedAt: "yyyy-mm-dd",  
     urlToImage: "https://placehold.co/640x426",
     articleLike: false,
+    isRead: true,
   },
 };

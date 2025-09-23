@@ -5,13 +5,13 @@ import BookMarkIcon from "../../assets/icons/bookmark_24dp_1F1F1F_FILL1_wght400_
 
 
 const buttonConfig = {
-  favorite: {
+  likes: {
     title: "좋아요한 기사",
     description: "좋아요한 기사를 모아 보세요",
     Icon: FavoriteFilled,
     fill: "var(--color-error-900)"
   },
-  vocab: {
+  vocabulary: {
     title: "단어장",
     description: "저장한 단어를 확인해 보세요",
     Icon: BookMarkIcon,

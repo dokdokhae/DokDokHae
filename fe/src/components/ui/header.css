@@ -131,6 +131,10 @@ header {
   .header-search {
     display: flex;
   }
+  
+  .header-hamburger.open {
+    display: none;
+  }
 
   .wide-content {
     display: block;
