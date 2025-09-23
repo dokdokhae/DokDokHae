@@ -67,6 +67,9 @@ const LandingPage: React.FC = () => {
   
   useScrollAnimation();
 
+  // 랜딩에서는 API 호출이 없도록 mock article id 사용
+  const demoArticleId = 'landing-demo-article';
+
   return (
     <div style={{ 
       height: '100vh',
@@ -259,6 +262,7 @@ const LandingPage: React.FC = () => {
                 <div style={{ maxHeight: '350px', overflowY: 'auto' }}>
                   <TranslationCard
                     type="title"
+                    articleId={demoArticleId}
                     sentenceNumber={undefined}
                     originalText={titleCard.originalText}
                     translatedText=""
@@ -270,11 +274,12 @@ const LandingPage: React.FC = () => {
                     <div key={s.sentenceNumber} style={{ margin: '12px 0' }}>
                       <TranslationCard
                         type="sentence"
+                        articleId={demoArticleId}
                         sentenceNumber={s.sentenceNumber}
                         originalText={s.originalText}
                         translatedText={s.translatedText}
                         grammarAnalysis={s.grammarAnalysis}
-                        tokens={s.tokens}
+                        tokens={[]}
                         onTranslationChange={() => {}}
                       />
                     </div>
