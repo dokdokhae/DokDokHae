@@ -1,9 +1,19 @@
 from pydantic import BaseModel, Field
 from datetime import datetime, timezone
 
+def to_camel(string: str) -> str:
+    parts = string.split('_')
+    return parts[0] + ''.join(word.capitalize() for word in parts[1:])
+
+
 class Submission(BaseModel):
-    sentence_id: int
-    user_translation: str
+    sentence_id: int = Field(alias="sentenceId")
+    user_translation: str = Field(alias="userTranslation")
+
+    class Config:
+        allow_population_by_field_name = True
+        alias_generator = to_camel
+        populate_by_name = True
 
 class Analysis(BaseModel):
     sentence_id: int

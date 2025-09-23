@@ -17,7 +17,7 @@ async def evaluate_translation(
     service = EvaluationService(db)
     try:
         await service.score_translation(article_id, request, member_id)
-        return success({"article_id": article_id}, status.HTTP_200_OK)
+        return success({"articleId": article_id}, status.HTTP_200_OK)
     except ValueError as e:
         return fail("해당 article이 존재하지 않습니다.", status.HTTP_404_NOT_FOUND)
     except Exception as e:
