@@ -110,20 +110,7 @@ class WordService:
                 "embedding_vector": embedding_vector,
             }
 
-            # save_txt([article_update], 'processed_articles.txt')
-
             await self.update_article_data(article["_id"], article_update)
 
         except Exception as e:
             logger.error(f"Error cleaning content for article {title}: {e}")
-
-# 테스트용
-# async def main():
-#     service = WordService()
-#     articles = await service.get_raw_articles("c:/PJT/S13P21A104/be-ai/articles.txt")
-
-#     for article in articles:
-#         await service.process_news_article(article)
-
-# if __name__ == "__main__":
-#     asyncio.run(main())
