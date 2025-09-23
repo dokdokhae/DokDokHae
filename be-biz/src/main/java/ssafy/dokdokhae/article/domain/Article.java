@@ -47,7 +47,8 @@ public class Article {
 	@Field("raw_content")
 	private String rawContent;
 
-	private String thumbnail;
+	@Field("url_to_image")
+	private String urlToImage;
 
 	private List<Sentence> sentences;
 

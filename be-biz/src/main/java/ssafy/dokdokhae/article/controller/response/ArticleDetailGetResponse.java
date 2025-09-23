@@ -14,7 +14,6 @@ public record ArticleDetailGetResponse(
 	String category,
 	String status,
 	String rawContent,
-	String thumbnail,
 	boolean articleLike,
 	List<SentenceDto> sentences
 ) {
@@ -33,7 +32,6 @@ public record ArticleDetailGetResponse(
 			article.getCategory(),
 			article.getStatus(),
 			article.getRawContent(),
-			article.getThumbnail(),
 			isArticleLike,
 			sentenceDtos
 		);
