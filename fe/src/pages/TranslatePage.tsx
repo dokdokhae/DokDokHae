@@ -5,6 +5,7 @@ import type { NewsToken } from '../features/translate/news';
 import { NewsButton } from '../features/translate/NewsButton';
 import { Button } from '../components/common/Button';
 import { getArticleDetail, likeArticle, unlikeArticle, bookmarkSentence, unbookmarkSentence, type ArticleDetailGetResponse, type TokenDto } from '../services/api/article';
+import { useParams } from 'react-router-dom';
 
 export const TranslatePage: React.FC = () => {
   const [selected, setSelected] = React.useState<number | null>(null);
@@ -29,8 +30,7 @@ export const TranslatePage: React.FC = () => {
   const scrollToRight = (n: number) => rightRefs.current[n]?.scrollIntoView({ behavior: 'smooth', block: 'center' });
 
   const articleId = React.useMemo(() => {
-    const params = new URLSearchParams(window.location.search);
-    return params.get('articleId');
+    return useParams().articleId;
   }, []);
 
   const mapToken = (t: TokenDto): NewsToken => ({
