@@ -35,7 +35,7 @@ class NewsService:
             "api-key": self.api_key,
             "from-date": "2020-01-01",
             "to-date": today_str,
-            "show-fields": "body, headline",
+            "show-fields": "body, headline, thumbnail",
             "page-size": 50,
             "order-by": "newest",
         }
@@ -85,7 +85,7 @@ class NewsService:
             if articles_to_insert:
 
                 # save_txt(articles_to_insert, "articles.txt")
-                collection = (await get_mongo())["articles"]
+                collection = (await get_mongo())["article"]
                 insert_result = await collection.insert_many(articles_to_insert)
                 logger.info(
                     f"Successfully inserted {len(insert_result.inserted_ids)} articles."
