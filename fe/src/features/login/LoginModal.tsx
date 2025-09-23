@@ -6,7 +6,7 @@ import GoogleIcon from '../../assets/images/google-logo.svg?react';
 import NaverIcon from '../../assets/images/logo_naver_20.svg?react';
 import KakaoIcon from '../../assets/images/logo_kakao_20.svg?react';
 import CloseIcon from '../../assets/icons/close_small_24dp_1F1F1F_FILL0_wght400_GRAD0_opsz24.svg?react';
-import LogoPic from "../../assets/images/logo.png";
+import LogoPic from "../../assets/images/Logo.png";
 
 interface LoginModalProps {
   isOpen: boolean;
