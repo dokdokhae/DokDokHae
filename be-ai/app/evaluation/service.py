@@ -1,11 +1,10 @@
 from app.core.logging import logger
 from app.models.evaluation_model import LLMEvaluator
-from app.evaluation.repository import create_evaluation
+from app.evaluation.repository import create_evaluation, get_article_by_id
 
 from motor.motor_asyncio import AsyncIOMotorDatabase
 import json
-from bson import ObjectId
-from bson.errors import InvalidId
+
 from app.evaluation.schema import Analysis, Evaluation
 from datetime import datetime
 
@@ -15,16 +14,16 @@ class EvaluationService:
         self.db = db
         self.evaluator_model = LLMEvaluator()
 
-    async def get_article_by_id(self, article_id):
-        try:
-            obj_id = ObjectId(article_id)
-        except InvalidId:
-            obj_id = article_id
-        return await self.db.get_collection("articles").find_one({"_id": obj_id})
+    # async def get_article_by_id(self, article_id):
+    #     try:
+    #         obj_id = ObjectId(article_id)
+    #     except InvalidId:
+    #         obj_id = article_id
+    #     return await self.db.get_collection("articles").find_one({"_id": obj_id})
 
     async def score_translation(self, article_id, submissions, member_id):
 
-        article = await self.get_article_by_id(article_id)
+        article = await get_article_by_id(self.db, article_id)
         if not article:
             logger.error(f"{article_id}에 해당하는 기사가 없습니다.")
             raise ValueError()

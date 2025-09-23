@@ -16,10 +16,10 @@ except OSError:
 
     download("en_core_web_sm")
     nlp = spacy.load("en_core_web_sm")
-def save_txt(articles_to_insert, filename="articles.txt"):
-        with open(filename, "w", encoding="utf-8") as f:
-            json.dump(articles_to_insert, f, ensure_ascii=False, indent=2)
-            f.write("\n")
+# def save_txt(articles_to_insert, filename="articles.txt"):
+#         with open(filename, "w", encoding="utf-8") as f:
+#             json.dump(articles_to_insert, f, ensure_ascii=False, indent=2)
+#             f.write("\n")
 class WordService:
     def __init__(self):
         self.logger = logger
@@ -28,7 +28,7 @@ class WordService:
         self.translator = PapagoTranslator()
 
     async def get_raw_articles(self):
-        article_collection = (await get_mongo())["articles"]
+        article_collection = (await get_mongo())["article"]
         cursor = article_collection.find({"status": "raw"})
         raw_articles = []
         async for article in cursor:
@@ -36,7 +36,7 @@ class WordService:
         return raw_articles
 
     async def update_article_data(self, article_id, update_fields):
-        article_collection = (await get_mongo())["articles"]
+        article_collection = (await get_mongo())["article"]
         update_doc = {"$set": update_fields}
         await article_collection.update_one({"_id": article_id}, update_doc)
 

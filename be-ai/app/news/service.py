@@ -85,7 +85,7 @@ class NewsService:
             if articles_to_insert:
 
                 # save_txt(articles_to_insert, "articles.txt")
-                collection = (await get_mongo())["articles"]
+                collection = (await get_mongo())["article"]
                 insert_result = await collection.insert_many(articles_to_insert)
                 logger.info(
                     f"Successfully inserted {len(insert_result.inserted_ids)} articles."
