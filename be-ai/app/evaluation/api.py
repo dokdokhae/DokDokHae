@@ -4,7 +4,7 @@ from app.db.mongo import get_mongo
 from schema import Submission
 from app.common.utils import success, fail
 
-router = APIRouter(prefix="/api/v1/ai")
+router = APIRouter(prefix="/api/ai/v1")
 
 @router.post("/articles/{article_id}/evaluate")
 async def evaluate_translation(article_id, request: list[Submission]):

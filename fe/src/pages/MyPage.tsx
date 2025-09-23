@@ -4,15 +4,7 @@ import CloseIcon from "../assets/icons/close_small_24dp_1F1F1F_FILL0_wght400_GRA
 import { StorageItem } from "../features/mypage/StorageItem";
 import { useEffect, useState } from "react";
 import { apiClient } from "../services/axios";
-
-// const username: string = "김독도독";
-// const userData = {
-//   "status": "SUCCESS",
-//   "data": {
-//     "storage": 4045.33, // KB 통일
-//     "done" : 2
-//   }
-// }
+import { useNavigate } from "react-router-dom";
 
 interface Exp {
   "totalCapacity": number; // 전체 용량
@@ -21,16 +13,22 @@ interface Exp {
 
 }
 
-const myPageLinks: Array<"vocab" | "favorite" | "history"> = [
-  "vocab",
-  "favorite",
+const myPageLinks: Array<"vocabulary" | "likes" | "history"> = [
+  "vocabulary",
+  "likes",
   "history",
 ];
 
 const MyPage = () => {
 
-  const [name, setName] = useState<string>("");
+  const navigate = useNavigate();
+  const [name, setName] = useState<string>("사용자");
   const [exp, setExp] = useState<Exp | null>(null);
+
+  const handleNavigate = (targetPage: string) => {
+    
+    navigate(`/${targetPage}`);
+  };
 
   useEffect(() => {
     const fetchData = async () => {
@@ -163,7 +161,7 @@ const MyPage = () => {
           <MypageButton
             key={index}
             type={type}
-            onClick={() => console.log(`${type}으로 이동`)}
+            onClick={() => handleNavigate(type)}
           />
         ))}
       </div>

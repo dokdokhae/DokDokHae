@@ -3,6 +3,7 @@ import FavoriteFilled from "../../assets/icons/favorite_24dp_1F1F1F_FILL1_wght40
 import type { ArticleProps } from "../../components/common/ArticleCard";
 import { useState } from "react";
 import { likeArticle, unlikeArticle } from "../../services/api/article";
+import { useNavigate } from "react-router-dom";
 
 
 export const XLCard = ({
@@ -11,22 +12,28 @@ export const XLCard = ({
   description,
   category,
   publishedAt,
-  // author,
   urlToImage,
   exp,
   articleLike,
   isRead
 }: ArticleProps) => {
 
-  
+  const navigate = useNavigate();  
   const [like, setLike] = useState(articleLike);
   
   const handleNavigate = () => {
     // 카드 클릭 시 상세 페이지로 이동하는 로직 구현
     console.log(`Navigate to article ${articleId} ${isRead ? '(읽음)' : ''}`);
-  }
+    if (isRead) {
+      navigate(`/report/${articleId}`);
+    } else {
+      navigate(`/translate/${articleId}`);
+    };
+  };
 
-  const handleLike = async () => {
+
+  const handleLike = async (e: React.MouseEvent<HTMLButtonElement>) => {
+    e.stopPropagation();
     try {
       setLike((v) => !v);
       if (!like) await likeArticle(articleId.toString());

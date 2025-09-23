@@ -81,12 +81,6 @@ public class ArticleController implements ArticleControllerDocs {
 		return ApiSuccessResponse.of();
 	}
 
-	@DeleteMapping("/{articleId}/word")
-	public ApiSuccessResponse<Void> unbookmarkWord(@AuthMember Member member, @Valid @RequestBody WordBookmarkDeleteRequest request) {
-		wordBookmarkService.unbookmarkWord(member, request);
-		return ApiSuccessResponse.of();
-	}
-
 	@GetMapping("/likes")
 	public ApiSuccessResponse<ArticleGetResponse> getLikeArticles(@AuthMember Member member){
 		return ApiSuccessResponse.of(new ArticleGetResponse(articleService.getLikeArticles(member)));

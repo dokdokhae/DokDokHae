@@ -4,7 +4,9 @@ import static lombok.AccessLevel.*;
 import static org.springframework.data.mongodb.core.mapping.FieldType.*;
 import static ssafy.dokdokhae.common.exception.BizErrorCode.*;
 
-import java.time.LocalDateTime;
+import java.time.Instant;
+import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -36,7 +38,7 @@ public class Article {
 	private String url;
 
 	@Field("published_at")
-	private LocalDateTime publishedAt;
+	private Instant publishedAt;
 
 	private String category;
 
@@ -51,8 +53,8 @@ public class Article {
 
 	private Double difficulty;
 
-	private LocalDateTime createdAt;
-	private LocalDateTime updatedAt;
+	private Instant createdAt;
+	private Instant updatedAt;
 
 	public void validateSentenceExists(Integer sentenceId) {
 		boolean sentenceExists = this.sentences.stream()
@@ -71,5 +73,12 @@ public class Article {
 		return this.rawContent.lines()
 			.limit(lineCount)
 			.collect(Collectors.joining("\n"));
+	}
+
+	public String getFormatPublishedAt() {
+		DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
+		return getPublishedAt()
+			.atZone(ZoneId.of("Asia/Seoul"))
+			.format(formatter);
 	}
 }

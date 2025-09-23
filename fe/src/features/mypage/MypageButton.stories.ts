@@ -23,13 +23,13 @@ type Story = StoryObj<typeof meta>;
 
 export const Favorite: Story = {
   args: {
-    type: "favorite"
+    type: "likes"
   },
 };
 
 export const Vocab: Story = {
   args: {
-    type: "vocab"
+    type: "vocabulary"
   },
 };
 

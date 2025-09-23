@@ -51,7 +51,7 @@ class EvaluationService:
             )
 
         prompt = self._create_prompt(submissions)
-        # print(prompt)
+
         evaluate_response = await self.evaluator_model.llm_evaluate(prompt)
 
         analysis_data: list[Analysis] = evaluate_response

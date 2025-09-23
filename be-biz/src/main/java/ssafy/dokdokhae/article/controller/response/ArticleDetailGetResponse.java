@@ -1,6 +1,5 @@
 package ssafy.dokdokhae.article.controller.response;
 
-import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Set;
 
@@ -12,7 +11,6 @@ public record ArticleDetailGetResponse(
 	String newsId,
 	String title,
 	String url,
-	LocalDateTime publishedAt,
 	String category,
 	String status,
 	String rawContent,
@@ -32,7 +30,6 @@ public record ArticleDetailGetResponse(
 			article.getNewsId(),
 			article.getTitle(),
 			article.getUrl(),
-			article.getPublishedAt(),
 			article.getCategory(),
 			article.getStatus(),
 			article.getRawContent(),
