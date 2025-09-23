@@ -1,4 +1,6 @@
 from typing import Any, Dict, List, Optional, Tuple, Set
+from sqlalchemy import text
+from app.db.mysql import engine
 from motor.motor_asyncio import AsyncIOMotorDatabase
 from datetime import datetime, timezone, timedelta
 from bson import ObjectId
@@ -189,7 +191,7 @@ class RecommendRepository:
                 "view_7d": 1,
                 "like_7d": 1,
                 "grade_7d": 1,
-                "thumbnail": 1,
+                "url_to_image": 1,
                 "url": 1,
                 "sentences": 1,
             }
@@ -199,6 +201,51 @@ class RecommendRepository:
         async for doc in cursor:
             metadata[doc["_id"]] = doc
         return metadata
+
+    async def get_liked_article_ids(self, member_id: int, article_ids: List[str]) -> Set[str]:
+        """ARTICLE_LIKE 테이블에서 사용자가 좋아요한 기사 ID 집합을 조회한다.
+
+        Args:
+            member_id: 사용자 ID
+            article_ids: 확인할 기사 ID 문자열 목록 (Mongo _id 문자열)
+        Returns:
+            Set[str]: 좋아요한 article_id 문자열 집합
+        """
+        if not article_ids:
+            return set()
+        ids_tuple = tuple(set(article_ids))
+        placeholders = ",".join([":id_" + str(i) for i in range(len(ids_tuple))])
+        sql = text(
+            f"""
+            SELECT article_id
+            FROM article_like
+            WHERE member_id = :member_id
+              AND article_id IN ({placeholders})
+            """
+        )
+        params: Dict[str, Any] = {"member_id": member_id}
+        for i, aid in enumerate(ids_tuple):
+            params[f"id_{i}"] = aid
+        liked: Set[str] = set()
+        with engine.connect() as conn:
+            result = conn.execute(sql, params)
+            for row in result:
+                liked.add(str(row[0]))
+        return liked
+
+    async def get_read_article_ids(self, member_id: int, article_ids: List[ObjectId]) -> Set[ObjectId]:
+        """evaluate 컬렉션에서 사용자가 채점(=읽음)한 기사 ID 집합을 조회한다."""
+        if not article_ids:
+            return set()
+        cursor = self.db["evaluate"].find(
+            {"member_id": member_id, "article_id": {"$in": article_ids}}, {"_id": 0, "article_id": 1}
+        )
+        read_ids: Set[ObjectId] = set()
+        async for doc in cursor:
+            aid = doc.get("article_id")
+            if aid is not None:
+                read_ids.add(aid)
+        return read_ids
 
     async def aggregate_recent_event_counts(self, days: int = 7) -> Dict[ObjectId, Dict[str, int]]:
         """최근 N일 간 기사별 OPEN/LIKE/GRADE 이벤트 건수를 집계한다.
