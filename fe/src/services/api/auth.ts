@@ -8,7 +8,8 @@ export const startSocialLogin = (provider: string) => {
     window.location.replace('/');
     return;
   }
-  const authorizationUrl = `${apiClient.defaults.baseURL}/oauth2/authorization/${provider}`;
+  const frontendRedirectUrl = `${window.location.origin}/social/callback`;
+  const authorizationUrl = `${apiClient.defaults.baseURL}/oauth2/authorization/${provider}?redirectUrl=${frontendRedirectUrl}`;
   window.location.href = authorizationUrl;
 };
 
