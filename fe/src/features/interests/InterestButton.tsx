@@ -15,12 +15,26 @@ export interface InterestButtonProps {
   /** 관심사 설명 */
   description: string;
   /** 관심사 카테고리 */
-  category: 'politics' | 'business' | 'science-tech' | 'culture' | 'sports' | 'lifestyle' | 'society' | 'opinion';
+  category: 'News & Politics' | 'Business & Economy' | 'Science & Technology' | 'Culture & Arts' | 'Sports' | 'Lifestyle & Health' | 'Society' | 'Opinion';
   /** 선택된 상태 */
   selected?: boolean;
   /** 클릭 핸들러 */
   onClick?: () => void;
 }
+
+/*
+
+'News & Politics',
+        'Business & Economy',
+        'Science & Technology',
+        'Culture & Arts',
+        'Sports',
+        'Lifestyle & Health',
+        'Society',
+        'Opinion',
+
+*/
+
 
 /** 관심사 선택 버튼 컴포넌트 */
 export const InterestButton: React.FC<InterestButtonProps> = ({
@@ -32,21 +46,21 @@ export const InterestButton: React.FC<InterestButtonProps> = ({
 }) => {
   const getIcon = () => {
     switch (category) {
-      case 'politics':
+      case 'News & Politics':
         return <PoliticsIcon />;
-      case 'business':
+      case 'Business & Economy':
         return <BusinessIcon />;
-      case 'science-tech':
+      case 'Science & Technology':
         return <ScienceIcon />;
-      case 'culture':
+      case 'Culture & Arts':
         return <EntertainmentIcon />;
-      case 'sports':
+      case 'Sports':
         return <SportsIcon />;
-      case 'lifestyle':
+      case 'Lifestyle & Health':
         return <LifestyleIcon />;
-      case 'society':
+      case 'Society':
         return <SocietyIcon />;
-      case 'opinion':
+      case 'Opinion':
         return <OpinionIcon />;
       default:
         return <BusinessIcon />;

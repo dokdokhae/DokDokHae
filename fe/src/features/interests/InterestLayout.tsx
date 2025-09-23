@@ -6,7 +6,7 @@ export interface InterestData {
   id: string;
   title: string;
   description: string;
-  category: 'politics' | 'business' | 'science-tech' | 'culture' | 'sports' | 'lifestyle' | 'society' | 'opinion';
+  category: 'News & Politics' | 'Business & Economy' | 'Science & Technology' | 'Culture & Arts' | 'Sports' | 'Lifestyle & Health' | 'Society' | 'Opinion';
 }
 
 const interestData: InterestData[] = [
@@ -14,49 +14,49 @@ const interestData: InterestData[] = [
     id: 'politics',
     title: '정치',
     description: '정치 / 정책 / 선거',
-    category: 'politics'
+    category: 'News & Politics'
   },
   {
     id: 'business',
     title: '경제',
     description: '금융 / 기업 / 주식',
-    category: 'business'
+    category: 'Business & Economy'  
   },
   {
     id: 'science-tech',
     title: '과학 & 기술',
     description: 'IT / AI / 우주과학',
-    category: 'science-tech'
+    category: 'Science & Technology'
   },
   {
     id: 'culture',
     title: '문화',
     description: '드라마 / 음악 / 영화',
-    category: 'culture'
+    category: 'Culture & Arts'
   },
   {
     id: 'sports',
     title: '스포츠',
     description: '축구 / 야구 / 육상',
-    category: 'sports'
+    category: 'Sports'
   },
   {
     id: 'lifestyle',
     title: '라이프스타일',
     description: '패션 / 여행 / 음식',
-    category: 'lifestyle'
+    category: 'Lifestyle & Health'
   },
   {
     id: 'society',
     title: '사회',
     description: '교육 / 환경 / 복지',
-    category: 'society'
+    category: 'Society'
   },
   {
     id: 'opinion',
     title: '의견',
     description: '칼럼 / 사설 / 분석',
-    category: 'opinion'
+    category: 'Opinion'
   }
 ];
 

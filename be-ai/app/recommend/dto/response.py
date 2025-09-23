@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import datetime, date
 from typing import List, Optional
 from pydantic import BaseModel, Field
 
@@ -9,7 +9,7 @@ class FeedArticle(BaseModel):
     title: str
     content: str = ""
     category: str
-    published_at: datetime = Field(alias="publishedAt")
+    published_at: date = Field(alias="publishedAt")
     url: Optional[str] = None
     thumbnail: Optional[str] = None
     exp: int = 1

@@ -1,6 +1,5 @@
 package ssafy.gateway.config;
 
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.cloud.gateway.route.RouteLocator;
 import org.springframework.cloud.gateway.route.builder.RouteLocatorBuilder;
 import org.springframework.context.annotation.Bean;
@@ -8,9 +7,6 @@ import org.springframework.context.annotation.Configuration;
 
 @Configuration
 public class FilterConfig {
-
-  @Value("${server.host}")
-  private String SERVER_HOST;
 
   @Bean
   public RouteLocator gatewayRoutes(RouteLocatorBuilder builder) {
