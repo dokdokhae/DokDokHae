@@ -14,5 +14,7 @@ public interface WordBookmarkRepository extends JpaRepository<WordBookmark, Long
 	List<WordBookmark> findByMemberIdOrderByModifiedAt(Long memberId);
 
 	List<WordBookmark> findAllByMemberIdAndStatusOrderByModifiedAt(Long memberId, WordStatus status);
+
+	boolean existsByMemberIdAndWord(Long memberId, String word);
 }
 

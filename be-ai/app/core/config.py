@@ -10,7 +10,6 @@ class Settings(BaseSettings):
     MYSQL_URL: str
 
     GUARDIAN_KEY: str
-    JWT_SECRET: str
 
     REDIS_HOST: str
     REDIS_PORT: int
@@ -18,6 +17,18 @@ class Settings(BaseSettings):
 
     NAVER_CLIENT_ID: str
     NAVER_CLIENT_SECRET: str
+
+    RECOMMEND_LEVEL_MARGIN: float = 10.0
+    RECOMMEND_DEFAULT_CATEGORIES: list[str] = [
+        'News & Politics',
+        'Business & Economy',
+        'Science & Technology',
+        'Culture & Arts',
+        'Sports',
+        'Lifestyle & Health',
+        'Society',
+        'Opinion',
+    ]
 
     model_config = SettingsConfigDict(
         env_file=f".env.{os.getenv('ENV', 'dev')}",

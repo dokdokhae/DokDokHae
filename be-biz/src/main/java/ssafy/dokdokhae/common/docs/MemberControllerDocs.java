@@ -4,6 +4,7 @@ import java.util.Map;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import ssafy.dokdokhae.article.controller.request.WordBookmarkDeleteRequest;
 import ssafy.dokdokhae.article.domain.WordStatus;
 import ssafy.dokdokhae.common.response.ApiSuccessResponse;
 import ssafy.dokdokhae.member.controller.request.WordStatusUpdateRequest;
@@ -31,4 +32,7 @@ public interface MemberControllerDocs {
 
 	@Operation(summary = "단어 학습 상태 변경", description = "단어장에서 특정 단어의 학습 상태(STUDYING, COMPLETED)를 변경합니다.")
 	ApiSuccessResponse<Void> changeBookmarkWord(Member member, WordStatusUpdateRequest request);
+
+	@Operation(summary = "단어 즐겨찾기 취소", description = "사용자가 눌렀던 단어 즐겨찾기를 취소합니다.")
+	ApiSuccessResponse<Void> unbookmarkWord(Member member, WordBookmarkDeleteRequest request);
 }

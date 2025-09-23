@@ -3,6 +3,7 @@ package ssafy.dokdokhae.article.repository;
 import static ssafy.dokdokhae.common.exception.BizErrorCode.*;
 
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -69,5 +70,13 @@ public class WordBookmarkAdapter {
 		if (wordBookmark.getLocations().isEmpty()) {
 			wordBookmarkRepository.delete(wordBookmark);
 		}
+	}
+
+	public boolean isBookmarkWord(Member member, String word, Article article, Integer sentenceId) {
+		Optional<WordBookmark> wordOpt = wordBookmarkRepository.findByMemberIdAndWord(member.getId(), word);
+		if(wordOpt.isEmpty()) return false;
+
+		WordBookmark wordBookmark = wordOpt.get();
+		return bookmarkLocationRepository.existsByWordBookmarkAndArticleIdAndSentenceId(wordBookmark, article.getId(), sentenceId);
 	}
 }

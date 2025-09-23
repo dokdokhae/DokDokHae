@@ -1,15 +1,18 @@
 package ssafy.dokdokhae.word.domain.service;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
-import lombok.RequiredArgsConstructor;
+
 import org.springframework.data.redis.core.ListOperations;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
+
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
+
+import lombok.RequiredArgsConstructor;
 import ssafy.dokdokhae.common.exception.BizErrorCode;
 import ssafy.dokdokhae.common.exception.BizException;
 import ssafy.dokdokhae.word.domain.service.response.WordCacheResponse;
@@ -18,7 +21,6 @@ import ssafy.dokdokhae.word.domain.service.response.WordResponse;
 @Service
 @RequiredArgsConstructor
 public class WordCacheService {
-
   private final ObjectMapper objectMapper;
   private final RedisTemplate<String, Object> redisTemplate;
   private static final String WORD_CACHE_PREFIX = "word:";
