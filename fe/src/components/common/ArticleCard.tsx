@@ -2,10 +2,12 @@ import "./articleCard.css";
 import FavoriteFilled from "../../assets/icons/favorite_24dp_1F1F1F_FILL1_wght400_GRAD0_opsz24.svg?react";
 import { useState } from "react";
 import { likeArticle, unlikeArticle } from "../../services/api/article";
+import { useNavigate } from "react-router-dom";
+
 
 export interface ArticleProps {
   /** 고유 ID */
-  articleId: number;
+  articleId: string | number;
   /** 기사의 제목 */
   title: string;
   /** 요약 */
@@ -14,8 +16,6 @@ export interface ArticleProps {
   category: "News & Politics" | "Business & Economy" | "Science & Technology" | "Culture & Arts" | "Sports" | "Lifestyle & Health" | "Society" | "Opinion";
   /** 발행일 */
   publishedAt: string;
-  // /** 신문사 */
-  // author: string;
   /** 원문 url */
   url?: string;
   /** 대표 이미지 */
@@ -25,7 +25,7 @@ export interface ArticleProps {
   /** 좋아요 여부 */
   articleLike: boolean;
   /** 읽었는지 여부 */
-  isRead?: boolean;
+  isRead: boolean;
 };
 
 
@@ -40,11 +40,17 @@ export const ArticleCard = ({
   articleLike,
   isRead
 }: ArticleProps) => {
+  const navigate = useNavigate();
 
   const handleNavigate = () => {
     // 카드 클릭 시 상세 페이지로 이동하는 로직 구현
     console.log(`Navigate to article ${articleId} ${isRead ? '(읽음)' : ''}`);
-  }
+    if (isRead) {
+      navigate(`/report/${articleId}`);
+    } else {
+      navigate(`/translate/${articleId}`);
+    };
+  };
 
   const [like, setLike] = useState(articleLike);
 
@@ -53,7 +59,8 @@ export const ArticleCard = ({
   //   e.stopPropagation(); // 이미지로 이벤트 전파 차단
   //   setLike((prev) => !prev);
 
-  const handleLike = async () => {
+  const handleLike = async (e: React.MouseEvent<HTMLButtonElement>) => {
+    e.stopPropagation();
     try {
       setLike((v) => !v);
       if (!like) await likeArticle(articleId.toString());
