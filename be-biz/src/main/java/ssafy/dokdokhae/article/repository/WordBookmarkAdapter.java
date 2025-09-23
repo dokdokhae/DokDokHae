@@ -25,13 +25,16 @@ public class WordBookmarkAdapter {
 	@Transactional
 	public void bookmarkWord(Member member, String word, Article article, Integer sentenceId) {
 		WordBookmark wordBookmark = wordBookmarkRepository.findByMemberIdAndWord(member.getId(), word)
-			.orElseGet(() -> new WordBookmark(member.getId(), word));
+			.orElseGet(() -> {
+				WordBookmark newBookmark = new WordBookmark(member.getId(), word);
+				return wordBookmarkRepository.save(newBookmark);
+			});
+
+		if(bookmarkLocationRepository.existsByWordBookmarkAndArticleIdAndSentenceId(wordBookmark, article.getId(), sentenceId)){
+			throw new BizException(WORD_BOOKMARK_ALREADY_BOOKMARK);
+		}
 
 		wordBookmark.addLocation(new BookmarkLocation(article.getId(), sentenceId));
-
-		if (wordBookmark.getId() == null) {
-			wordBookmarkRepository.save(wordBookmark);
-		}
 	}
 
 	@Transactional
