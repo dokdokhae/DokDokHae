@@ -5,65 +5,60 @@ import { XLCard } from "../features/recommend/XLCard";
 import "./ListStyle.css";
 import ListLoading from "./ListLoading";
 import { apiClient } from "../services/axios";
-
-const dummy : ArticleProps[] = [
-  {
-    articleId: 1,
-    title: "AI breakthroughs in 2025 are reshaping the tech landscape",
-    description: "Discover how AI is transforming industries worldwide.",
-    category: "Science & Technology",
-    publishedAt: "2025-09-01",
-    url: "https://www.bbc.co.uk/news/articles/ai-2025",
-    urlToImage: "https://picsum.photos/400?random=2",
-    exp: 4,
-    articleLike: true,
-    isRead: false,
-  },
-  {
-    articleId: 2,
-    title: "Global markets see unexpected growth in Q3",
-    description: "Stock exchanges are reporting a surprising rebound.",
-    category: "Science & Technology",
-    publishedAt: "2025-08-28",
-    url: "https://www.ft.com/content/markets-growth",
-    urlToImage: null,
-    exp: 4,
-    articleLike: true,
-    isRead: true,
-  },
-];
+import { getRecommendFeed } from "../services/api/article";
 
 
 const RecommendPage = () => {
 
   const [name, setName] = useState<string>("사용자");
   const [articleList, setArticleList] = useState<ArticleProps[]>([]);
+  const [page, setPage] = useState<number>(1);
+  const [hasNext, setHasNext] = useState<boolean>(true);
 
-  
   useEffect(() => {
-    setArticleList(dummy);
+    // console.log("불러오자")
     const fetchData = async () => {
       try {
-        const meRes = await apiClient.get(
-          "/api/biz/v1/me"
-        );
-        // const [meRes, articlesRes] = await Promise.all([
-          // apiClient.get("/api/biz/v1/me"),
-          // apiClient.get("/api/v1/ai/feed"),
-        // ]);
-        if (meRes.data.data) {  
+        const [meRes, articlesRes] = await Promise.all([
+          apiClient.get("/api/biz/v1/me"),
+          getRecommendFeed(page)
+        ]);
+        if (meRes.data.data) {
           setName(meRes.data.data.name);
         }
-        // if (articlesRes.data) {
-        //   setArticleList(articlesRes.data.articles);
-        // }
+        if (articlesRes.data.data) {
+          // console.log(articlesRes.data.data.articles)
+          setArticleList((prev) => [...prev, ...articlesRes.data.data.articles]);
+          setHasNext(articlesRes.data.data.hasNext);
+        }
       } catch (error) {
         console.log("error", error);
       }
     }
-    fetchData();
-  },  [])
 
+    if (hasNext) {
+      fetchData();
+    }
+    console.log(articleList);
+  }, [page]);
+
+
+  // ✅ scrollend 이벤트 감지
+  useEffect(() => {
+    // console.log("끝이다")
+    const handleScrollEnd = () => {
+      if (hasNext) {
+        setPage((prev) => prev + 1);
+      }
+    };
+    document.addEventListener("scrollend", handleScrollEnd);
+
+    return () => {
+      document.removeEventListener("scrollend", handleScrollEnd);
+    };
+  }, [hasNext]);
+
+  console.log(articleList, articleList.length, articleList.slice(1));
   return (
     <Suspense fallback={<ListLoading />}>
 
@@ -77,6 +72,7 @@ const RecommendPage = () => {
         }}
         className="flex-item"
       >
+
         <div
           style={{
             display: 'flex',
@@ -86,25 +82,43 @@ const RecommendPage = () => {
             padding: '50px 0',
             gap: '20px',
           }}
-        >
-          <h2>{name}님이 좋아하실 만한 기사예요</h2>
-          <XLCard {...articleList[0]} />
-          <hr style={{ width: "100%", border: "none", borderTop: "1px solid #e4e4e4", margin: "24px 0" }} />
-          <div
-            style={{
-              display: 'flex',
-              gap: "40px",
-              flexWrap: "wrap",
-            }}
           >
-            {articleList.slice(1).map((article) => (
-              <ArticleCard key={article.articleId} {...article} />
-            ))}
-          </div>
+          <h2>{name}님이 좋아하실 만한 기사예요</h2>
+          {articleList && articleList.length > 0 ? (
+            <>
+              <XLCard {...articleList[0]} />
+              {articleList.length > 1 && (
+                <>
+                  <hr
+                    style={{
+                      width: "100%",
+                      border: "none",
+                      borderTop: "1px solid #e4e4e4",
+                      margin: "24px 0",
+                    }}
+                  />
+                  <div
+                    style={{
+                      display: "flex",
+                      gap: "40px",
+                      flexWrap: "wrap",
+                    }}
+                  >
+                    {articleList.slice(1).map((article) => (
+                      <ArticleCard key={article.articleId} {...article} />
+                    ))}
+                  </div>
+                </>
+              )}
+            </>
+          ) : (
+            <p>기사를 불러오는 중 오류가 발생했습니다.</p>
+          )}
         </div>
       </div>
     </Suspense>
   )
 }
+
 
 export default RecommendPage;

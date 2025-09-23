@@ -1,3 +1,4 @@
+import axios from "axios";
 import { apiClient } from "../axios";
 
 // Inline types
@@ -82,10 +83,27 @@ export const unbookmarkSentence = async (articleId: string, sentenceId: number) 
 };
 
 
-// GET /api/biz/v1/articles/{articleId}
+// GET /api/biz/v1/articles/search?keyword={검색어}
 export const getSearchResult = async (keyword: string) => {
   const { data } = await apiClient.get(
     `/api/biz/v1/articles/search?keyword=${encodeURIComponent(keyword)}`
   );
   return data.data;
 };
+
+
+// GET /api/ai/v1/feed?page={page}
+export const getRecommendFeed = async (page: number) => {
+  const response = await axios({
+    method: "get",
+    url: `http://localhost:8000/api/ai/v1/feed?page=${page}`,
+    withCredentials: true,
+    headers: {
+      "Authorization": localStorage.getItem("accessToken"),
+      "Content-Type": "application/json",
+      "X-User-Id": 1
+    }
+  });
+  
+  return response;
+}

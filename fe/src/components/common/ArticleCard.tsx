@@ -54,11 +54,6 @@ export const ArticleCard = ({
 
   const [like, setLike] = useState(articleLike);
 
-  // const handleToggleLike = async (e: React.MouseEvent<HTMLButtonElement>) => {
-
-  //   e.stopPropagation(); // 이미지로 이벤트 전파 차단
-  //   setLike((prev) => !prev);
-
   const handleLike = async (e: React.MouseEvent<HTMLButtonElement>) => {
     e.stopPropagation();
     try {
