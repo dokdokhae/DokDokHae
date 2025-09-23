@@ -133,3 +133,22 @@ export const evaluateArticle = async (articleId: string, body: EvaluateRequest) 
   
   return response;
 }
+
+export interface AiEventRequest {
+  articleId: string;
+  type: 'READ_COMPLETE';
+  timestamp: string;
+}
+
+export const postReadCompleteEvent = async (articleId: string) => {
+  const body: AiEventRequest = {
+    articleId,
+    type: 'READ_COMPLETE',
+    timestamp: new Date().toISOString(),
+  };
+  const { data } = await apiClient.post<ApiSuccessResponse<void>>(
+    `/api/v1/ai/events`,
+    body
+  );
+  return data.status;
+};
