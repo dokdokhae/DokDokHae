@@ -2,9 +2,11 @@ package ssafy.dokdokhae.member.service;
 
 import java.util.ArrayList;
 import java.util.List;
-import lombok.RequiredArgsConstructor;
+
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import lombok.RequiredArgsConstructor;
 import ssafy.dokdokhae.article.domain.BookmarkLocation;
 import ssafy.dokdokhae.article.domain.Sentence;
 import ssafy.dokdokhae.article.domain.WordBookmark;
@@ -42,7 +44,8 @@ public class MemberService {
     for (WordBookmark bookmark : bookmarks) {
       List<BookmarkLocation> locations = bookmark.getLocations();
       List<ExampleSentenceResponse> examples = new ArrayList<>();
-      WordCacheResponse wordMeaningsAndPos = wordCacheService.getMeaningsAndPos(bookmark.getWord());
+      List<WordCacheResponse> wordMeaningsAndPos = wordCacheService.getMeaningsAndPos(bookmark.getWord());
+
       for (BookmarkLocation location : locations) {
         Sentence sentence = articleAdapter.findById(location.getArticleId()).getSentences()
             .get(location.getSentenceId());
@@ -50,8 +53,7 @@ public class MemberService {
             new ExampleSentenceResponse(location.getArticleId(), sentence.getText(), sentence.getTranslation()));
       }
       bookmarkWordGetResponses.add(
-          new BookmarkWordGetResponse(bookmark.getWord(), wordMeaningsAndPos.meanings(), wordMeaningsAndPos.pos(),
-              bookmark.getStatus(), true, examples));
+          new BookmarkWordGetResponse(bookmark.getWord(), wordMeaningsAndPos, bookmark.getStatus(), true, examples));
     }
 
     return bookmarkWordGetResponses;

@@ -18,6 +18,8 @@ class Settings(BaseSettings):
     NAVER_CLIENT_ID: str
     NAVER_CLIENT_SECRET: str
 
+    GEMINI_API_KEY: str
+    
     RECOMMEND_LEVEL_MARGIN: float = 10.0
     RECOMMEND_DEFAULT_CATEGORIES: list[str] = [
         'News & Politics',
