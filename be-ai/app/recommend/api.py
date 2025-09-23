@@ -3,7 +3,7 @@ from fastapi import APIRouter, Depends, status, Query
 from app.core.security import get_current_member_id
 from app.db.redis import write_event_to_stream
 from app.common.utils import success
-from app.recommend.dto.request import EventCreateRequest
+from app.recommend.dto.request import EventCreateRequest, LevelTestSaveRequest
 from app.recommend.dto.response import FeedResponse, DebugFeedResponse
 from app.recommend.dependencies import get_recommend_service
 from app.recommend.service import RecommendService
@@ -53,5 +53,15 @@ async def get_feed_debug(
     feed_response = await service.get_feed_debug(member_id=member_id, page=page, size=size)
     
     return success(feed_response.model_dump(by_alias=True))
+
+
+@router.post("/level-test", status_code=status.HTTP_201_CREATED)
+async def save_level_test(
+    body: LevelTestSaveRequest,
+    member_id: int = Depends(get_current_member_id),
+    service: RecommendService = Depends(get_recommend_service),
+):
+    await service.save_level_test_result(member_id, score=body.score, categories=body.categories)
+    return success({}, status_code=status.HTTP_201_CREATED)
 
 
