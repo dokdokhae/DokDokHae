@@ -16,7 +16,6 @@ const RecommendPage = () => {
   const [hasNext, setHasNext] = useState<boolean>(true);
 
   useEffect(() => {
-    // console.log("불러오자")
     const fetchData = async () => {
       try {
         const [meRes, articlesRes] = await Promise.all([
@@ -27,7 +26,6 @@ const RecommendPage = () => {
           setName(meRes.data.data.name);
         }
         if (articlesRes.data.data) {
-          // console.log(articlesRes.data.data.articles)
           setArticleList((prev) => [...prev, ...articlesRes.data.data.articles]);
           setHasNext(articlesRes.data.data.hasNext);
         }
@@ -45,7 +43,6 @@ const RecommendPage = () => {
 
   // ✅ scrollend 이벤트 감지
   useEffect(() => {
-    // console.log("끝이다")
     const handleScrollEnd = () => {
       if (hasNext) {
         setPage((prev) => prev + 1);
@@ -82,7 +79,7 @@ const RecommendPage = () => {
             padding: '50px 0',
             gap: '20px',
           }}
-          >
+        >
           <h2>{name}님이 좋아하실 만한 기사예요</h2>
           {articleList && articleList.length > 0 ? (
             <>
