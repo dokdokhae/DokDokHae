@@ -34,7 +34,7 @@ public class UserEventPublisher {
                     "timestamp", ISO.format(timestamp.atOffset(ZoneOffset.UTC))
                 )
             );
-            log.info("publishUserEvent: {}", record);
+            
             RecordId id = stringRedisTemplate.opsForStream().add(record);
             log.debug("[UserEventPublisher] xadd stream={}, id={}", STREAM_KEY, id);
         } catch (Exception e) {
