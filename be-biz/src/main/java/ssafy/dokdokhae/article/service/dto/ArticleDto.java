@@ -1,7 +1,5 @@
 package ssafy.dokdokhae.article.service.dto;
 
-import java.time.LocalDate;
-
 import ssafy.dokdokhae.article.domain.Article;
 
 public record ArticleDto(
@@ -9,9 +7,9 @@ public record ArticleDto(
 	String title,
 	String content,
 	String category,
-	LocalDate publishedAt,
+	String publishedAt,
 	String url,
-	String urlToImage,
+	String urlToImage, 
 	Double exp,
 	boolean articleLike,
 	boolean articleRead
@@ -22,7 +20,7 @@ public record ArticleDto(
 			article.getTitle(),
 			article.getSummary(2),
 			article.getCategory(),
-			article.getPublishedAt().toLocalDate(),
+			article.getFormatPublishedAt(),
 			article.getUrl(),
 			article.getThumbnail(),
 			article.getDifficulty(),
