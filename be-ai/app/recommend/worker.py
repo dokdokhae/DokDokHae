@@ -6,12 +6,7 @@ from bson import ObjectId
 from app.db.redis import redis_client, EVENT_STREAM_KEY, EVENT_GROUP, EVENT_CONSUMER, ensure_stream_group
 from app.db.mongo import get_mongo
 from app.recommend.repository import RecommendRepository
-from app.recommend.service import (
-    get_or_create_member_profile,
-    update_or_create_member_profile,
-    update_user_vec,
-    update_user_level_score,
-)
+from app.recommend.service import RecommendService
 from app.recommend.schema import Event
 from app.core.logging import logger
 
@@ -71,9 +66,12 @@ async def process_message(repo: RecommendRepository, stream_id: str, data: Dict[
         
         logger.info(f"기사 벡터 조회 성공 - article_id: {article_id}")
         
+        # RecommendService 인스턴스 생성
+        service = RecommendService(repo)
+        
         # 사용자 프로필 조회 (없으면 생성)
         logger.info(f"사용자 프로필 조회/생성 - member_id: {member_id}")
-        profile = await get_or_create_member_profile(repo, member_id)
+        profile = await service.get_or_create_member_profile(member_id)
         logger.info(f"사용자 프로필 조회 완료 - read_count: {profile.read_count}")
         
         # 이벤트 가중치 조회
@@ -82,7 +80,7 @@ async def process_message(repo: RecommendRepository, stream_id: str, data: Dict[
         
         # 사용자 벡터 업데이트
         logger.info("사용자 벡터 계산 시작")
-        new_vec, new_count = update_user_vec(
+        new_vec, new_count = service.update_user_vec(
             profile.user_vec, 
             profile.read_count, 
             article_vec, weight
@@ -95,7 +93,7 @@ async def process_message(repo: RecommendRepository, stream_id: str, data: Dict[
             "read_count": new_count,
         }
         logger.info("사용자 프로필 업데이트 시작")
-        await update_or_create_member_profile(repo, member_id, updates)
+        await service.update_or_create_member_profile(member_id, updates)
         logger.info("사용자 프로필 업데이트 완료")
 
         # 3) GRADE 이벤트 레벨 점수 업데이트
@@ -104,14 +102,14 @@ async def process_message(repo: RecommendRepository, stream_id: str, data: Dict[
             evaluate_record = await repo.find_article_evaluate(member_id, article_id)
             if evaluate_record:
                 # 레벨 점수 업데이트
-                new_score, new_count = update_user_level_score(
+                new_score, new_count = service.update_user_level_score(
                     profile.level_score, profile.level_count, evaluate_record.score
                 )
                 level_updates = {
                     "level_score": new_score,
                     "level_count": new_count,
                 }
-                await update_or_create_member_profile(repo, member_id, level_updates)
+                await service.update_or_create_member_profile(member_id, level_updates)
 
         # 모든 처리가 성공하면 ACK
         logger.info(f"메시지 처리 완료 - stream_id: {stream_id}")
