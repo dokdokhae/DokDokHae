@@ -15,6 +15,7 @@ import ReportPage from './pages/ReportPage';
 import LandingPage from './pages/LandingPage';
 import ProtectRoute from './services/auth/ProtectRouter';
 import ReverseProtectRoute from "./services/auth/ReverseProtectRouter";
+import { VocabularyPage } from "./pages/VocabularyPage";
 
 
 const LayoutWithHeader = () => {
@@ -38,18 +39,19 @@ const router = createBrowserRouter([
     element: <LayoutWithHeader />,
     children: [
       { path: "/", element: <ProtectRoute><RecommendPage /></ProtectRoute> },
-      { path: "/like-articles", element: <ProtectRoute><LikeListPage /></ProtectRoute> },
+      { path: "/likes", element: <ProtectRoute><LikeListPage /></ProtectRoute> },
       { path: "/history", element: <ProtectRoute><HistoryPage /></ProtectRoute> },
       { path: "/search", element: <ProtectRoute><SearchPage /></ProtectRoute> },
       { path: "/mypage", element: <ProtectRoute><MyPage /></ProtectRoute> },
       { path: "/translate/:articleId", element: <ProtectRoute><TranslatePage /></ProtectRoute> },
-      { path: '/report/:articleId', element: <ProtectRoute><ReportPage /></ProtectRoute> },
+      { path: "/report/:articleId", element: <ProtectRoute><ReportPage /></ProtectRoute> },
+      { path: "/vocabulary", element: <ProtectRoute><VocabularyPage /></ProtectRoute> },
     ],
   },
-  { path: '/social/callback', element: <ReverseProtectRoute><SocialCallbackPage /></ReverseProtectRoute> },
-  { path: '/interest', element: <ReverseProtectRoute><InterestPage /></ReverseProtectRoute> },
-  { path: '/level-test', element: <ReverseProtectRoute><LevelTestPage onExit={() => (window.location.href = '/')} /></ReverseProtectRoute> },
-  { path: '/landing', element: <ReverseProtectRoute><LandingPage /></ReverseProtectRoute> },
+  { path: "/social/callback", element: <ReverseProtectRoute><SocialCallbackPage /></ReverseProtectRoute> },
+  { path: "/interest", element: <ReverseProtectRoute><InterestPage /></ReverseProtectRoute> },
+  { path: "/level-test", element: <ReverseProtectRoute><LevelTestPage onExit={() => (window.location.href = '/')} /></ReverseProtectRoute> },
+  { path: "/landing", element: <ReverseProtectRoute><LandingPage /></ReverseProtectRoute> },
   { path: "*", element: <NotFoundPage /> },
 
 ]);
