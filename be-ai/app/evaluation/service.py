@@ -2,6 +2,7 @@ from app.core.logging import logger
 from app.models.evaluation_model import LLMEvaluator
 from app.evaluation.repository import create_evaluation, get_article_by_id
 from app.db.redis import write_event_to_stream
+from app.evaluation.schema import Submission, LLMRequest
 from motor.motor_asyncio import AsyncIOMotorDatabase
 import json
 
@@ -21,35 +22,35 @@ class EvaluationService:
     #         obj_id = article_id
     #     return await self.db.get_collection("articles").find_one({"_id": obj_id})
 
-    async def score_translation(self, article_id, submissions, member_id):
+    async def score_translation(self, article_id, submissions: list[Submission], member_id):
 
         article = await get_article_by_id(self.db, article_id)
         if not article:
             logger.error(f"{article_id}에 해당하는 기사가 없습니다.")
             raise ValueError()
-
+        
+        llm_request : list[LLMRequest] = []
         original_sentences = {
             sentence.get("sentence_id"): sentence
             for sentence in article.get("sentences", [])
         }
         for submission in submissions:
-            sentence_id = submission.get("sentence_id")
+            sentence_id = submission.sentence_id
 
             original_sentence_data = original_sentences.get(sentence_id)
             if not original_sentence_data:
                 logger.error(f"{sentence_id}에 해당하는 문장이 없습니다.")
                 continue
+            
+            llm_request.append(
+                LLMRequest(
+                    sentence_id=sentence_id,
+                    original_sentence=original_sentence_data.get("text", ""),
+                    original_translation=original_sentence_data.get("translation", ""),
+                    user_translation=submission.user_translation
+                ))
 
-            submission.update(
-                {
-                    "original_sentence": original_sentence_data.get("text", ""),
-                    "original_translation": original_sentence_data.get(
-                        "translation", ""
-                    ),
-                }
-            )
-
-        prompt = self._create_prompt(submissions)
+        prompt = self._create_prompt(llm_request)
 
         evaluate_response = await self.evaluator_model.llm_evaluate(prompt)
 

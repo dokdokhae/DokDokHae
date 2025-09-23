@@ -15,6 +15,15 @@ class Submission(BaseModel):
         alias_generator = to_camel
         populate_by_name = True
 
+class EvaluateRequestDto(BaseModel):
+    submissions = list[Submission]
+
+class LLMRequest(BaseModel):
+    sentence_id: int
+    original_sentence: str
+    original_translation: str
+    user_translation: str
+
 class Analysis(BaseModel):
     sentence_id: int
     user_translation: str
@@ -22,7 +31,7 @@ class Analysis(BaseModel):
     feedback: str
 
 class Evaluation(BaseModel):
-    member_id: str
+    member_id: int
     article_id: str
     score: float
     analysis: list[Analysis]  # typing의 List 보다 내장 list를 권장
