@@ -1,4 +1,5 @@
 import { apiClient } from "../axios";
+import axios from "axios";
 
 interface ApiSuccessResponse<T> {
   status: string;
@@ -57,3 +58,23 @@ export const updateBookMarkWords = async (word: string, wordStatus: string) => {
   );
   return data.data as unknown;
 };
+
+export const SignUp = async (score: number, categories: string[]) => {
+  const response = await axios({
+    method: "post",
+    url: `http://localhost:8000/api/v1/ai/level-test`,
+    withCredentials: true,
+    timeout: 10000,
+    headers: {
+      "Authorization": localStorage.getItem("accessToken"),
+      "Content-Type": "application/json",
+      "X-User-Id": 1,
+    },
+    data: {
+      score: score,
+      categories: categories,
+    }
+  });
+  
+  return response;
+}

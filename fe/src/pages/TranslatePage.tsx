@@ -4,7 +4,7 @@ import { TranslationCard, type GrammarAnalysis } from '../features/translate/Tra
 import type { NewsToken } from '../features/translate/news';
 import { NewsButton } from '../features/translate/NewsButton';
 import { Button } from '../components/common/Button';
-import { getArticleDetail, likeArticle, unlikeArticle, bookmarkSentence, unbookmarkSentence, type ArticleDetailGetResponse, type TokenDto } from '../services/api/article';
+import { getArticleDetail, likeArticle, unlikeArticle, bookmarkSentence, unbookmarkSentence, type ArticleDetailGetResponse, type TokenDto, evaluateArticle } from '../services/api/article';
 import { useParams } from 'react-router-dom';
 
 export const TranslatePage: React.FC = () => {
@@ -156,6 +156,7 @@ export const TranslatePage: React.FC = () => {
   const leftSentences = article.sentences.slice(1).map((s) => ({
     sentenceNumber: s.sentenceId,
     originalText: s.text,
+    paragraphEnd: s.paragraphEnd,
   }));
 
   return (
@@ -237,7 +238,14 @@ export const TranslatePage: React.FC = () => {
           <div style={{ margin: '12px 0px', display: 'flex', justifyContent: 'center' }} >
             <Button 
               label="채점하기" 
-              onClick={() => {}} 
+              onClick={() => {
+                evaluateArticle(article.id, {
+                  submissions: Object.entries(translations).map(([sentenceId, translation]) => ({
+                    sentenceId: parseInt(sentenceId),
+                    userTranslation: translation,
+                  }))
+                });
+              }} 
               nonactive={!isAllTranslated}
             />
           </div>

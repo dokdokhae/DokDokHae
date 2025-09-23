@@ -107,3 +107,29 @@ export const getRecommendFeed = async (page: number) => {
   
   return response;
 }
+
+export interface Submission {
+  sentenceId: number;
+  userTranslation: string;
+}
+
+export interface EvaluateRequest {
+  submissions: Submission[];
+}
+
+export const evaluateArticle = async (articleId: string, body: EvaluateRequest) => {
+  const response = await axios({
+    method: "post",
+    url: `http://localhost:8000/api/ai/v1/articles/${articleId}/evaluate`,
+    withCredentials: true,
+
+    headers: {
+      "Authorization": localStorage.getItem("accessToken"),
+      "Content-Type": "application/json",
+      "X-User-Id": 1,
+    },
+    data: body
+  });
+  
+  return response;
+}

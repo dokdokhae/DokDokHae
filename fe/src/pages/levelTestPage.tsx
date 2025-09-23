@@ -1,5 +1,6 @@
 // src/pages/LevelTestPage.tsx
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useState, useEffect } from 'react';
+import { getTestInit } from '../services/api/me';
 
 import { Button } from '../components/common/Button';
 import { ProgressBar } from '../components/common/ProgressBar';
@@ -7,12 +8,23 @@ import { ProblemCard } from '../features/problem/ProblemCard';
 import Confetti from '../components/common/Confetti';
 
 import { useQuiz } from '../hooks/useLevelTest';
-import { initTest } from '../services/api/me';
+import { initTest, SignUp } from '../services/api/me';
 import { problem } from '../features/problem/problem';
 
 import ClockIcon from '../assets/icons/clock.svg?react';
 import BrainIcon from '../assets/icons/brain.svg?react';
 import NewspaperIcon from '../assets/icons/newspaper.svg?react';
+
+useEffect(() => {
+    const fetchData = async () => {
+      const testInit = await getTestInit();
+      if (testInit) {
+        alert('이미 회원가입을 완료하셨습니다.');
+        window.location.href = '/';
+      }
+    };
+    fetchData();
+  }, []);
 
 // 페이지 단계
 type Step = 'intro' | 'test' | 'done';
@@ -46,11 +58,32 @@ const LevelTestPage: React.FC<LevelTestPageProps> = ({
   const selected = answers[currentIndex];
   const dontKnowSelected = selected === -2;
 
+  // 총점 계산: 정답인 문제의 score 합산
+  const totalScore = useMemo(() => {
+    return answers.reduce<number>((sum, ans, idx) => {
+      if (ans === problem[idx]?.answerIndex) {
+        return sum + (problem[idx]?.score || 0);
+      }
+      return sum;
+    }, 0);
+  }, [answers]);
+
   // 진행 퍼센트 (프로그레스바)
   const percent = useMemo(() => {
     const total = problem.length;
     return Math.round(((currentIndex + 1) / total) * 100);
   }, [currentIndex]);
+
+  // 선택된 관심사 로드
+  const getSelectedCategories = (): string[] => {
+    try {
+      const raw = localStorage.getItem('selectedCategories');
+      const parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (_) {
+      return [];
+    }
+  };
 
   // 시작 버튼
   const handleStart = () => {
@@ -62,7 +95,10 @@ const LevelTestPage: React.FC<LevelTestPageProps> = ({
   const handleSubmit = async () => {
     submit();
     try {
+      const categories = getSelectedCategories();
+      await SignUp(totalScore, categories);
       await initTest();
+      localStorage.removeItem('selectedCategories');
     } catch (_) {}
     setStep('done');
   };
@@ -78,10 +114,13 @@ const LevelTestPage: React.FC<LevelTestPageProps> = ({
     }
   };
 
-  // 건너뛰기: 완료 페이지로 이동하고 완료 POST 처리
+  // 건너뛰기: 완료 페이지로 이동하고 완료 POST 처리 (점수 0)
   const handleSkip = async () => {
     try {
+      const categories = getSelectedCategories();
+      await SignUp(0, categories);
       await initTest();
+      localStorage.removeItem('selectedCategories');
     } catch (_) {}
     setStep('done');
   };

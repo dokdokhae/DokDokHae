@@ -2,7 +2,7 @@ import React from 'react';
 
 export interface NewsLayoutProps {
     title: string;
-    sentences: { sentenceNumber: number; originalText: string }[];
+    sentences: { sentenceNumber: number; originalText: string; paragraphEnd?: boolean }[];
     selected?: number | null;
     scraps?: number[]; // 스크랩된 문장 번호 배열
     onSelect?: (n: number) => void;
@@ -54,7 +54,7 @@ export const NewsLayout: React.FC<NewsLayoutProps> = ({
             </div>
             <div>
                 {sentences.map((c) => (
-                    <div key={c.sentenceNumber} ref={setSentenceRef?.(c.sentenceNumber)}>
+                    <div key={c.sentenceNumber} ref={setSentenceRef?.(c.sentenceNumber)} style={{ marginBottom: c.paragraphEnd ? "30px" : 0 }}>
                         <div
                             role="button"
                             tabIndex={0}
