@@ -11,6 +11,7 @@ from app.db.mongo import connect_mongo, close_mongo, get_mongo
 from app.db.redis import ensure_stream_group
 from app.news.service import NewsService
 from app.recommend.api import router as events_router
+from app.evaluation.api import router as evaluate_router
 from app.recommend.worker import run_consumer_forever
 from app.word.service import WordService
 from app.common.utils import fail, success
@@ -88,6 +89,7 @@ def create_app() -> FastAPI:
         return success({"health": "ok"})
 
     app.include_router(events_router)
+    app.include_router(evaluate_router)
 
     @app.exception_handler(RequestValidationError)
     async def validation_exception_handler(request: Request, exc: RequestValidationError):
