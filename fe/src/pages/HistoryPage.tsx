@@ -1,12 +1,13 @@
+import "./ListStyle.css";
 import { ArticleCard } from "../components/common/ArticleCard";
 import type { ArticleProps } from "../components/common/ArticleCard";
 import { Suspense, useEffect, useState } from "react";
 import ListLoading from "./ListLoading";
-import "./ListStyle.css";
 import { apiClient } from "../services/axios";
 
 
 const HistoryPage = () => {
+
   const [articleList, setArticleList] = useState<ArticleProps[]>([]);
 
   useEffect(() => {
@@ -14,7 +15,7 @@ const HistoryPage = () => {
       try {
         const response = await apiClient.get(
           "/api/biz/v1/articles/reads");
-        setArticleList(response.data.articles);
+        setArticleList(response.data.data.articles);
       } catch (error) {
         console.log("error", error);
       }

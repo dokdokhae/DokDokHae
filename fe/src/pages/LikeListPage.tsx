@@ -1,10 +1,9 @@
+import "./ListStyle.css";
 import { ArticleCard } from "../components/common/ArticleCard";
 import type { ArticleProps } from "../components/common/ArticleCard";
 import { Suspense, useEffect, useState } from "react";
-import "./ListStyle.css";
 import ListLoading from "./ListLoading";
 import { apiClient } from "../services/axios";
-
 
 
 const LikeListPage = () => {
