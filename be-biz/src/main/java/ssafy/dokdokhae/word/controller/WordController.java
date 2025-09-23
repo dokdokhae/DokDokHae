@@ -1,11 +1,13 @@
 package ssafy.dokdokhae.word.controller;
 
 import java.io.IOException;
-import lombok.RequiredArgsConstructor;
+
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+
+import lombok.RequiredArgsConstructor;
 import ssafy.dokdokhae.common.response.ApiSuccessResponse;
 import ssafy.dokdokhae.word.controller.request.WordInfoRequest;
 import ssafy.dokdokhae.word.domain.service.WordService;

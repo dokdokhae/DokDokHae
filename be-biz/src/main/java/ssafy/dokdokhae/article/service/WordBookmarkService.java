@@ -6,10 +6,8 @@ import lombok.RequiredArgsConstructor;
 import ssafy.dokdokhae.article.controller.request.WordBookmarkDeleteRequest;
 import ssafy.dokdokhae.article.controller.request.WordBookmarkPostRequest;
 import ssafy.dokdokhae.article.domain.Article;
-import ssafy.dokdokhae.article.domain.WordBookmark;
 import ssafy.dokdokhae.article.repository.ArticleAdapter;
 import ssafy.dokdokhae.article.repository.WordBookmarkAdapter;
-import ssafy.dokdokhae.article.repository.WordBookmarkLocationAdapter;
 import ssafy.dokdokhae.member.domain.Member;
 
 @Service
@@ -17,7 +15,6 @@ import ssafy.dokdokhae.member.domain.Member;
 public class WordBookmarkService {
 	private final ArticleAdapter articleAdapter;
 	private final WordBookmarkAdapter wordBookmarkAdapter;
-	private final WordBookmarkLocationAdapter wordBookmarkLocationAdapter;
 
 	public void bookmarkWord(Member member, String articleId, WordBookmarkPostRequest request) {
 		Article article = articleAdapter.findById(articleId);
@@ -34,8 +31,7 @@ public class WordBookmarkService {
 		Article article = articleAdapter.findById(articleId);
 		article.validateSentenceExists(sentenceId);
 
-		WordBookmark wordBookmark = wordBookmarkAdapter.findByMemberAndWord(member, word);
-		return wordBookmarkLocationAdapter.existsByWordBookmarkAndArticleAndSentenceId(wordBookmark, article, sentenceId);
+		return wordBookmarkAdapter.isBookmarkWord(member, word, article, sentenceId);
 	}
 
 	public void deleteBookmarkWordLocation(Member member, String articleId, Integer sentenceId, String word) {
