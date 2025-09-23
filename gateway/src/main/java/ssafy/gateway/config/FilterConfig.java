@@ -1,7 +1,5 @@
 package ssafy.gateway.config;
 
-import static java.lang.String.format;
-
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.cloud.gateway.route.RouteLocator;
 import org.springframework.cloud.gateway.route.builder.RouteLocatorBuilder;
@@ -13,20 +11,16 @@ public class FilterConfig {
 
   @Value("${server.host}")
   private String SERVER_HOST;
-  private final String BIZ_SERVER_PORT = "8081";
-  private final String AI_SERVER_PORT = "8082";
 
   @Bean
   public RouteLocator gatewayRoutes(RouteLocatorBuilder builder) {
     return builder.routes()
         .route("biz-api", r -> r.path("/api/biz/v1/**")
             .filters(f -> f.addResponseHeader("X-Biz-Version", "v1"))
-            .uri(format("%s:%s", SERVER_HOST, BIZ_SERVER_PORT)))
-
+            .uri("http://be-biz:8080"))
         .route("ai-api", r -> r.path("/api/ai/v1/**")
             .filters(f -> f.addResponseHeader("X-Ai-Version", "v1"))
-            .uri(format("%s:%s", SERVER_HOST, AI_SERVER_PORT)))
+            .uri("http://be-ai:8000"))
         .build();
   }
-
 }

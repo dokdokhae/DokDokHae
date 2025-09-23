@@ -30,3 +30,8 @@ spring:
 
 server:
   host: ${DOMAIN.LOCAL}
+
+jwt:
+  whitelist:
+    - ${JWT.WHITELIST.1}
+    - ${JWT.WHITELIST.2}

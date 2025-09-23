@@ -2,6 +2,12 @@ import { apiClient } from "../axios";
 
 
 export const startSocialLogin = (provider: string) => {
+  const existingToken = localStorage.getItem('accessToken');
+  if (existingToken) {
+    // 이미 로그인된 경우 재로그인 방지
+    window.location.replace('/');
+    return;
+  }
   const frontendRedirectUrl = `${window.location.origin}/social/callback`;
   const authorizationUrl = `${apiClient.defaults.baseURL}/oauth2/authorization/${provider}?redirectUrl=${frontendRedirectUrl}`;
   window.location.href = authorizationUrl;
@@ -39,6 +45,19 @@ export const handleSocialLoginCallback = async () => {
     return result;
   } catch (error) {
     console.error('소셜 로그인 콜백 처리 실패:', error);
+    throw error;
+  }
+};
+
+export const logout = async () => {
+  try {
+    const response = await apiClient.post('/api/biz/v1/auth/logout');
+    console.log('로그아웃 성공:', response);
+    localStorage.removeItem('accessToken');
+    // 랜딩페이지로 이동 필요함
+    window.location.href = '/landing';
+  } catch (error) {
+    console.error('로그아웃 실패:', error);
     throw error;
   }
 };

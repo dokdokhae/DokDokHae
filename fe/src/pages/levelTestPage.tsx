@@ -7,6 +7,7 @@ import { ProblemCard } from '../features/problem/ProblemCard';
 import Confetti from '../components/common/Confetti';
 
 import { useQuiz } from '../hooks/useLevelTest';
+import { initTest } from '../services/api/me';
 import { problem } from '../features/problem/problem';
 
 import ClockIcon from '../assets/icons/clock.svg?react';
@@ -58,8 +59,11 @@ const LevelTestPage: React.FC<LevelTestPageProps> = ({
   };
 
   // 완료(제출) 버튼
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
     submit();
+    try {
+      await initTest();
+    } catch (_) {}
     setStep('done');
   };
 
@@ -72,6 +76,14 @@ const LevelTestPage: React.FC<LevelTestPageProps> = ({
       // 페이지 리셋을 원하면 useQuiz에 reset을 노출해 호출
       // reset();
     }
+  };
+
+  // 건너뛰기: 완료 페이지로 이동하고 완료 POST 처리
+  const handleSkip = async () => {
+    try {
+      await initTest();
+    } catch (_) {}
+    setStep('done');
   };
 
   // ─────────────────────────────────────────────────────────
@@ -227,7 +239,7 @@ const LevelTestPage: React.FC<LevelTestPageProps> = ({
             <Button onClick={handleStart} primary label="시작" />
             <button
               type="button"
-              onClick={handleExit}
+              onClick={handleSkip}
               style={{
                 background: 'none',
                 color: 'var(--color-neutral-dark-500)',
@@ -321,7 +333,7 @@ const LevelTestPage: React.FC<LevelTestPageProps> = ({
       <Confetti show={true} />
 
       <div style={{ alignSelf: 'flex-end', textAlign: 'center' }}>
-        <h2 className="h2">레벨 테스트가 완료 되었습니다!</h2>
+        <h2 className="h2">회원가입이 완료 되었습니다!</h2>
       </div>
       <div style={{ display: 'grid', justifyItems: 'center', alignItems: 'flex-end', marginBottom: 100 }}>
       <Button onClick={handleExit} label="메인으로" />

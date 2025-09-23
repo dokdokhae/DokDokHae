@@ -2,6 +2,8 @@ package ssafy.dokdokhae.article.repository;
 
 import static ssafy.dokdokhae.common.exception.BizErrorCode.*;
 
+import java.util.List;
+
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -38,4 +40,9 @@ public class ArticleLikeAdapter {
 	public boolean existByMemberAndArticle(Member member, Article article) {
 		return articleLikeRepository.findByMemberIdAndArticleId(member.getId(), article.getId()).isPresent();
 	}
+
+	public List<ArticleLike> findByMember(Member member) {
+		return articleLikeRepository.findByMemberIdOrderByModifiedAtDesc(member.getId());
+	}
 }
+

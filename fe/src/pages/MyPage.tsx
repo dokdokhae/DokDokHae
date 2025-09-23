@@ -2,17 +2,24 @@ import { MypageButton } from "../features/mypage/MypageButton";
 import StorageIcon from "../assets/icons/storage_24dp_1F1F1F_FILL0_wght400_GRAD0_opsz24.svg?react";
 import CloseIcon from "../assets/icons/close_small_24dp_1F1F1F_FILL0_wght400_GRAD0_opsz24.svg?react";
 import { StorageItem } from "../features/mypage/StorageItem";
+import { useEffect, useState } from "react";
+import { apiClient } from "../services/axios";
 
+// const username: string = "김독도독";
+// const userData = {
+//   "status": "SUCCESS",
+//   "data": {
+//     "storage": 4045.33, // KB 통일
+//     "done" : 2
+//   }
+// }
 
-const username: string = "김독도독";
-const userData = {
-  "status": "SUCCESS",
-  "data": {
-    "storage": 4045.33, // KB 통일
-    "done" : 2
-  }
+interface Exp {
+  "totalCapacity": number; // 전체 용량
+  "remainingCapacity": number; // 잔여 욜량(totalCapacity % 1440)
+  "completedDisks": number; // 디스크 개수(totalCapacity / 1440)
+
 }
-
 
 const myPageLinks: Array<"vocab" | "favorite" | "history"> = [
   "vocab",
@@ -21,6 +28,30 @@ const myPageLinks: Array<"vocab" | "favorite" | "history"> = [
 ];
 
 const MyPage = () => {
+
+  const [name, setName] = useState<string>("");
+  const [exp, setExp] = useState<Exp | null>(null);
+
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const [meRes, scoreRes] = await Promise.all([
+          apiClient.get("/api/biz/v1/me"),
+          apiClient.get("/api/biz/v1/me/score"),
+        ]);
+
+        if (meRes.data.data) {
+          setName(meRes.data.data.name);
+        }
+        if (scoreRes.data.data) {
+          setExp(scoreRes.data.data);
+        }
+      } catch (error) {
+        console.log("error", error);
+      }
+    }
+    fetchData();
+  }, []);
 
   return (
     <div
@@ -33,8 +64,6 @@ const MyPage = () => {
         display: "flex",
         flexDirection: "column",
         gap: "40px",
-        // justifyContent: "flex-start",
-        // alignItems: "center",
       }}
     >
       <div
@@ -45,7 +74,7 @@ const MyPage = () => {
         }}
       >
         <p>환영합니다</p>
-        <h2>{username}님</h2>
+        <h2>{name}님</h2>
       </div>
       <div
         style={{
@@ -67,7 +96,7 @@ const MyPage = () => {
             marginLeft: "5px",
             background: "white",
             borderRadius: "6px 6px 0px 0px",
-            // justifyContent: "space-between",
+            justifyContent: "space-between",
             alignItems: "center",
             // alignContent: "center",
             overflow: "hidden",
@@ -106,7 +135,7 @@ const MyPage = () => {
               marginLeft: "20px"
             }}
           >내 학습 저장소</h3>
-            <div
+          <div
             style={{
               width: "98%",
               minWidth: "270px",
@@ -115,12 +144,12 @@ const MyPage = () => {
               flexWrap: "wrap",
               margin: "0 auto"
             }}
-            >
-            {Array.from({ length: userData.data.done }).map((_, idx) => (
+          >
+            {Array.from({ length: exp?.completedDisks ?? 0 }).map((_, idx) => (
               <StorageItem key={idx} isFull={true} />
             ))}
-            <StorageItem isFull={false} storage={ userData.data.storage - (1440 * userData.data.done) }  />
-            </div>
+            <StorageItem isFull={false} storage={exp?.remainingCapacity} />
+          </div>
         </div>
       </div>
       <div

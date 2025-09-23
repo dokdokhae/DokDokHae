@@ -36,7 +36,13 @@ public class SentenceBookmarkAdapter {
 		sentenceBookmarkRepository.delete(sentenceBookmark);
 	}
 
-	public List<SentenceBookmark> findAllBy(Member member, Article article) {
-		return sentenceBookmarkRepository.findAllByMemberIdAndArticleId(member.getId(), article.getId());
+	@Transactional(readOnly = true)
+	public List<SentenceBookmark> findAllByMemberAndArticle(Member member, Article article) {
+		return sentenceBookmarkRepository.findAllByMemberIdAndArticleIdOrderByModifiedAt(member.getId(), article.getId());
+	}
+
+	@Transactional(readOnly = true)
+	public boolean existsByMemberAndArticleAndSentenceId(Member member, Article article, Integer sentenceId) {
+		return sentenceBookmarkRepository.existsByMemberIdAndArticleIdAndSentenceId(member.getId(), article.getId(), sentenceId);
 	}
 }

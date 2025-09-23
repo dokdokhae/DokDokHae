@@ -1,12 +1,10 @@
 package ssafy.dokdokhae.common.security.jwt.filter;
 
-import static org.springframework.http.HttpHeaders.*;
-
 import java.io.IOException;
 
+import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
-import org.springframework.security.web.authentication.WebAuthenticationDetailsSource;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
@@ -16,8 +14,6 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import lombok.val;
-import ssafy.dokdokhae.common.security.jwt.provider.JwtTokenCreator;
 import ssafy.dokdokhae.common.security.jwt.provider.JwtTokenValidator;
 
 @Slf4j
@@ -28,17 +24,16 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
 	@Override
 	protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain) throws ServletException, IOException {
-		String token = jwtTokenValidator.resolveToken(request);
-
 		try {
+			String token = jwtTokenValidator.resolveToken(request);
 			if (token != null && jwtTokenValidator.validateToken(token)) {
 				Authentication authentication = jwtTokenValidator.getAuthentication(token);
 				SecurityContextHolder.getContext().setAuthentication(authentication);
 			}
 		} catch (Exception e) {
 			SecurityContextHolder.clearContext();
+			throw new BadCredentialsException("유효하지 않은 토큰입니다.", e);
 		}
-
 		filterChain.doFilter(request, response);
 	}
 }

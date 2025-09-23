@@ -1,3 +1,4 @@
+import { useSearchParams } from "react-router-dom";
 import ErrorIcon from "../assets/icons/error_24dp_1F1F1F_FILL1_wght400_GRAD0_opsz24.svg?react";
 import { CategoryGroup } from "../features/search/CategoryGroup";
 import type { ArticleProps } from "../components/common/ArticleCard";
@@ -6,84 +7,102 @@ import { Suspense, useEffect, useState } from "react";
 import type { CategoryProps } from "../features/search/Category";
 import "./ListStyle.css";
 import ListLoading from "./ListLoading";
+import { getSearchResult } from "../services/api/article";
 
 // api 요청해서 받아올 것.
-const articleList: ArticleProps[] = [
-  {
-    articleId: 1,
-    title: "AI breakthroughs in 2025 are reshaping the tech landscape",
-    description: "Discover how AI is transforming industries worldwide.",
-    category: "Science & Tech",
-    publishedAt: "2025-09-01",
-    // author: "BBC News",
-    url: "https://www.bbc.co.uk/news/articles/ai-2025",
-    urlToImage: "https://picsum.photos/400?random=3",
-    storage: 3,
-    isLike: true,
-    isRead: false,
-  },
-  {
-    articleId: 2,
-    title: "Global markets see unexpected growth in Q3",
-    description: "Stock exchanges are reporting a surprising rebound.",
-    category: "Business",
-    publishedAt: "2025-08-28",
-    // author: "Financial Ti/mes",
-    url: "https://www.ft.com/content/markets-growth",
-    urlToImage: "https://picsum.photos/400?random=10",
-    storage: 4,
-    isLike: true,
-    isRead: true,
-  },
-  {
-    articleId: 3,
-    title: "New discoveries in quantum computing",
-    description: "Scientists have developed faster algorithms for quantum processors.",
-    category: "Culture",
-    publishedAt: "2025-08-20",
-    // author: "Nature",
-    url: "https://www.nature.com/articles/quantum-2025",
-    urlToImage: "https://picsum.photos/400?random=4",
-    storage: 5,
-    isLike: false,
-    isRead: true,
-  },
-];
+// const dummy: ArticleProps[] = [
+//   {
+//     articleId: 1,
+//     title: "AI breakthroughs in 2025 are reshaping the tech landscape AI breakthroughs in 2025 are reshaping the tech landscape AI breakthroughs in 2025 are reshaping the tech landscape",
+//     description: "Discover how AI is transforming industries worldwide.",
+//     category: "Science & Technology",
+//     publishedAt: "2025-09-01",
+//     // author: "BBC News",
+//     url: "https://www.bbc.co.uk/news/articles/ai-2025",
+//     urlToImage: "https://picsum.photos/400?random=3",
+//     exp: 3,
+//     articleLike: true,
+//     isRead: false,
+//   },
+//   {
+//     articleId: 2,
+//     title: "Global markets see unexpected growth in Q3",
+//     description: "Stock exchanges are reporting a surprising rebound.",
+//     category: "Business & Economy",
+//     publishedAt: "2025-08-28",
+//     // author: "Financial Ti/mes",
+//     url: "https://www.ft.com/content/markets-growth",
+//     urlToImage: "https://picsum.photos/400?random=10",
+//     exp: 3,
+//     articleLike: true,
+//     isRead: true,
+//   },
+//   {
+//     articleId: 3,
+//     title: "New discoveries in quantum computing",
+//     description: "Scientists have developed faster algorithms for quantum processors.",
+//     category: "Culture & Arts",
+//     publishedAt: "2025-08-20",
+//     // author: "Nature",
+//     url: "https://www.nature.com/articles/quantum-2025",
+//     urlToImage: "https://picsum.photos/400?random=4",
+//     exp: 3,
+//     articleLike: true,
+//     isRead: true,
+//   },
+// ];
 
-// 나중엔 url에서 받아올 것.
-const searchKeyword: string = "AI";
 
 
 const categoryInitialStates: CategoryProps[] = [
-  { item: "Politics", state: "deactivated" },
-  { item: "Business", state: "deactivated" },
-  { item: "Science & Tech", state: "deactivated" },
-  { item: "Culture", state: "deactivated" },
+  { item: "News & Politics", state: "deactivated" },
+  { item: "Business & Economy", state: "deactivated" },
+  { item: "Science & Technology", state: "deactivated" },
+  { item: "Culture & Arts", state: "deactivated" },
   { item: "Sports", state: "deactivated" },
-  { item: "Lifestyle", state: "deactivated" },
+  { item: "Lifestyle & Health", state: "deactivated" },
   { item: "Society", state: "deactivated" },
   { item: "Opinion", state: "deactivated" },
 ]
 
 
 const SearchPage = () => {
-
-  const isResult: boolean = articleList.length > 0;
-
-  const [categories, setCategories] = useState<CategoryProps[]>(
-    categoryInitialStates.map(cat =>
-      articleList.some(article => article.category === cat.item)
-        ? { ...cat, state: "activated" }
-        : cat
-    )
-  );
-
+  const [articleList, setArticleList] = useState<ArticleProps[]>([]);
+  const [categories, setCategories] = useState<CategoryProps[]>(categoryInitialStates);
   const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
+  
+  const [searchParams] = useSearchParams()
+  const keyword = searchParams.get("keyword") || "";
+  const isResult: boolean = articleList.length > 0;
+  
+  // keywordrk 변경될 때마다 categories를 업데이트
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const response = await getSearchResult(keyword);
+        if (response.articles) {
+          setArticleList(response.articles)
+          // 카테고리 상태 업데이트
+          setCategories(
+            categoryInitialStates.map((cat) =>
+              response.some((article: ArticleProps) => article.category === cat.item)
+                ? { ...cat, state: "activated" }
+                : cat
+            )
+          );
+        }
+      } catch (error) {
+        console.log("검색 요청 실패:", error);
+      };
+    };
+    fetchData();
+  }, [keyword]);
 
+  
   // 선택된 카테고리(state가 "selected"인 것) 추출
   const filteredArticles = selectedCategories.length > 0
-    ? articleList.filter(article => selectedCategories.includes(article.category))
-    : articleList;
+  ? articleList.filter(article => selectedCategories.includes(article.category))
+  : articleList;
 
 
   // handleSelect에서 selectedCategories도 업데이트
@@ -104,16 +123,6 @@ const SearchPage = () => {
     });
   };
 
-  // articleList가 변경될 때마다 categories를 업데이트
-  useEffect(() => {
-    setCategories(
-      categoryInitialStates.map(cat =>
-        articleList.some(article => article.category === cat.item)
-          ? { ...cat, state: "activated" }
-          : cat
-      )
-    );
-  }, [articleList]);
 
   return (
     <Suspense fallback={<ListLoading />}>
@@ -130,6 +139,7 @@ const SearchPage = () => {
       >
         <div
           style={{
+            width: "100%",
             display: 'flex',
             flexDirection: 'column',
             justifyContent: "center",
@@ -147,7 +157,7 @@ const SearchPage = () => {
               alignItems: "flex-start",
             }}
           >
-            <h2>"{searchKeyword}" 검색 결과</h2>
+            <h2>"{keyword}" 검색 결과</h2>
             <p>{articleList.length}개의 기사를 찾았습니다.</p>
           </div>
           {/* 카테고리 필터링 */}
@@ -171,6 +181,7 @@ const SearchPage = () => {
                 display: "flex",
                 flexDirection: "column",
                 width: "100%",
+                margin: "auto",
                 justifyContent: "center",
                 alignItems: "center",
               }}

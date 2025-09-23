@@ -22,9 +22,9 @@ export const Default: Story = {
     articleId: 123,
     title: "기본 형태의 제목 영역",
     description: "기본 형태의 요약 영역",
-    category: "category",
+    category: "Opinion",
     publishedAt: "yyyy-mm-dd",
-    isLike: false,
+    articleLike: false,
   },
 };
 
@@ -33,9 +33,9 @@ export const Liked: Story = {
     articleId: 23,
     title: "기본 형태의 제목 영역",
     description: "기본 형태의 요약 영역",
-    category: "category",
+    category: "Opinion",
     publishedAt: "yyyy-mm-dd",
-    isLike: false,
+    articleLike: true,
   },
 };
 
@@ -44,9 +44,9 @@ export const WithImage: Story = {
     articleId: 33, 
     title: "기본 형태의 제목 영역",
     description: "기본 형태의 요약 영역",   
-    category: "category", 
+    category: "Opinion", 
     publishedAt: "yyyy-mm-dd",  
     urlToImage: "https://placehold.co/640x426",
-    isLike: false,
+    articleLike: false,
   },
 };
