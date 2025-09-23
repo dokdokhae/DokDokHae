@@ -50,6 +50,7 @@ public class WordService {
           .body(OpenAiWordInterpretResponse.class);
 
       String content = openAiWordInterpretResponse.choices().get(0).message().content();
+      content = cleanJsonString(content);
       WordResponse response = objectMapper.readValue(content, WordResponse.class);
       wordCacheService.putIfAbsentInCache(request.word(), response);
       return response;
@@ -77,5 +78,21 @@ public class WordService {
         )
     );
     return objectMapper.writeValueAsString(body);
+  }
+
+  private String cleanJsonString(String rawResponse) {
+    String trimmed = rawResponse.trim();
+
+    if (trimmed.startsWith("```json")) {
+      trimmed = trimmed.substring("```json".length());
+    }
+    else if (trimmed.startsWith("```")) {
+      trimmed = trimmed.substring("```".length());
+    }
+
+    if (trimmed.endsWith("```")) {
+      trimmed = trimmed.substring(0, trimmed.lastIndexOf("```"));
+    }
+    return trimmed.trim();
   }
 }
