@@ -75,7 +75,7 @@ export const XLCard = ({
           <p>{publishedAt}</p>
           {exp && <p>{exp} kB</p>}
         </div>
-        <div className="article-card-XL-title">
+        <div className="article-card-XL-title" onClick={() => handleNavigate()} >
           <h2 className="heading">{title}</h2>
           <p className="summary">{description}</p>
         </div>
