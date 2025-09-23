@@ -1,13 +1,15 @@
 import React from 'react';
 import './NewsVoca.css';
 import BookmarkIcon from '../../assets/icons/bookmark_fill.svg?react';
+import { searchWords, type WordInterpretResponse } from '../../services/api/word';
 import type { NewsToken } from './news';
 
 export interface NewsVocaProps {
   top: number;
   left: number;
   token: NewsToken;
-  isScrapped?: boolean;
+  sentence: string;
+  isScrapped?: boolean; 
   onScrap: () => void;
   onClose: () => void;
 }
@@ -16,16 +18,33 @@ export const NewsVoca: React.FC<NewsVocaProps> = ({
   top,
   left,
   token,
+  sentence,
   isScrapped = false,
   onScrap,
   onClose,
 }) => {
 
-  // news.ts의 토큰 데이터를 활용하여 단어 정보 생성
+  const [result, setResult] = React.useState<WordInterpretResponse | null>(null);
+
+  React.useEffect(() => {
+    let mounted = true;
+    (async () => {
+      try {
+        const data = await searchWords(token.lemma, sentence);
+        if (!mounted) return;
+        setResult(data);
+      } catch (_) {
+        if (!mounted) return;
+        setResult(null);
+      }
+    })();
+    return () => { mounted = false; };
+  }, [token.lemma, sentence]);
+
   const wordData = {
     lemma: token.lemma,
-    meanings: ['뜻'], // 일단 "뜻"으로 표시
-    partOfSpeech: token.dep_tag || 'unknown' // dep_tag를 품사로 사용
+    meanings: result?.meaning ? [result.meaning] : [],
+    partOfSpeech: result?.pos || token.dep_tag || 'unknown'
   };
 
   return (

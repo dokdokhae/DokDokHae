@@ -6,6 +6,7 @@ import { AnalyzedText } from './AnalyzedText';
 import { ModifierArrows } from './ModifierArrows';
 import { TranslationInput } from './TranslationInput';
 import { CardHeader } from './CardHeader';
+import { bookmarkWord, unbookmarkWord, getWordInterpret } from '../../services/api/word';
 
 /** 문장 내 문법 요소 정의 */
 export interface GrammarAnalysis {
@@ -34,16 +35,12 @@ export interface GrammarAnalysis {
   /** 라벨 배지 위치: 이미지처럼 항상 보이게 */
   badge?: 'below' | 'above' | 'none';
 
-  /**
-   * 여러 요소를 하나의 큰 괄호로 묶고 싶을 때 사용.
-   * 같은 groupId를 공유하는 요소들의 최소 start ~ 최대 end를 자동으로 [ ]로 감쌈.
-   * (관계절 전체 묶음 표현에 사용)
-   */
   groupId?: string;
 }
 
 export interface TranslationCardProps {
   type: 'title' | 'sentence';
+  articleId: string;
   sentenceNumber?: number;
   originalText: string;
   translatedText?: string;
@@ -60,6 +57,7 @@ export interface TranslationCardProps {
 /** 뉴스 기사 번역 카드 컴포넌트 */
 export const TranslationCard: React.FC<TranslationCardProps> = ({
   type,
+  articleId,
   sentenceNumber,
   originalText,
   translatedText = '',
@@ -78,6 +76,7 @@ export const TranslationCard: React.FC<TranslationCardProps> = ({
     top: number;
     left: number;
     token: NewsToken;
+    sentence: string;
   } | null>(null);
 
   // TODO: 실제 스크랩된 단어 목록은 외부 상태(e.g., Recoil, Redux)로 관리해야 합니다.
@@ -115,7 +114,7 @@ export const TranslationCard: React.FC<TranslationCardProps> = ({
     onHintClick?.();
   };
 
-  const handleTokenClick = (
+  const handleTokenClick = async (
     token: NewsToken,
     event: React.MouseEvent<HTMLSpanElement>,
   ) => {
@@ -137,42 +136,76 @@ export const TranslationCard: React.FC<TranslationCardProps> = ({
       const popupWidth = 320;
       const popupHeight = 200; // 대략적인 높이
       
-      // 기본 위치: 토큰 아래쪽
-      let top = rect.bottom - containerRect.top + 8;
+      const spaceAbove = rect.top - containerRect.top;
+      const spaceBelow = containerRect.bottom - rect.bottom;
+
+      // 배치 우선순위: 기본 아래, 하지만 아래 공간이 부족하고 위가 더 넓으면 위에 배치
+      const placeAbove = spaceBelow < popupHeight && spaceAbove > spaceBelow;
+
+      // 기본 위치 계산
+      let top = placeAbove
+        ? rect.top - containerRect.top - popupHeight - 8
+        : rect.bottom - containerRect.top + 8;
       let left = rect.left - containerRect.left + rect.width / 2 - popupWidth / 2;
       
-      // 컨테이너 경계 체크 및 조정
-      if (top + popupHeight > containerRect.height) {
-        // 아래쪽 공간이 부족하면 위쪽에 표시
-        top = rect.top - containerRect.top - popupHeight - 8;
-      }
-      
+      // 컨테이너 경계 체크 및 조정 (클램프)
+      const minTop = 8;
+      const maxTop = Math.max(minTop, containerRect.height - popupHeight - 8);
       if (left < 0) {
         left = 8;
       } else if (left + popupWidth > containerRect.width) {
         left = containerRect.width - popupWidth - 8;
       }
+      if (top < minTop) {
+        top = minTop;
+      } else if (top > maxTop) {
+        top = maxTop;
+      }
 
+      // 현재 단어 북마크 상태 조회
+      if (typeof sentenceNumber === 'number') {
+        try {
+          const bookmarked = await getWordInterpret(articleId, sentenceNumber, token.lemma);
+          setScrappedWords((prev) => {
+            const next = new Set(prev);
+            if (bookmarked) next.add(token.lemma); else next.delete(token.lemma);
+            return next;
+          });
+        } catch (e) {
+          // 무시: 상태 조회 실패 시 로컬 상태 유지
+        }
+      }
       setVocaPopover({
         top,
         left,
         token,
+        sentence: originalText,
       });
     }
   };
 
-  const handleScrapWord = (token: NewsToken) => {
-    // TODO: 실제 단어 스크랩 API 호출 로직으로 대체해야 합니다.
-    console.log('Scrapping word:', token.lemma);
-    setScrappedWords((prev) => {
-      const newSet = new Set(prev);
-      if (newSet.has(token.lemma)) {
-        newSet.delete(token.lemma);
+  const handleScrapWord = async (token: NewsToken) => {
+    if (typeof sentenceNumber !== 'number') return;
+    try {
+      const bookmarked = await getWordInterpret(articleId, sentenceNumber, token.lemma);
+      if (bookmarked) {
+        await unbookmarkWord(articleId, sentenceNumber, token.lemma);
+        setScrappedWords((prev) => {
+          const next = new Set(prev);
+          next.delete(token.lemma);
+          return next;
+        });
       } else {
-        newSet.add(token.lemma);
+        await bookmarkWord(articleId, token.lemma, sentenceNumber);
+        setScrappedWords((prev) => {
+          const next = new Set(prev);
+          next.add(token.lemma);
+          return next;
+        });
       }
-      return newSet;
-    });
+    } catch (e) {
+      console.error('단어 북마크 토글 실패', e);
+    }
   };
 
 
@@ -208,6 +241,7 @@ export const TranslationCard: React.FC<TranslationCardProps> = ({
           top={vocaPopover.top}
           left={vocaPopover.left}
           token={vocaPopover.token}
+          sentence={vocaPopover.sentence}
           isScrapped={scrappedWords.has(vocaPopover.token.lemma)}
           onScrap={() => handleScrapWord(vocaPopover.token)}
           onClose={() => setVocaPopover(null)}

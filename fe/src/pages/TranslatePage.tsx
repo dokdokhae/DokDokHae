@@ -197,6 +197,7 @@ export const TranslatePage: React.FC = () => {
               <TranslationCard
                 key={`title-${firstSentence.sentenceId}`}
                 type="title"
+                articleId={article.id}
                 sentenceNumber={firstSentence.sentenceId}
                 originalText={firstSentence.text}
                 translatedText={translations[firstSentence.sentenceId] || ''}
@@ -216,6 +217,7 @@ export const TranslatePage: React.FC = () => {
               <div key={s.sentenceId} ref={setRightRef(s.sentenceId)} style={{ margin: '12px 0px' }}>
                 <TranslationCard
                   type="sentence"
+                  articleId={article.id}
                   sentenceNumber={s.sentenceId}
                   originalText={s.text}
                   translatedText={translations[s.sentenceId] || ''}
