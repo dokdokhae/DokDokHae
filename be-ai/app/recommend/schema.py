@@ -69,7 +69,6 @@ class ArticleCandidate(BaseModel):
     grade_7d: int = 0
     thumbnail: Optional[str] = None
     url: Optional[str] = None
-    urlToImage: Optional[str] = None
     sentences: Optional[List[dict]] = None
 
     class Config:

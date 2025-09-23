@@ -191,7 +191,6 @@ class RecommendRepository:
                 "grade_7d": 1,
                 "thumbnail": 1,
                 "url": 1,
-                "urlToImage": 1,
                 "sentences": 1,
             }
         )
