@@ -1,21 +1,19 @@
-from fastapi import Depends, HTTPException
-from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
-from jose import jwt, JWTError
-from app.core.config import settings
+from fastapi import Depends, HTTPException, Header
+from typing import Optional
 
-httpBearer = HTTPBearer(auto_error=True)
-
-ALGORITHM = "HS256"
-
-def get_current_member_id(credentials: HTTPAuthorizationCredentials = Depends(httpBearer)) -> int:
+def get_current_member_id(x_user_id: Optional[str] = Header(None, alias="X-User-Id")) -> int:
+    """
+    Gateway에서 검증된 JWT 토큰에서 추출한 사용자 ID를 X-User-Id 헤더로 받아옵니다.
+    Gateway가 JWT 검증을 담당하므로 FastAPI에서는 단순히 헤더 값만 확인합니다.
+    """
+    if not x_user_id:
+        raise HTTPException(status_code=401, detail="Missing X-User-Id header")
+    
     try:
-        token = credentials.credentials
-        payload = jwt.decode(token, settings.JWT_SECRET, algorithms=[ALGORITHM])
-        memberId = payload.get("memberId")
-        memberId = int(memberId) if memberId is not None else None
-        if not memberId:
-            raise ValueError
-        return memberId
-    except (JWTError, ValueError):
-        raise HTTPException(status_code=401, detail="Invalid token")
+        member_id = int(x_user_id)
+        if member_id <= 0:
+            raise ValueError("Invalid member ID")
+        return member_id
+    except (ValueError, TypeError):
+        raise HTTPException(status_code=401, detail="Invalid user ID format")
 

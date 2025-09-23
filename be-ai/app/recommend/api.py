@@ -9,7 +9,7 @@ from app.recommend.dependencies import get_recommend_service
 from app.recommend.service import RecommendService
 
 
-router = APIRouter(prefix="/api/v1/ai", tags=["Recommendation"])
+router = APIRouter(prefix="/api/ai/v1", tags=["Recommendation"])
 
 
 @router.post("/events", status_code=status.HTTP_201_CREATED)
@@ -64,4 +64,13 @@ async def save_level_test(
     await service.save_level_test_result(member_id, score=body.score, categories=body.categories)
     return success({}, status_code=status.HTTP_201_CREATED)
 
+
+@router.post("/debug/popularity/recompute")
+async def recompute_popularity_debug(
+    days: int = Query(7, ge=1, le=30),
+    service: RecommendService = Depends(get_recommend_service),
+):
+    """인기도 배치를 수동 실행 (디버그용). 인증 우회."""
+    updated = await service.recompute_popularity(days=days)
+    return success({})
 

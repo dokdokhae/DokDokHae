@@ -10,9 +10,8 @@ class FeedArticle(BaseModel):
     content: str = ""
     category: str
     published_at: datetime = Field(alias="publishedAt")
-    author: Optional[str] = None
     url: Optional[str] = None
-    url_to_image: Optional[str] = Field(default=None, alias="urlToImage")
+    thumbnail: Optional[str] = None
     exp: int = 1
     article_like: bool = Field(default=False, alias="articleLike")
     article_read: bool = Field(default=False, alias="articleRead")
