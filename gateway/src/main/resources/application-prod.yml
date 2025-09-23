@@ -28,6 +28,11 @@ spring:
               filters:
                 - StripPrefix=2
 
+            - id: oauth2
+              uri: http://be-biz:8080
+              predicates:
+                - Path=/oauth2/**, /login/oauth2/**
+
 server:
   host: ${DOMAIN.PROD}
 
