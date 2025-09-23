@@ -17,12 +17,14 @@ export const Header = ({ }: HeaderProps) => {
 
 
   const handleNavigate = (targetPage: string) => {
+    setIsHamburgerOpen(false);
     // targetPage (마이페이지 / 메인페이지) 이동
     console.log(`Navigate to ${targetPage}`);
     navigate(`/${targetPage}`);
   };
 
   const handleLogout = () => {
+    setIsHamburgerOpen(false);
     // 로그아웃 처리
     logout();
   };

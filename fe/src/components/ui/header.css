@@ -127,13 +127,6 @@ header {
   cursor: pointer;
 }
 
-@media (max-width: 880px) {
-  .header-hamburger {
-    display: none;
-  }
-
-}
-
 @media (min-width: 880px) {
   .header-search {
     display: flex;
