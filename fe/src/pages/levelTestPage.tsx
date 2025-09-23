@@ -15,17 +15,6 @@ import ClockIcon from '../assets/icons/clock.svg?react';
 import BrainIcon from '../assets/icons/brain.svg?react';
 import NewspaperIcon from '../assets/icons/newspaper.svg?react';
 
-useEffect(() => {
-    const fetchData = async () => {
-      const testInit = await getTestInit();
-      if (testInit) {
-        alert('이미 회원가입을 완료하셨습니다.');
-        window.location.href = '/';
-      }
-    };
-    fetchData();
-  }, []);
-
 // 페이지 단계
 type Step = 'intro' | 'test' | 'done';
 
@@ -42,6 +31,17 @@ const LevelTestPage: React.FC<LevelTestPageProps> = ({
 }) => {
   // 화면 단계 관리
   const [step, setStep] = useState<Step>('intro');
+
+  useEffect(() => {
+    const fetchData = async () => {
+      const testInit = await getTestInit();
+      if (testInit) {
+        alert('이미 회원가입을 완료하셨습니다.');
+        window.location.href = '/';
+      }
+    };
+    fetchData();
+  }, []);
 
   // 퀴즈 상태 관리
   const {
