@@ -47,9 +47,15 @@ class NewsService:
 
             articles_to_insert = []
             for result in data.get("response", {}).get("results", []):
-                if not result.get("fields", {}).get("body"):
+                body = result.get("fields", {}).get("body")
+                if not body:
                     continue
 
+                byte_count = len(body.encode('utf-8'))
+                if byte_count < 6000:
+                    logger.info(f'Skip {result.get("webTitle", "")}')
+                    continue
+                
                 soup = BeautifulSoup(result["fields"]["body"], "html.parser")
                 paragraphs = [p.get_text().strip() for p in soup.find_all("p")]
                 formatted_content = "\n\n".join(paragraphs)
