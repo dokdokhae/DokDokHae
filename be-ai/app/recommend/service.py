@@ -367,12 +367,13 @@ class RecommendService:
                 final_score = level_score * 0.5 + fresh * 0.3 + pop * 0.2
 
             preview = self._build_preview_content(getattr(c, "sentences", None))
+            # 날짜만 반환하도록 publishedAt을 date로 변환
             article = FeedArticle(
                 articleId=str(c.id),
                 title=c.title,
                 content=preview,
                 category=c.category or "",
-                publishedAt=c.published_at,
+                publishedAt=(c.published_at.date() if isinstance(c.published_at, datetime) else c.published_at),
                 url=c.url,
                 thumbnail=c.thumbnail,
                 exp=1,
