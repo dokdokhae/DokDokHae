@@ -9,7 +9,7 @@ from app.recommend.dependencies import get_recommend_service
 from app.recommend.service import RecommendService
 
 
-router = APIRouter(prefix="/api/v1/ai", tags=["Recommendation"])
+router = APIRouter(prefix="/api/ai/v1", tags=["Recommendation"])
 
 
 @router.post("/events", status_code=status.HTTP_201_CREATED)

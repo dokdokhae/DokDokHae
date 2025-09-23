@@ -83,7 +83,7 @@ def create_app() -> FastAPI:
         lifespan=lifespan,
     )
 
-    @app.get("/health")
+    @app.get("/api/ai/v1/health")
     async def health():
         return success({"health": "ok"})
 
