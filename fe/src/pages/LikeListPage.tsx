@@ -16,7 +16,7 @@ const LikeListPage = () => {
       try {
         const response = await apiClient.get(
           "/api/biz/v1/articles/likes");
-        setArticleList(response.data.articles);
+        setArticleList(response.data.data.articles);
       } catch (error) {
         console.log("error", error);
       }
