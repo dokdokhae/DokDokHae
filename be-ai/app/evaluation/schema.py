@@ -1,6 +1,10 @@
 from pydantic import BaseModel, Field
 from datetime import datetime, timezone
 
+class Submission(BaseModel):
+    sentence_id: int
+    user_translation: str
+
 class Analysis(BaseModel):
     sentence_id: int
     user_translation: str

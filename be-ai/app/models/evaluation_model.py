@@ -15,12 +15,13 @@ class LLMEvaluator:
                 contents=prompt,
                 config={
                     "response_mime_type": "application/json",
-                    "response_json_schema": list[Analysis]
+                    "response_schema": list[Analysis]
                 }
             )
-            return response
+            return response.parsed
         
         except Exception as e:
             logger.error(f"Gemini API error: {e}")
+            raise Exception(e)
 
     

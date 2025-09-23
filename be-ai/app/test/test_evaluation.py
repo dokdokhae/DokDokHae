@@ -1,9 +1,10 @@
 import asyncio
 from app.evaluation.service import EvaluationService
-from app.db.mongo import get_mongo
-
+from app.db.mongo import get_mongo, connect_mongo, close_mongo
+import json
 
 async def main():
+    await connect_mongo()
     # MongoDB 연결
     db = await get_mongo()
     # 서비스 인스턴스 생성
@@ -122,8 +123,13 @@ async def main():
         },
     ]
 
-    await service.score_translation(article_id, submissions)
+    result = await service.score_translation(article_id, submissions, "123")
+    
+    # 결과를 텍스트 파일로 저장
+    with open("evaluation_result.txt", "w", encoding="utf-8") as f:
+        f.write(json.dumps(result, ensure_ascii=False, indent=2))
 
+    await close_mongo()
 
 if __name__ == "__main__":
     asyncio.run(main())

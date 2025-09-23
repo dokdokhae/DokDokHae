@@ -1,28 +1,37 @@
 from app.core.logging import logger
 from app.models.evaluation_model import LLMEvaluator
+from app.evaluation.repository import create_evaluation
+
 from motor.motor_asyncio import AsyncIOMotorDatabase
+import json
+from bson import ObjectId
+from bson.errors import InvalidId
+from app.evaluation.schema import Analysis, Evaluation
+from datetime import datetime
 
 
 class EvaluationService:
     def __init__(self, db: AsyncIOMotorDatabase):
-        self.logger = logger
-
         self.db = db
-        self.grade_collection = None
         self.evaluator_model = LLMEvaluator()
 
     async def get_article_by_id(self, article_id):
-        return await self.db.get_collection("articles").find_one({"_id": article_id})
+        try:
+            obj_id = ObjectId(article_id)
+        except InvalidId:
+            obj_id = article_id
+        return await self.db.get_collection("articles").find_one({"_id": obj_id})
 
-    async def score_translation(self, article_id, submissions):
-        
+    async def score_translation(self, article_id, submissions, member_id):
+
         article = await self.get_article_by_id(article_id)
         if not article:
             logger.error(f"{article_id}에 해당하는 기사가 없습니다.")
-            return {"error": "Article not found"}
-        
+            raise ValueError()
+
         original_sentences = {
-            sentence.get("sentence_id"): sentence for sentence in article.get("sentences", [])
+            sentence.get("sentence_id"): sentence
+            for sentence in article.get("sentences", [])
         }
         for submission in submissions:
             sentence_id = submission.get("sentence_id")
@@ -32,14 +41,36 @@ class EvaluationService:
                 logger.error(f"{sentence_id}에 해당하는 문장이 없습니다.")
                 continue
 
-            submissions["original_sentence"] = original_sentence_data.get("text", "")
-            submissions["original_translation"] = original_sentence_data.get("translation", "")
+            submission.update(
+                {
+                    "original_sentence": original_sentence_data.get("text", ""),
+                    "original_translation": original_sentence_data.get(
+                        "translation", ""
+                    ),
+                }
+            )
 
-        prompt = self._create_prompt(
-            submissions
-        )
+        prompt = self._create_prompt(submissions)
+        # print(prompt)
         evaluate_response = await self.evaluator_model.llm_evaluate(prompt)
-        print(evaluate_response.text)
+
+        analysis_data: list[Analysis] = evaluate_response
+
+        total_sentences = len(analysis_data)
+        correct_count = sum(1 for item in analysis_data if item.is_correct)
+        score = (correct_count / total_sentences) * 100 if total_sentences > 0 else 0
+
+        evaluation_data = Evaluation(
+            member_id=member_id,
+            article_id=article_id,
+            score=round(score, 2),
+            analysis=[a.model_dump() for a in analysis_data],
+            created_at=datetime.now(),
+            updated_at=datetime.now(),
+        )
+        await create_evaluation(self.db, evaluation_data.model_dump())
+
+        return evaluation_data.model_dump_json()
 
     def _create_prompt(self, request):
         prompt = f"""
@@ -50,11 +81,10 @@ class EvaluationService:
         요청(Task):
         아래 JSON 배열의 각 항목을 평가하고 그 결과를 JSON 배열 형태로 반환하세요.
         채점: 원문의 의미가 제대로 전달되었는지, 문법과 어휘 사용이 적절한지, 번역이 맥락에 맞게 자연스러운지 평가하고 정답 여부를 true/false로 판단하세요.
-        구체적인 피드백: 정답 여부가 false인 번역에 한해, 오역, 어색한 표현, 문법 오류가 있는 부분을 찾아 한국어로 명확하게 지적해 주세요.
-        개선된 번역 제안: 전체 문장에 대한 자연스럽고 정확한 번역을 제공해 주세요.
-        오답 설명: 사용자의 번역이 왜 잘못되었는지, 그리고 제안한 번역이 왜 더 자연스러운지 핵심적인 이유를 한국어로 상세히 설명해 주세요.
+        구체적인 피드백: 정답 여부가 false인 번역에 한해, 오역, 어색한 표현, 문법 오류가 있는 부분을 찾아 한국어로 명확하게 지적해 주세요. 사용자의 번역이 왜 잘못되었는지, 그리고 제안한 번역이 왜 더 자연스러운지 핵심적인 이유를 한국어로 상세히 설명해 주세요.
 
         채점할 번역 목록:
         {request}
         """
+        # {json.dumps(copy.deepcopy(request), ensure_ascii=False, indent=2)}
         return prompt

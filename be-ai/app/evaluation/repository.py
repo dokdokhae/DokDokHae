@@ -6,4 +6,3 @@ async def get_article_by_id(db: AsyncIOMotorDatabase, article_id):
 async def create_evaluation(db: AsyncIOMotorDatabase, evaluation_data):
     collection = db.get_collection("evaluations")
     await collection.insert_one(evaluation_data)
-    
