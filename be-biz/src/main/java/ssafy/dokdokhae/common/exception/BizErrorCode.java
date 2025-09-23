@@ -42,7 +42,8 @@ public enum BizErrorCode implements ErrorCode {
   SENTENCE_BOOKMARK_NOT_FOUND(NOT_FOUND, "C006", "즐겨찾기를 누르지 않는 문장입니다."),
 
   WORD_BOOKMARK_NOT_FOUND(NOT_FOUND, "C007", "즐겨찾기를 누르지 않은 단어입니다."),
-  EVALUATION_NOT_FOUND(NOT_FOUND, "C008", "읽은 뉴스 기사가 아닙니다."),
+  WORD_BOOKMARK_ALREADY_BOOKMARK(CONFLICT, "C008", "해당 기사에서 이미 즐겨찾기를 누른 단어입니다."),
+  EVALUATION_NOT_FOUND(NOT_FOUND, "C009", "읽은 뉴스 기사가 아닙니다."),
 
   /**
    * ETC(Z000)
