@@ -10,5 +10,5 @@ async def get_article_by_id(db: AsyncIOMotorDatabase, article_id):
     return await db.get_collection("article").find_one({"_id": obj_id})
 
 async def create_evaluation(db: AsyncIOMotorDatabase, evaluation_data):
-    collection = db.get_collection("evaluations")
+    collection = db.get_collection("evaluate")
     await collection.insert_one(evaluation_data)
