@@ -31,7 +31,8 @@ spring:
             - id: oauth2
               uri: ${DOMAIN.LOCAL}:8081
               predicates:
-                - Path=/oauth2/**, /login/oauth2/**
+                - Path=/oauth2/**
+                - Path=/login/oauth2/**
 
 server:
   host: ${DOMAIN.LOCAL}
