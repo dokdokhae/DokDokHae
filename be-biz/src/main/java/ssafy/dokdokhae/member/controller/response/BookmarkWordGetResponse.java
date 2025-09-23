@@ -7,7 +7,7 @@ import ssafy.dokdokhae.word.domain.service.response.WordCacheResponse;
 
 public record BookmarkWordGetResponse(
 	String word,
-	List<WordCacheResponse> definition,
+	List<WordCacheResponse> definitions,
 	WordStatus wordStatus,
 	boolean wordLike,
 	List<ExampleSentenceResponse> examples
