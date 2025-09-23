@@ -1,3 +1,4 @@
+import axios from "axios";
 import { apiClient } from "../axios";
 
 // Inline types
@@ -89,3 +90,20 @@ export const getSearchResult = async (keyword: string) => {
   );
   return data.data;
 };
+
+
+// GET /api/ai/v1/feed?page={page}
+export const getRecommendFeed = async (page: number) => {
+  const response = await axios({
+    method: "get",
+    url: `http://localhost:8000/api/ai/v1/feed?page=${page}`,
+    withCredentials: true,
+    headers: {
+      "Authorization": localStorage.getItem("accessToken"),
+      "Content-Type": "application/json",
+      "X-User-Id": 1
+    }
+  });
+  
+  return response;
+}
