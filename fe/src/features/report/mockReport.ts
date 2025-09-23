@@ -45,7 +45,7 @@ export const mockReport: ReportMock = {
         correctAnswer: d.correctAnswer || '그 회사는 새로운 스마트폰 모델을 출시했다.',
         isCorrect: false,
         isBookmarked: false,
-        aiFeedback: 'asjfkdsjfklds로ㅓ럼ㄴㅇ리넝라ㅣㅇ너라ㅣㅁ너라ㅣㅇㄴ머라ㅣㅇ너라ㅣㄴㅁ어라ㅣ아로ㅓㅏ오러ㅏㅇ노라ㅓㄴ오러ㅏ오러ㅏㅇ놀머ㅏㅗㅓㅏafjkldsfjklfjkldsfjkjf',
+        aiFeedback: 'smartphone은 스마트폰을 의미합니다.',
       };
     if (d.sentenceNumber === 3)
       return {
