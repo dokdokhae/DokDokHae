@@ -189,7 +189,7 @@ class RecommendRepository:
                 "view_7d": 1,
                 "like_7d": 1,
                 "grade_7d": 1,
-                "thumbnail": 1,
+                "url_to_image": 1,
                 "url": 1,
                 "sentences": 1,
             }
