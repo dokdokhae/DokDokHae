@@ -3,7 +3,7 @@ import FavoriteFilled from "../../assets/icons/favorite_24dp_1F1F1F_FILL1_wght40
 import { useState } from "react";
 import { likeArticle, unlikeArticle } from "../../services/api/article";
 import { useNavigate } from "react-router-dom";
-
+import LogoPic from "../../assets/images/Logo_pic.png";
 
 export interface ArticleProps {
   /** 고유 ID */
@@ -82,7 +82,7 @@ export const ArticleCard = ({
             alt={`${title} image`}
             onLoad={e => loadReal(e.currentTarget)}
           />
-          : <img src="/src/assets/images/Logo_pic.png" alt="no image" className="loaded" />}
+          : <img src={LogoPic} alt="no image" className="loaded" />}
         <button
           type="button"
           onClick={handleLike}
