@@ -75,7 +75,7 @@ class NewsService:
                     "difficulty": None,
                     "sentences": [],
                     "category": category,
-                    "thumbnail": result.get("fields", {}).get("thumbnail", ""),
+                    "url_to_image": result.get("fields", {}).get("thumbnail", ""),
                     "embedding_vector": [],
                     "view_7d": 0,
                     "like_7d": 0,
