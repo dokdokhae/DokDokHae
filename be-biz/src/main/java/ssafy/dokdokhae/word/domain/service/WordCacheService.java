@@ -1,9 +1,10 @@
 package ssafy.dokdokhae.word.domain.service;
 
-import java.util.ArrayList;
-import java.util.LinkedHashSet;
+import java.util.Collections;
+import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Set;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 import org.springframework.data.redis.core.ListOperations;
 import org.springframework.data.redis.core.RedisTemplate;
@@ -39,28 +40,31 @@ public class WordCacheService {
     listOps.rightPush(redisKey, newEntry);
   }
 
-  public WordCacheResponse getMeaningsAndPos(String word) {
+  public List<WordCacheResponse> getMeaningsAndPos(String word) {
     String redisKey = WORD_CACHE_PREFIX + word;
     ListOperations<String, Object> listOps = redisTemplate.opsForList();
 
     List<Object> entries = listOps.range(redisKey, 0, -1);
     if (entries == null || entries.isEmpty()) {
-      return new WordCacheResponse(List.of(), List.of());
+      return Collections.emptyList();
     }
 
-    List<String> meanings = new ArrayList<>();
-    Set<String> posSet = new LinkedHashSet<>();
+    Map<String, List<String>> groupedByPos = entries.stream()
+        .map(entry -> {
+          try {
+            return objectMapper.readValue(entry.toString(), WordResponse.class);
+          } catch (JsonProcessingException e) {
+            throw new BizException(BizErrorCode.CACHE_DESERIALIZATION_ERROR);
+          }
+        })
+        .collect(Collectors.groupingBy(
+            WordResponse::pos,
+            LinkedHashMap::new,
+            Collectors.mapping(WordResponse::meaning, Collectors.toList())
+        ));
 
-    for (Object entry : entries) {
-      try {
-        WordResponse response = objectMapper.readValue(entry.toString(), WordResponse.class);
-        meanings.add(response.meaning());
-        posSet.add(response.pos());
-      } catch (Exception e) {
-        throw new BizException(BizErrorCode.CACHE_DESERIALIZATION_ERROR);
-      }
-    }
-
-    return new WordCacheResponse(meanings, new ArrayList<>(posSet));
+    return groupedByPos.entrySet().stream()
+        .map(entry -> new WordCacheResponse(entry.getKey(), entry.getValue()))
+        .collect(Collectors.toList());
   }
 }
