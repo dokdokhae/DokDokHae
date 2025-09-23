@@ -1,18 +1,20 @@
 package ssafy.dokdokhae.word.domain.service;
 
-import static org.springframework.http.HttpHeaders.AUTHORIZATION;
-import static org.springframework.http.HttpHeaders.CONTENT_TYPE;
-import static org.springframework.http.MediaType.APPLICATION_JSON_VALUE;
+import static org.springframework.http.HttpHeaders.*;
+import static org.springframework.http.MediaType.*;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.IOException;
 import java.util.List;
 import java.util.Map;
-import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
+
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClient;
+
+import com.fasterxml.jackson.databind.ObjectMapper;
+
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import ssafy.dokdokhae.common.exception.BizErrorCode;
 import ssafy.dokdokhae.common.exception.BizException;
 import ssafy.dokdokhae.common.util.PromptUtil;
@@ -48,6 +50,7 @@ public class WordService {
           .body(OpenAiWordInterpretResponse.class);
 
       String content = openAiWordInterpretResponse.choices().get(0).message().content();
+      content = cleanJsonString(content);
       WordResponse response = objectMapper.readValue(content, WordResponse.class);
       wordCacheService.putIfAbsentInCache(request.word(), response);
       return response;
@@ -75,5 +78,21 @@ public class WordService {
         )
     );
     return objectMapper.writeValueAsString(body);
+  }
+
+  private String cleanJsonString(String rawResponse) {
+    String trimmed = rawResponse.trim();
+
+    if (trimmed.startsWith("```json")) {
+      trimmed = trimmed.substring("```json".length());
+    }
+    else if (trimmed.startsWith("```")) {
+      trimmed = trimmed.substring("```".length());
+    }
+
+    if (trimmed.endsWith("```")) {
+      trimmed = trimmed.substring(0, trimmed.lastIndexOf("```"));
+    }
+    return trimmed.trim();
   }
 }

@@ -1,5 +1,6 @@
 package ssafy.dokdokhae.article.service;
 
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
@@ -20,6 +21,7 @@ import ssafy.dokdokhae.article.repository.ArticleLikeAdapter;
 import ssafy.dokdokhae.article.repository.EvaluateAdapter;
 import ssafy.dokdokhae.article.repository.SentenceBookmarkAdapter;
 import ssafy.dokdokhae.article.service.dto.ArticleDto;
+import ssafy.dokdokhae.common.redis.UserEventPublisher;
 import ssafy.dokdokhae.member.domain.Member;
 
 @Service
@@ -30,6 +32,7 @@ public class ArticleService {
 	private final SentenceBookmarkAdapter sentenceBookmarkAdapter;
 	private final ArticleAdapter articleAdapter;
 	private final EvaluateAdapter evaluateAdapter;
+	private final UserEventPublisher userEventPublisher;
 
 	public ArticleDetailGetResponse getArticleDetail(Member member, String articleId) {
 		Article article = articleAdapter.findById(articleId);
@@ -39,6 +42,7 @@ public class ArticleService {
 			.map(SentenceBookmark::getSentenceId)
 			.collect(Collectors.toSet());
 
+		userEventPublisher.publishUserEvent(member.getId(), article.getId(), "OPEN", Instant.now());
 		return ArticleDetailGetResponse.of(article, isArticleLike, likedSentenceIds);
 	}
 
