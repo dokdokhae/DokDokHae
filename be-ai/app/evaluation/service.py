@@ -1,12 +1,12 @@
 from app.core.logging import logger
 from app.models.evaluation_model import LLMEvaluator
 from app.evaluation.repository import create_evaluation, get_article_by_id
-
+from app.db.redis import write_event_to_stream
 from motor.motor_asyncio import AsyncIOMotorDatabase
 import json
 
 from app.evaluation.schema import Analysis, Evaluation
-from datetime import datetime
+from datetime import datetime, timezone
 
 
 class EvaluationService:
@@ -68,7 +68,14 @@ class EvaluationService:
             updated_at=datetime.now(),
         )
         await create_evaluation(self.db, evaluation_data.model_dump())
-
+        event_data = {
+                "article_id": article_id,
+                "event_type": "GRADE", 
+                "timestamp": datetime.now(timezone.utc)
+            }
+            
+        await write_event_to_stream(member_id, event_data)
+        logger.info(f"[GradeService] GRADE 이벤트 발행 완료 - memberId: {member_id}, articleId: {article_id}")
         return evaluation_data.model_dump_json()
 
     def _create_prompt(self, request):
