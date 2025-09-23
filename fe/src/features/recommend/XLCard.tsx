@@ -4,6 +4,7 @@ import type { ArticleProps } from "../../components/common/ArticleCard";
 import { useState } from "react";
 import { likeArticle, unlikeArticle } from "../../services/api/article";
 import { useNavigate } from "react-router-dom";
+import LogoPic from "../../assets/images/Logo_pic.png";
 
 
 export const XLCard = ({
@@ -59,7 +60,7 @@ export const XLCard = ({
             alt={`${title} image`}
             onLoad={e => loadReal(e.currentTarget)}
           />
-          : <img src="/src/assets/images/Logo_pic.png" alt="no image" className="loaded" />}
+          : <img src={LogoPic} alt="no image" className="loaded" />}
         <button
           type="button"
           onClick={handleLike}
