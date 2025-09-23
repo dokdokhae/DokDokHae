@@ -36,7 +36,7 @@ const dummy : ArticleProps[] = [
 
 const RecommendPage = () => {
 
-  const [name, setName] = useState<string>("");
+  const [name, setName] = useState<string>("사용자");
   const [articleList, setArticleList] = useState<ArticleProps[]>([]);
 
   

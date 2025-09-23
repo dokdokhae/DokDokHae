@@ -22,7 +22,7 @@ const myPageLinks: Array<"vocabulary" | "likes" | "history"> = [
 const MyPage = () => {
 
   const navigate = useNavigate();
-  const [name, setName] = useState<string>("");
+  const [name, setName] = useState<string>("사용자");
   const [exp, setExp] = useState<Exp | null>(null);
 
   const handleNavigate = (targetPage: string) => {
