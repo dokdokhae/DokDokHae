@@ -22,6 +22,7 @@ public class SecurityConfig {
         .pathMatchers("/oauth2/**").permitAll()
         .pathMatchers("/api/biz/**").permitAll()
         .pathMatchers("/api/ai/**").permitAll()
+        .pathMatchers("/login/oauth2/**").permitAll()
         .anyExchange().authenticated()
     );
 

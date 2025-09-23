@@ -10,6 +10,7 @@ import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
 import java.security.Key;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.cloud.gateway.filter.GatewayFilterChain;
 import org.springframework.cloud.gateway.filter.GlobalFilter;
@@ -24,6 +25,7 @@ import ssafy.gateway.exception.BizException;
 import ssafy.gateway.property.JwtProperties;
 import ssafy.gateway.validator.JwtTokenValidator;
 
+@Slf4j
 @Component
 @RequiredArgsConstructor
 @EnableConfigurationProperties(JwtProperties.class)
@@ -76,6 +78,7 @@ public class JwtAuthenticationFilter implements GlobalFilter, Ordered {
 
   private boolean isWhitelistPath(ServerWebExchange exchange) {
     String path = exchange.getRequest().getURI().getPath();
+    log.info("Request Path: {}", path);
     return jwtProperties.whitelist().stream()
         .anyMatch(pattern -> pathMatcher.match(pattern, path));
   }

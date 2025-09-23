@@ -28,6 +28,12 @@ spring:
               filters:
                 - StripPrefix=2
 
+            - id: oauth2
+              uri: ${DOMAIN.LOCAL}:8081
+              predicates:
+                - Path=/oauth2/**
+                - Path=/login/oauth2/**
+
 server:
   host: ${DOMAIN.LOCAL}
 
@@ -35,3 +41,4 @@ jwt:
   whitelist:
     - ${JWT.WHITELIST.1}
     - ${JWT.WHITELIST.2}
+    - ${JWT.WHITELIST.3}

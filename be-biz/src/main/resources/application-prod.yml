@@ -97,3 +97,7 @@ cookie:
 
 gms:
   key: ${GMS.KEY}
+
+
+server:
+  forward-headers-strategy: framework
