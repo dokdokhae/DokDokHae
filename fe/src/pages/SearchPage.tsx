@@ -70,11 +70,11 @@ const SearchPage = () => {
   const [articleList, setArticleList] = useState<ArticleProps[]>([]);
   const [categories, setCategories] = useState<CategoryProps[]>(categoryInitialStates);
   const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
-  
+
   const [searchParams] = useSearchParams()
   const keyword = searchParams.get("keyword") || "";
   const isResult: boolean = articleList.length > 0;
-  
+
   // keywordrk 변경될 때마다 categories를 업데이트
   useEffect(() => {
     const fetchData = async () => {
@@ -83,13 +83,17 @@ const SearchPage = () => {
         if (response.articles) {
           setArticleList(response.articles)
           // 카테고리 상태 업데이트
+
+          const responseCategories = new Set(response.articles.map((article: ArticleProps) => article.category));
+
           setCategories(
             categoryInitialStates.map((cat) =>
-              response.some((article: ArticleProps) => article.category === cat.item)
+              responseCategories.has(cat.item)
                 ? { ...cat, state: "activated" }
-                : cat
+                : { ...cat, state: "deactivated" }
             )
           );
+
         }
       } catch (error) {
         console.log("검색 요청 실패:", error);
@@ -98,11 +102,11 @@ const SearchPage = () => {
     fetchData();
   }, [keyword]);
 
-  
+
   // 선택된 카테고리(state가 "selected"인 것) 추출
   const filteredArticles = selectedCategories.length > 0
-  ? articleList.filter(article => selectedCategories.includes(article.category))
-  : articleList;
+    ? articleList.filter(article => selectedCategories.includes(article.category))
+    : articleList;
 
 
   // handleSelect에서 selectedCategories도 업데이트
