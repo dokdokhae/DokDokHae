@@ -33,7 +33,9 @@ export const Header = ({ }: HeaderProps) => {
     e.preventDefault();
 
     if (keyword.trim()) {
-      navigate(`/search?keyword=${encodeURIComponent(keyword)}`);
+      const searchKeyword: string = keyword.trim();
+      setKeyword("");
+      navigate(`/search?keyword=${encodeURIComponent(searchKeyword)}`);
       inputRef.current?.blur(); // ⬅️ 입력창 포커스 해제
     }
   };
