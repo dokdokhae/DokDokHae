@@ -1,5 +1,4 @@
 import { apiClient } from "../axios";
-import axios from "axios";
 
 interface ApiSuccessResponse<T> {
   status: string;
