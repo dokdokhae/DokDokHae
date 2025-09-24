@@ -5,9 +5,7 @@ interface ReverseProtectRouteProps {
   children: JSX.Element;
 }
 
-export default function ReverseProtectRoute({
-  children,
-}: ReverseProtectRouteProps) {
+export default function ReverseProtectRoute({ children, }: ReverseProtectRouteProps) {
   const isAuthenticated: string | null = localStorage.getItem("accessToken");
 
   if (isAuthenticated !== null) {

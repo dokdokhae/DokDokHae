@@ -7,7 +7,7 @@ const NotFoundPage = () => {
   const isAuthenticated: string | null = localStorage.getItem("accessToken");
 
   const navigateHome = () => {
-    if (isAuthenticated !== null) {
+    if (isAuthenticated === null) {
       navigate("/", { replace: true })
     } else {
       navigate("/recommend", { replace: true })
