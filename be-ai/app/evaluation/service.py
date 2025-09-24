@@ -70,8 +70,8 @@ class EvaluationService:
         )
         await create_evaluation(self.db, evaluation_data.model_dump())
         event_data = {
-                "article_id": article_id,
-                "event_type": "GRADE", 
+                "articleId": article_id,
+                "eventType": "GRADE", 
                 "timestamp": datetime.now(timezone.utc)
             }
             
