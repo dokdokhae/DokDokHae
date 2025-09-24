@@ -152,6 +152,7 @@ export const ReportPage: React.FC = () => {
                 isCorrect={e.isCorrect}
                 isBookmarked={scraps.has(e.sentenceId)}
                 onToggleBookmark={() => handleToggleSentenceScrap(e.sentenceId)}
+                aiFeedback={e.aiFeedback}
               />
             </div>
           ))}
