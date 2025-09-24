@@ -18,7 +18,7 @@ const SocialCallbackPage: React.FC = () => {
       if (!testInit) {
         window.location.href = '/interest';
       } else {
-        window.location.href = '/';
+        window.location.href = '/recommend';
       }
 
       // setLoading(false);
