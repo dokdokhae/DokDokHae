@@ -16,7 +16,7 @@ export const XLCard = ({
   urlToImage,
   exp,
   articleLike,
-  isRead
+  articleRead
 }: ArticleProps) => {
 
   const navigate = useNavigate();  
@@ -24,8 +24,8 @@ export const XLCard = ({
   
   const handleNavigate = () => {
     // 카드 클릭 시 상세 페이지로 이동하는 로직 구현
-    console.log(`Navigate to article ${articleId} ${isRead ? '(읽음)' : ''}`);
-    if (isRead) {
+    console.log(`Navigate to article ${articleId} ${articleRead ? '(읽음)' : ''}`);
+    if (articleRead) {
       navigate(`/report/${articleId}`);
     } else {
       navigate(`/translate/${articleId}`);
