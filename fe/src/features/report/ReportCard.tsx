@@ -4,7 +4,7 @@ import BookmarkIcon from '../../assets/icons/bookmark_fill.svg?react';
 
 export interface ReportCardProps {
   /** 문장 번호 표기 (Sentence 1, 2 ... ) */
-  sentenceNumber?: number;
+  sentenceNumber: number;
   /** 문제 설명(프롬프트 문장) */
   description: string;
   /** 사용자가 작성한 답 */
@@ -35,7 +35,7 @@ export const ReportCard: React.FC<ReportCardProps> = ({
   return (
     <div className={`rc-card ${isCorrect ? 'rc-card--success' : 'rc-card--error'}`}>
       <div className="rc-header">
-        <span className="rc-title">{`Sentence ${sentenceNumber ?? ''}`.trim()}</span>
+        <span className="rc-title">{sentenceNumber > 0 ? `Sentence ${sentenceNumber}` : 'Title'}</span>
         <button
           type="button"
           className={`rc-bookmark ${isBookmarked ? 'is-active' : ''}`}

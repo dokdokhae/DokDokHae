@@ -4,7 +4,7 @@ import { TranslationCard, type GrammarAnalysis } from '../features/translate/Tra
 import type { NewsToken } from '../features/translate/news';
 import { NewsButton } from '../features/translate/NewsButton';
 import { Button } from '../components/common/Button';
-import { getArticleDetail, likeArticle, unlikeArticle, bookmarkSentence, unbookmarkSentence, type ArticleDetailGetResponse, type TokenDto, evaluateArticle, postReadCompleteEvent } from '../services/api/article';
+import { getArticleDetail, likeArticle, unlikeArticle, bookmarkSentence, unbookmarkSentence, type ArticleDetailGetResponse, type TokenDto, postReadCompleteEvent } from '../services/api/article';
 import { useParams, useNavigate } from 'react-router-dom';
 
 export const TranslatePage: React.FC = () => {
@@ -323,14 +323,19 @@ export const TranslatePage: React.FC = () => {
                   return;
                 }
                 try {
-                  await evaluateArticle(article.id, {
-                    submissions: (article.sentences || []).map((s) => ({
-                      sentenceId: s.sentenceId,
-                      userTranslation: translations[s.sentenceId] || '',
-                    }))
+                  // 로딩 페이지로 즉시 이동 (평가 호출은 로딩 페이지에서 실행)
+                  setHasUnsavedChanges(false);
+                  navigate(`/evaluation/${articleId}`, {
+                    replace: true,
+                    state: {
+                      submissions: (article.sentences || []).map((s) => ({
+                        sentenceId: s.sentenceId,
+                        userTranslation: translations[s.sentenceId] || '',
+                      })),
+                    },
                   });
                 } catch (e) {
-                  console.error('채점 요청 실패', e);
+                  console.error('채점 페이지 이동 실패', e);
                 }
               }} 
               nonactive={false}
