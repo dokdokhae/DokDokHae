@@ -25,9 +25,9 @@ const RecommendPage = () => {
         if (meRes.data.data) {
           setName(meRes.data.data.name);
         }
-        if (articlesRes.data.data) {
-          setArticleList((prev) => [...prev, ...articlesRes.data.data.articles]);
-          setHasNext(articlesRes.data.data.hasNext);
+        if (articlesRes) {
+          setArticleList((prev) => [...prev, ...articlesRes.articles]);
+          setHasNext(articlesRes.hasNext);
         }
       } catch (error) {
         console.log("error", error);
@@ -55,10 +55,8 @@ const RecommendPage = () => {
     };
   }, [hasNext]);
 
-  console.log(articleList, articleList.length, articleList.slice(1));
   return (
     <Suspense fallback={<ListLoading />}>
-
       <div
         style={{
           display: 'flex',
@@ -69,7 +67,6 @@ const RecommendPage = () => {
         }}
         className="flex-item"
       >
-
         <div
           style={{
             display: 'flex',
