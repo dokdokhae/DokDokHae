@@ -98,3 +98,34 @@ export const getRecommendFeed = async (page: number) => {
   );
   return data.data;
 }
+
+export interface Submission {
+  sentenceId: number;
+  userTranslation: string;
+}
+
+export interface EvaluateRequest {
+  submissions: Submission[];
+}
+
+export const evaluateArticle = async (articleId: string, body: EvaluateRequest) => {
+  const { data } = await apiClient.post<ApiSuccessResponse<void>>(
+    `/api/ai/v1/articles/${encodeURIComponent(articleId)}/evaluate`,
+    body
+  );
+  return data.status;
+}
+
+export interface AiEventRequest {
+  articleId: string;
+  eventType: 'READ_COMPLETE';
+  timestamp: string;
+}
+
+export const postReadCompleteEvent = async (body: AiEventRequest) => {
+  const { data } = await apiClient.post<ApiSuccessResponse<void>>(
+    `/api/ai/v1/events`,
+    body
+  );
+  return data.status;
+};

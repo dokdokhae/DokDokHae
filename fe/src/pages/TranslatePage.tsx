@@ -4,7 +4,7 @@ import { TranslationCard, type GrammarAnalysis } from '../features/translate/Tra
 import type { NewsToken } from '../features/translate/news';
 import { NewsButton } from '../features/translate/NewsButton';
 import { Button } from '../components/common/Button';
-import { getArticleDetail, likeArticle, unlikeArticle, bookmarkSentence, unbookmarkSentence, type ArticleDetailGetResponse, type TokenDto } from '../services/api/article';
+import { getArticleDetail, likeArticle, unlikeArticle, bookmarkSentence, unbookmarkSentence, type ArticleDetailGetResponse, type TokenDto, evaluateArticle, postReadCompleteEvent } from '../services/api/article';
 import { useParams } from 'react-router-dom';
 
 export const TranslatePage: React.FC = () => {
@@ -15,9 +15,11 @@ export const TranslatePage: React.FC = () => {
   const [liked, setLiked] = React.useState<boolean>(false);
   const [scraps, setScraps] = React.useState<Set<number>>(new Set());
   const [translations, setTranslations] = React.useState<Record<number, string>>({});
+  const [readCompleteSent, setReadCompleteSent] = React.useState<boolean>(false);
 
   const leftRefs = React.useRef<Record<number, HTMLDivElement | null>>({});
   const rightRefs = React.useRef<Record<number, HTMLDivElement | null>>({});
+  const leftScrollContainerRef = React.useRef<HTMLDivElement | null>(null);
 
   const setLeftRef = (n: number) => (el: HTMLDivElement | null) => {
     leftRefs.current[n] = el;
@@ -29,9 +31,7 @@ export const TranslatePage: React.FC = () => {
   const scrollToLeft = (n: number) => leftRefs.current[n]?.scrollIntoView({ behavior: 'smooth', block: 'center' });
   const scrollToRight = (n: number) => rightRefs.current[n]?.scrollIntoView({ behavior: 'smooth', block: 'center' });
 
-  const articleId = React.useMemo(() => {
-    return useParams().articleId;
-  }, []);
+  const { articleId } = useParams();
 
   const mapToken = (t: TokenDto): NewsToken => ({
     text: t.text,
@@ -96,6 +96,29 @@ export const TranslatePage: React.FC = () => {
     return () => { mounted = false; };
   }, [articleId]);
 
+  // 왼쪽 스크롤 하단 도달 감지하여 이벤트 1회 전송
+  React.useEffect(() => {
+    const container = leftScrollContainerRef.current;
+    if (!container || !article) return;
+    const handler = async () => {
+      const nearBottom = container.scrollTop + container.clientHeight >= container.scrollHeight - 2;
+      if (nearBottom && !readCompleteSent) {
+        setReadCompleteSent(true);
+        try {
+          await postReadCompleteEvent({
+            articleId: article.id,
+            eventType: 'READ_COMPLETE',
+            timestamp: new Date().toISOString(),
+          });
+        } catch (e) {
+          console.error('읽기 완료 이벤트 전송 실패', e);
+        }
+      }
+    };
+    container.addEventListener('scroll', handler);
+    return () => container.removeEventListener('scroll', handler);
+  }, [readCompleteSent, article]);
+
   const handleLike = async () => {
     if (!article) return;
     const id = article.id;
@@ -156,13 +179,14 @@ export const TranslatePage: React.FC = () => {
   const leftSentences = article.sentences.slice(1).map((s) => ({
     sentenceNumber: s.sentenceId,
     originalText: s.text,
+    paragraphEnd: s.paragraphEnd,
   }));
 
   return (
     <div style={{ padding: '24px' }}>
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
         {/* 왼쪽 패널 */}
-        <div style={{ maxHeight: '80vh', overflowY: 'auto' }}>
+        <div style={{ maxHeight: '80vh', overflowY: 'auto' }} ref={leftScrollContainerRef}>
           <div style={{ padding: '8px' }}>
             <NewsLayout
               title={firstSentence?.text || ''}
@@ -237,7 +261,14 @@ export const TranslatePage: React.FC = () => {
           <div style={{ margin: '12px 0px', display: 'flex', justifyContent: 'center' }} >
             <Button 
               label="채점하기" 
-              onClick={() => {}} 
+              onClick={() => {
+                evaluateArticle(article.id, {
+                  submissions: Object.entries(translations).map(([sentenceId, translation]) => ({
+                    sentenceId: parseInt(sentenceId),
+                    userTranslation: translation,
+                  }))
+                });
+              }} 
               nonactive={!isAllTranslated}
             />
           </div>

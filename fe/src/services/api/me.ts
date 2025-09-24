@@ -57,3 +57,14 @@ export const updateBookMarkWords = async (word: string, wordStatus: string) => {
   );
   return data.data as unknown;
 };
+
+export const SignUp = async (score: number, categories: string[]) => {
+  const { data } = await apiClient.post<ApiSuccessResponse<void>>(
+    `/api/ai/v1/level-test`,
+    {
+      score: score,
+      categories: categories,
+    }
+  );
+  return data.status;
+}

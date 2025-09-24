@@ -24,7 +24,7 @@ export interface ReportDetailResponse {
 
 export const getReportDetail = async (articleId: string) => {
   const { data } = await apiClient.get<ApiSuccessResponse<ReportDetailResponse>>(
-    `/api/biz/v1/articles/${encodeURIComponent(articleId)}/read`
+    `/api/biz/v1/articles/${encodeURIComponent(articleId)}/report`
   );
   return data.data;
 };
