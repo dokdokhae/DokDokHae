@@ -1,4 +1,4 @@
-// import React from 'react';
+import React, { Suspense } from 'react';
 import { Outlet, createBrowserRouter, RouterProvider } from "react-router-dom";
 import { Header } from "./components/ui/Header";
 import TranslatePage from './pages/TranslatePage';
@@ -12,6 +12,7 @@ import HistoryPage from './pages/HistoryPage';
 import { InterestPage } from './pages/InterestPage';
 import LevelTestPage from './pages/levelTestPage';
 import ReportPage from './pages/ReportPage';
+const EyesLoading = React.lazy(() => import('./components/loading/eyesLoading'));
 import LandingPage from './pages/LandingPage';
 import ProtectRoute from './services/auth/ProtectRouter';
 import ReverseProtectRoute from "./services/auth/ReverseProtectRouter";
@@ -45,6 +46,14 @@ const router = createBrowserRouter([
       { path: "/mypage", element: <ProtectRoute><MyPage /></ProtectRoute> },
       { path: "/translate/:articleId", element: <ProtectRoute><TranslatePage /></ProtectRoute> },
       { path: "/report/:articleId", element: <ProtectRoute><ReportPage /></ProtectRoute> },
+      // 로딩 페이지는 코드 스플리팅 + 보호. 직접 URL 접근은 거부할 수 없으므로 state 검사 필요
+      { path: "/evaluation/:articleId", element: (
+        <ProtectRoute>
+          <Suspense>
+            <EyesLoading />
+          </Suspense>
+        </ProtectRoute>
+      ) },
       { path: "/vocabulary", element: <ProtectRoute><VocabularyPage /></ProtectRoute> },
     ],
   },
@@ -59,7 +68,9 @@ const router = createBrowserRouter([
 function App() {
   return (
     <>
-      <RouterProvider router={router} />
+      <Suspense>
+        <RouterProvider router={router} />
+      </Suspense>
     </>
   );
 };

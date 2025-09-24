@@ -15,6 +15,7 @@ export interface ReportSentence {
   modelTranslation: string;
   isCorrect: boolean;
   sentenceLike: boolean;
+  aiFeedback: string;
 }
 
 export interface ReportDetailResponse {

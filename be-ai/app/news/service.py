@@ -35,10 +35,10 @@ class NewsService:
         params = {
             "api-key": self.api_key,
             "from-date": "2020-01-01",
-            "to-date": today_str,
-            "show-fields": "body, headline, thumbnail",
+            "to-date": "2020-01-01",
+            "show-fields": "body,headline,thumbnail",
             "page": 2,
-            "page-size": 50,
+            "page-size": 2,
             "order-by": "newest",
         }
         try:
@@ -46,15 +46,17 @@ class NewsService:
                 response = await client.get(self.base_url, params=params)
                 response.raise_for_status()
                 data = response.json()
+                logger.info(data)
 
             articles_to_insert: list[dict] = []
             for result in data.get("response", {}).get("results", []):
                 body = result.get("fields", {}).get("body")
+                thumbnail = result.get("fields", {}).get("thumbnail", "")
                 if not body:
                     continue
 
                 byte_count = len(body.encode('utf-8'))
-                if byte_count < 6000:
+                if byte_count < 3000:
                     logger.info(f'Skip {result.get("webTitle", "")}')
                     continue
                 
@@ -75,7 +77,7 @@ class NewsService:
                     difficulty=None,
                     sentences=[],
                     category=category,
-                    url_to_image=result.get("fields", {}).get("thumbnail", ""),
+                    url_to_image=thumbnail,
                     embedding_vector=[],
                     view_7d=0,
                     like_7d=0,

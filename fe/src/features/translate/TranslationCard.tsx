@@ -62,7 +62,7 @@ export const TranslationCard: React.FC<TranslationCardProps> = ({
   originalText,
   translatedText = '',
   isBookmarked = false,
-  maxCharCount = 200,
+  maxCharCount = 300,
   grammarAnalysis = [],
   tokens = [],
   onToggleBookmark,

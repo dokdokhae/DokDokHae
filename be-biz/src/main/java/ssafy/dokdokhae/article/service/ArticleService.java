@@ -36,14 +36,15 @@ public class ArticleService {
 
 	public ArticleDetailGetResponse getArticleDetail(Member member, String articleId) {
 		Article article = articleAdapter.findById(articleId);
-		boolean isArticleLike = articleLikeAdapter.existByMemberAndArticle(member, article);
+		boolean articleLike = articleLikeAdapter.existByMemberAndArticle(member, article);
+		boolean articleRead = evaluateAdapter.existByMemberAndArticle(member, article);
 
 		Set<Integer> likedSentenceIds = sentenceBookmarkAdapter.findAllByMemberAndArticle(member, article).stream()
 			.map(SentenceBookmark::getSentenceId)
 			.collect(Collectors.toSet());
 
 		userEventPublisher.publishUserEvent(member.getId(), article.getId(), "OPEN", Instant.now());
-		return ArticleDetailGetResponse.of(article, isArticleLike, likedSentenceIds);
+		return ArticleDetailGetResponse.of(article, articleLike, articleRead, likedSentenceIds);
 	}
 
 	@Transactional(readOnly = true)
