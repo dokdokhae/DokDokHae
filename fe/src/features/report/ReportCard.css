@@ -63,7 +63,9 @@
 }
 
 .rc-row {
-  display: flex;
+  /* 고정 라벨 열 + 가변 값 열 */
+  display: grid;
+  grid-template-columns: 90px 1fr;
   gap: 12px;
   color: var(--color-neutral-dark-900);
 }
@@ -75,6 +77,12 @@
 .rc-label {
   font-weight: var(--font-weight-semibold);
   color: var(--color-neutral-dark-800);
+  white-space: nowrap; /* 라벨 줄바꿈 방지 */
+}
+
+.rc-value {
+  word-break: break-word;
+  white-space: pre-wrap;
 }
 
 .rc-feedback {

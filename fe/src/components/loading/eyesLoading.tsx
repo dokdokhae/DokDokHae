@@ -106,22 +106,27 @@ const EyesLoading: React.FC = () => {
         }
       `}</style>
 
-      {/* 상단 문구 */}
-      <div style={{ textAlign: 'center', marginBottom: 18, zIndex: 2 }}>
+      {/* 상단 문구 + 프로그레스 (상단 중앙 고정) */}
+      <div
+        style={{
+          position: 'fixed',
+          top: 24,
+          left: '50%',
+          transform: 'translateX(-50%)',
+          width: 'min(640px, 90vw)',
+          textAlign: 'center',
+          zIndex: 3,
+        }}
+      >
         <div className="h3" style={{ margin: 0, color: '#E5E7EB' }}>{steps[currentStep]}</div>
-        <div className="p1" style={{ marginTop: 6, color: '#9CA3AF' }}>채점 완료 시 자동으로 결과 화면으로 이동합니다</div>
+        <div className="p1" style={{ marginTop: 6, marginBottom: 10, color: '#9CA3AF' }}>
+          채점 완료 시 자동으로 결과 화면으로 이동합니다
+        </div>
+        <div className="progress-bar"><div className="progress-fill" style={{ width: `${Math.min(progress, 100)}%` }} /></div>
       </div>
-
-      {/* 프로그레스 */}
-      <div className="progress-bar" style={{ zIndex: 2 }}><div className="progress-fill" style={{ width: `${Math.min(progress, 100)}%` }} /></div>
 
       {/* 눈 건강 영역 */}
       <div className="arena">
-        {phase === 'submitted' && (
-          <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#D1D5DB', zIndex: 1 }}>
-            제출이 완료되었습니다
-          </div>
-        )}
         {phase === 'exercise' && blink > 0 && (
           <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column', gap: 8, zIndex: 1 }}>
             <div className="p1" style={{ color: '#D1D5DB' }}>눈을 5번 깜빡여보세요</div>
