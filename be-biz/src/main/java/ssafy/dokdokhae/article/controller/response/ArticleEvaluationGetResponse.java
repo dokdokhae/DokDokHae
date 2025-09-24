@@ -19,6 +19,7 @@ public record ArticleEvaluationGetResponse(
 		String sentence,
 		String userTranslation,
 		String modelTranslation,
+		String aiFeedback,
 		boolean isCorrect,
 		boolean sentenceLike
 	) {}
@@ -41,6 +42,7 @@ public record ArticleEvaluationGetResponse(
 					originalSentence.getText(),
 					userTranslation,
 					originalSentence.getTranslation(),
+					evaluation.getAiFeedback(),
 					isCorrect,
 					sentenceLike
 				);

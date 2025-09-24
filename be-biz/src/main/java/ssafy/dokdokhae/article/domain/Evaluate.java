@@ -33,6 +33,8 @@ public class Evaluate {
 
 	private List<EvaluateDetail> analysis;
 
+	private String feedback;
+
 	private LocalDateTime createdAt;
 	private LocalDateTime updatedAt;
 
@@ -41,5 +43,9 @@ public class Evaluate {
 			return this.score;
 		}
 		return this.score + article.getDifficulty();
+	}
+
+	public String getAiFeedback() {
+		return feedback;
 	}
 }
