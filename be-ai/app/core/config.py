@@ -22,7 +22,7 @@ class Settings(BaseSettings):
     
     # JWT 설정
     JWT_SECRET_KEY: str
-    JWT_ALGORITHM: str = "HS256"
+    JWT_ALGORITHM: str = "HS512"
     
     RECOMMEND_LEVEL_MARGIN: float = 10.0
     RECOMMEND_DEFAULT_CATEGORIES: list[str] = [
