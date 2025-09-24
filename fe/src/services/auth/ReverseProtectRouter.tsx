@@ -8,11 +8,11 @@ interface ReverseProtectRouteProps {
 export default function ReverseProtectRoute({
   children,
 }: ReverseProtectRouteProps) {
-  const isAuthenticated = localStorage.getItem("accessToken");
+  const isAuthenticated: string | null = localStorage.getItem("accessToken");
 
-  if (isAuthenticated) {
+  if (isAuthenticated !== null) {
     window.alert("잘못된 접근입니다.");
-    return <Navigate to="/" replace />;
+    return <Navigate to="/recommend" replace />;
   }
 
   return children;
