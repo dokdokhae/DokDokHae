@@ -63,6 +63,19 @@ export const VocabularyCard: React.FC<VocabularyCardProps> = ({
 
   const handleToggleMeaning = () => setShowMeaning((s) => !s);
 
+  // prettier-ignore
+  const posDisplayMap: { [key: string]: string } = {
+    '명사': 'n', 'noun': 'n',
+    '고유명사': 'n', 'proper noun': 'n',
+    '대명사': 'pron', 'pronoun': 'pron',
+    '동사': 'v', 'verb': 'v',
+    '형용사': 'adj', 'adjective': 'adj',
+    '부사': 'adv', 'adverb': 'adv',
+    '전치사': 'prep', 'preposition': 'prep',
+    '접속사': 'conj', 'conjunction': 'conj',
+    '감탄사': 'int', 'interjection': 'int',
+  };
+
   // 표시할 예문 소스(신규 examples 우선, 없으면 기존 단일 값)
   const activeExample = examples.length > 0
     ? examples[Math.min(examples.length, Math.max(1, currentExamplePage)) - 1]
@@ -115,8 +128,10 @@ export const VocabularyCard: React.FC<VocabularyCardProps> = ({
                 ? (
                   <span>
                     {meaningGroups.map((g, gi) => (
-                      <span key={gi} style={{ display: 'inline-block', marginRight: 12 }}>
-                        <strong style={{ marginRight: 6 }}>{g.pos}</strong>
+                      <span key={gi} style={{ display: 'inline-flex', alignItems: 'center', marginRight: 12 }}>
+                        <span className="vc-pos-badge">
+                          {posDisplayMap[g.pos.toLowerCase()] || g.pos.charAt(0)}
+                        </span>
                         <span>{g.meanings.join(', ')}</span>
                       </span>
                     ))}
