@@ -15,9 +15,10 @@ public record ArticleDetailGetResponse(
 	String status,
 	String rawContent,
 	boolean articleLike,
+	boolean articleRead,
 	List<SentenceDto> sentences
 ) {
-	public static ArticleDetailGetResponse of(Article article, boolean isArticleLike, Set<Integer> likedSentenceIds) {
+	public static ArticleDetailGetResponse of(Article article, boolean articleLike, boolean articleRead, Set<Integer> likedSentenceIds) {
 		List<SentenceDto> sentenceDtos = article.getSentences().stream()
 			.map(sentence -> SentenceDto.of(
 				sentence, likedSentenceIds.contains(sentence.getSentenceId())
@@ -32,7 +33,8 @@ public record ArticleDetailGetResponse(
 			article.getCategory(),
 			article.getStatus(),
 			article.getRawContent(),
-			isArticleLike,
+			articleLike,
+			articleRead,
 			sentenceDtos
 		);
 	}
