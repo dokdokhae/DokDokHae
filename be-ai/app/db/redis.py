@@ -19,8 +19,8 @@ async def write_event_to_stream(member_id: int, event: dict):
     data = {
         "member_id": str(member_id),
         "article_id": event.get("articleId") or "",
-        "event_type": event["eventType"],
-        "timestamp": event["timestamp"].isoformat(),
+        "event_type": event.get("eventType") or "",
+        "timestamp": event["timestamp"].isoformat() if event.get("timestamp") else datetime.now(timezone.utc).isoformat(),
     }
     await redis_client.xadd(EVENT_STREAM_KEY, data)
 
