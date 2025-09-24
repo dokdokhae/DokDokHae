@@ -125,6 +125,7 @@ const MyPage = () => {
             gap: "10px",
             justifyContent: "flex-start",
             alignItems: "flex-start",
+            overflowY: "auto",
           }}
         >
           <h3

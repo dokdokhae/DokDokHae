@@ -137,7 +137,8 @@ const SearchPage = () => {
           flexDirection: 'column',
           justifyContent: "center",
           alignItems: 'flex-start',
-          margin: "0 auto"
+          margin: "0 auto",
+          maxWidth: "1280px",
         }}
         className="flex-item"
       >
@@ -156,12 +157,35 @@ const SearchPage = () => {
           <div
             style={{
               display: "flex",
+              width: "100%",
               flexDirection: "column",
               gap: "10px",
               alignItems: "flex-start",
             }}
           >
-            <h2>"{keyword}" 검색 결과</h2>
+            <div
+              style={{
+                display: "flex",
+                flexDirection: "row",
+                width: "100%",
+                maxWidth: "1280px",
+              }}
+            >
+              <h2
+                style={{
+                  width: "content-fit",
+                  maxWidth: "calc(100% - 200px)",
+                  maxHeight: "46px",
+                  display: "-webkit-box",
+                  WebkitLineClamp: 1,
+                  WebkitBoxOrient: "vertical",
+                  overflow: "hidden",
+                  textOverflow: "ellipsis",
+                }}
+              >"{keyword}</h2>
+              <h2>" 검색 결과</h2>
+            </div>
+
             <p>{articleList.length}개의 기사를 찾았습니다.</p>
           </div>
           {/* 카테고리 필터링 */}
@@ -196,7 +220,7 @@ const SearchPage = () => {
           )}
         </div>
       </div>
-    </Suspense>
+    </Suspense >
   );
 };
 
