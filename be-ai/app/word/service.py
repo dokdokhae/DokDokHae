@@ -1,13 +1,12 @@
 import spacy
-import re
-import os
-import json
-import asyncio
+from fastapi import Depends
+from motor.motor_asyncio import AsyncIOMotorDatabase
 from datetime import datetime
 from app.models.embedding_model import SBERTEmbedder
 from app.models.translation_model import PapagoTranslator
+from app.models.process_model import Preprocessor
 from app.core.logging import logger
-from app.db.mongo import get_mongo
+from app.news.repository import ArticleRepository
 
 try:
     nlp = spacy.load("en_core_web_sm")
@@ -21,62 +20,69 @@ except OSError:
 #             json.dump(articles_to_insert, f, ensure_ascii=False, indent=2)
 #             f.write("\n")
 class WordService:
-    def __init__(self):
-        self.logger = logger
+    def __init__(
+        self,
+        repo: ArticleRepository,
+        embedding_model: SBERTEmbedder = Depends(SBERTEmbedder),
+        translator: PapagoTranslator = Depends(PapagoTranslator),
+        preprocessor: Preprocessor = Depends(Preprocessor),
+    ):
+        self.repo = repo
+        self.embedding_model = embedding_model
+        self.translator = translator
+        self.preprocessor = preprocessor
 
-        self.embedding_model = SBERTEmbedder()
-        self.translator = PapagoTranslator()
 
-    async def get_raw_articles(self):
-        article_collection = (await get_mongo())["article"]
-        cursor = article_collection.find({"status": "raw"})
-        raw_articles = []
-        async for article in cursor:
-            raw_articles.append(article)
-        return raw_articles
+    # async def get_raw_articles(self):
+    #     article_collection = (await get_mongo())["article"]
+    #     cursor = article_collection.find({"status": "raw"})
+    #     raw_articles = []
+    #     async for article in cursor:
+    #         raw_articles.append(article)
+    #     return raw_articles
 
-    async def update_article_data(self, article_id, update_fields):
-        article_collection = (await get_mongo())["article"]
-        update_doc = {"$set": update_fields}
-        await article_collection.update_one({"_id": article_id}, update_doc)
+    # async def update_article_data(self, article_id, update_fields):
+    #     article_collection = (await get_mongo())["article"]
+    #     update_doc = {"$set": update_fields}
+    #     await article_collection.update_one({"_id": article_id}, update_doc)
 
-    def _clean_text(self, text):
-        cleaned_text = re.sub(r'Related:.*\n', '', text, flags=re.IGNORECASE)
-        cleaned_text = re.sub(r'\s+', ' ', cleaned_text)
-        paragraphs = re.split(r'\n\s*\n', cleaned_text)
+    # def _clean_text(self, text):
+    #     cleaned_text = re.sub(r'Related:.*\n', '', text, flags=re.IGNORECASE)
+    #     cleaned_text = re.sub(r'\s+', ' ', cleaned_text)
+    #     paragraphs = re.split(r'\n\s*\n', cleaned_text)
 
-        return [p.strip() for p in paragraphs if p.strip()]
+    #     return [p.strip() for p in paragraphs if p.strip()]
     
-    async def _process_sentence(self, sentence, paragraph_end):
-        doc = nlp(sentence)
-        translation = await self.translator.translate(sentence)
-        tokens = []
-        for token in doc:
-            tokens.append({
-                "text": token.text,
-                "lemma": token.lemma_,
-                "ner_tag": token.ent_type_ if token.ent_type_ else "0",
-                "dep_tag": token.dep_,
-                "head_token_text": token.head.text,
-            })
-        return {
-            "text": sentence,
-            "tokens": tokens,
-            "translation": translation,
-            "is_paragraph_end": paragraph_end,
-        }
+    # async def _process_sentence(self, sentence, paragraph_end):
+    #     doc = nlp(sentence)
+    #     translation = await self.translator.translate(sentence)
+    #     tokens = []
+    #     for token in doc:
+    #         tokens.append({
+    #             "text": token.text,
+    #             "lemma": token.lemma_,
+    #             "ner_tag": token.ent_type_ if token.ent_type_ else "0",
+    #             "dep_tag": token.dep_,
+    #             "head_token_text": token.head.text,
+    #         })
+    #     return {
+    #         "text": sentence,
+    #         "tokens": tokens,
+    #         "translation": translation,
+    #         "is_paragraph_end": paragraph_end,
+    #     }
     
     async def process_news_article(self, article):
         title = article.get("title", "")
         logger.info(f"Processing article: {title}")
 
         try:
-            paragraphs = self._clean_text(article["raw_content"])
+            paragraphs = self.preprocessor.clean_text(article["raw_content"])
 
             processed_sentences = []
             text_for_embedding = ""
 
-            title_data = await self._process_sentence(title, False)
+            title_data = await self.preprocessor.process_sentence(title, False)
             title_data["sentence_id"] = 0
             processed_sentences.append(title_data)
             text_for_embedding += " " + title
@@ -93,7 +99,7 @@ class WordService:
 
                     is_paragraph_end = (i == len(paragraphs) -1 and j == len(list(doc.sents)) - 1) or (j == len(list(doc.sents)) -1)
 
-                    sentence_data = await self._process_sentence(sentence_text, is_paragraph_end)
+                    sentence_data = await self.preprocessor.process_sentence(sentence_text, is_paragraph_end)
 
                     sentence_data["sentence_id"] = sentence_id
 
@@ -110,7 +116,18 @@ class WordService:
                 "embedding_vector": embedding_vector,
             }
 
-            await self.update_article_data(article["_id"], article_update)
+            await self.repo.update_article_data(self.db, article["_id"], article_update)
 
         except Exception as e:
             logger.error(f"Error cleaning content for article {title}: {e}")
+
+    async def process_raw_articles(self):
+        articles = await self.repo.get_raw_articles()
+        if not articles:
+            logger.info("전처리할 기사가 없습니다")
+            return
+        
+        for article in articles:
+            await self.process_news_article(article)
+        
+        

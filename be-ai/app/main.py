@@ -17,19 +17,33 @@ from app.word.service import WordService
 from app.common.utils import fail, success
 from app.recommend.repository import RecommendRepository
 from app.recommend.service import RecommendService
+from app.news.repository import ArticleRepository
+from app.models.process_model import Preprocessor
+from app.models.embedding_model import SBERTEmbedder
+from app.models.translation_model import PapagoTranslator
 from app.core.logging import logger
 
 async def collect_news():
-    news_service = NewsService()
+    db = await get_mongo()
+    repo = ArticleRepository(db)
+    news_service = NewsService(repo=repo, model=Preprocessor(), api_key=settings.GUARDIAN_KEY)
     await news_service.fetch_api_news()
+
+    word_service = WordService(
+        repo=repo,
+        embedding_model=SBERTEmbedder(),
+        translator=PapagoTranslator(),
+        preprocessor=Preprocessor(),
+    )
+    await word_service.process_news_article()
     
-async def news_collection_and_preprocess():
-    NewsService().fetch_api_news()
-    ### mongo db 연결 전
-    service = WordService(output_dir="output")
-    articles = service.get_raw_articles("c:/PJT/S13P21A104/be-ai/articles.txt")
-    for article in articles:
-        await service.process_news_article(article)
+# async def news_collection_and_preprocess():
+#     NewsService().fetch_api_news()
+#     ### mongo db 연결 전
+#     service = WordService(output_dir="output")
+#     articles = service.get_raw_articles("c:/PJT/S13P21A104/be-ai/articles.txt")
+#     for article in articles:
+#         await service.process_news_article(article)
 
 async def run_popularity_batch():
     mongo = await get_mongo()
