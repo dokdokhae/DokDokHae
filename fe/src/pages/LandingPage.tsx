@@ -46,7 +46,7 @@ const mockArticles = [
     urlToImage: "https://picsum.photos/400?random=1",
     exp: 42,
     articleLike: false,
-    isRead: false,
+    articleRead: false,
   },
   {
     articleId: 102,
@@ -58,7 +58,7 @@ const mockArticles = [
     urlToImage: "https://picsum.photos/400?random=2",
     exp: 35,
     articleLike: true,
-    isRead: true,
+    articleRead: true,
   }
 ];
 
