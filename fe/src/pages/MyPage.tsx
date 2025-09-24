@@ -22,16 +22,18 @@ const myPageLinks: Array<"vocabulary" | "likes" | "history"> = [
 const MyPage = () => {
 
   const navigate = useNavigate();
-  const [name, setName] = useState<string>("사용자");
+  const [name, setName] = useState<string | null>(null);
   const [exp, setExp] = useState<Exp | null>(null);
+  const [isLoading, setIsLoading] = useState<boolean>(true);
 
   const handleNavigate = (targetPage: string) => {
-    
+
     navigate(`/${targetPage}`);
   };
 
   useEffect(() => {
     const fetchData = async () => {
+      setIsLoading(true);
       try {
         const [meRes, scoreRes] = await Promise.all([
           apiClient.get("/api/biz/v1/me"),
@@ -45,11 +47,60 @@ const MyPage = () => {
           setExp(scoreRes.data.data);
         }
       } catch (error) {
-        console.log("error", error);
-      }
+        console.log("내 정보 조회 실패:", error);
+      } finally {
+        setIsLoading(false);
+      };
     }
     fetchData();
   }, []);
+
+
+  if (isLoading) {
+    return (
+      <div>
+        <div style={{
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          justifyContent: "center",
+          height: "300px",
+          gap: "24px"
+        }}>
+          <p style={{ fontSize: "1.2rem", color: "#888" }}>로딩 중입니다...</p>
+          <div style={{
+            display: "flex",
+            gap: "12px",
+            height: "32px",
+            alignItems: "flex-end"
+          }}>
+            {[0, 1, 2].map(i => (
+              <span
+                key={i}
+                style={{
+                  display: "inline-block",
+                  width: "12px",
+                  height: "12px",
+                  borderRadius: "50%",
+                  background: "var(--color-primary-500)",
+                  animation: `bounce 1s infinite`,
+                  animationDelay: `${i * 0.2}s`
+                }}
+              />
+            ))}
+            <style>
+              {`
+              @keyframes bounce {
+                0%, 80%, 100% { transform: translateY(0); }
+                40% { transform: translateY(-16px); }
+              }
+            `}
+            </style>
+          </div>
+        </div>
+      </div>
+    );
+  };
 
   return (
     <div
@@ -96,7 +147,6 @@ const MyPage = () => {
             borderRadius: "6px 6px 0px 0px",
             justifyContent: "space-between",
             alignItems: "center",
-            // alignContent: "center",
             overflow: "hidden",
             padding: "0px 3px",
           }}
