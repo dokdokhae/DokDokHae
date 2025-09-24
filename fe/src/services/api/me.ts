@@ -60,21 +60,12 @@ export const updateBookMarkWords = async (word: string, wordStatus: string) => {
 };
 
 export const SignUp = async (score: number, categories: string[]) => {
-  const response = await axios({
-    method: "post",
-    url: `http://localhost:8000/api/v1/ai/level-test`,
-    withCredentials: true,
-    timeout: 10000,
-    headers: {
-      "Authorization": localStorage.getItem("accessToken"),
-      "Content-Type": "application/json",
-      "X-User-Id": 1,
-    },
-    data: {
+  const { data } = await apiClient.post<ApiSuccessResponse<void>>(
+    `/api/ai/v1/level-test`,
+    {
       score: score,
       categories: categories,
     }
-  });
-  
-  return response;
+  );
+  return data.status;
 }

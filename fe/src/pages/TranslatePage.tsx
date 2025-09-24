@@ -105,7 +105,11 @@ export const TranslatePage: React.FC = () => {
       if (nearBottom && !readCompleteSent) {
         setReadCompleteSent(true);
         try {
-          await postReadCompleteEvent(article.id);
+          await postReadCompleteEvent({
+            articleId: article.id,
+            eventType: 'READ_COMPLETE',
+            timestamp: new Date().toISOString(),
+          });
         } catch (e) {
           console.error('읽기 완료 이벤트 전송 실패', e);
         }

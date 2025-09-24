@@ -109,36 +109,22 @@ export interface EvaluateRequest {
 }
 
 export const evaluateArticle = async (articleId: string, body: EvaluateRequest) => {
-  const response = await axios({
-    method: "post",
-    url: `http://localhost:8000/api/ai/v1/articles/${articleId}/evaluate`,
-    withCredentials: true,
-
-    headers: {
-      "Authorization": localStorage.getItem("accessToken"),
-      "Content-Type": "application/json",
-      "X-User-Id": 1,
-    },
-    data: body
-  });
-  
-  return response;
+  const { data } = await apiClient.post<ApiSuccessResponse<void>>(
+    `/api/ai/v1/articles/${encodeURIComponent(articleId)}/evaluate`,
+    body
+  );
+  return data.status;
 }
 
 export interface AiEventRequest {
   articleId: string;
-  type: 'READ_COMPLETE';
+  eventType: 'READ_COMPLETE';
   timestamp: string;
 }
 
-export const postReadCompleteEvent = async (articleId: string) => {
-  const body: AiEventRequest = {
-    articleId,
-    type: 'READ_COMPLETE',
-    timestamp: new Date().toISOString(),
-  };
+export const postReadCompleteEvent = async (body: AiEventRequest) => {
   const { data } = await apiClient.post<ApiSuccessResponse<void>>(
-    `/api/v1/ai/events`,
+    `/api/ai/v1/events`,
     body
   );
   return data.status;
