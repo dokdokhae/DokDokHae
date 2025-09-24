@@ -10,7 +10,7 @@ import { useParams } from 'react-router-dom';
 export const TranslatePage: React.FC = () => {
   const [selected, setSelected] = React.useState<number | null>(null);
   const [article, setArticle] = React.useState<ArticleDetailGetResponse | null>(null);
-  const [loading, setLoading] = React.useState<boolean>(true);
+  // const [loading, setLoading] = React.useState<boolean>(true);
   const [error, setError] = React.useState<string | null>(null);
   const [liked, setLiked] = React.useState<boolean>(false);
   const [scraps, setScraps] = React.useState<Set<number>>(new Set());
@@ -65,12 +65,12 @@ export const TranslatePage: React.FC = () => {
     let mounted = true;
     (async () => {
       if (!articleId) {
-        setLoading(false);
+        // setLoading(false);
         setError('articleId가 필요합니다.');
         return;
       }
       try {
-        setLoading(true);
+        // setLoading(true);
         const data = await getArticleDetail(articleId);
         if (!mounted) return;
         setArticle(data);
@@ -90,7 +90,7 @@ export const TranslatePage: React.FC = () => {
         if (!mounted) return;
         setError(e?.message ?? '기사 로드 실패');
       } finally {
-        if (mounted) setLoading(false);
+        // if (mounted) setLoading(false);
       }
     })();
     return () => { mounted = false; };
@@ -165,9 +165,9 @@ export const TranslatePage: React.FC = () => {
     return sentenceTranslations.every((t) => t.length > 0);
   }, [translations, article]);
 
-  if (loading) {
-    return <div style={{ padding: '24px' }}>불러오는 중...</div>;
-  }
+  // if (loading) {
+  //   return <div style={{ padding: '24px' }}>불러오는 중...</div>;
+  // }
   if (error) {
     return <div style={{ padding: '24px', color: 'var(--color-error-900)' }}>{error}</div>;
   }

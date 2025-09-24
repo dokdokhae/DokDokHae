@@ -25,7 +25,7 @@ type MappedWord = {
 export const VocabularyPage: React.FC = () => {
   const [activeTab, setActiveTab] = useState<TabType>('all');
   const [words, setWords] = useState<MappedWord[]>([]);
-  const [loading, setLoading] = useState<boolean>(false);
+  // const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
 
   const learnedParam = useMemo(() => {
@@ -38,7 +38,7 @@ export const VocabularyPage: React.FC = () => {
     let mounted = true;
     (async () => {
       try {
-        setLoading(true);
+        // setLoading(true);
         setError(null);
         const data = await getBookMarkWords(learnedParam);
         if (!mounted) return;
@@ -69,7 +69,7 @@ export const VocabularyPage: React.FC = () => {
         if (!mounted) return;
         setError(e?.message ?? '단어 목록을 불러오지 못했습니다.');
       } finally {
-        if (mounted) setLoading(false);
+        // if (mounted) setLoading(false);
       }
     })();
     return () => { mounted = false; };
@@ -130,9 +130,9 @@ export const VocabularyPage: React.FC = () => {
 
   const filteredWords = getFilteredWords();
 
-  if (loading) {
-    return <div style={{ padding: '24px' }}>불러오는 중...</div>;
-  }
+  // if (loading) {
+  //   return <div style={{ padding: '24px' }}>불러오는 중...</div>;
+  // }
   if (error) {
     return <div style={{ padding: '24px', color: 'var(--color-error-900)' }}>{error}</div>;
   }
