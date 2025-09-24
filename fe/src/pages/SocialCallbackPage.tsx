@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { handleSocialLoginCallback } from '../services/api/auth';
 import logoError from '../assets/images/logo_error.png';
+import { getTestInit } from '../services/api/me';
 
 const SocialCallbackPage: React.FC = () => {
   const [loading, setLoading] = useState(true);
@@ -11,7 +12,17 @@ const SocialCallbackPage: React.FC = () => {
       setLoading(true);
       setError(null);
       await handleSocialLoginCallback();
-      window.location.href = '/';
+
+
+      const testInit = await getTestInit();
+      if (!testInit) {
+        window.location.href = '/interest';
+      } else {
+        window.location.href = '/';
+      }
+
+      // setLoading(false);
+
     } catch (err) {
       console.error('소셜 로그인 콜백 처리 실패:', err);
       setError(err instanceof Error ? err.message : '로그인 처리 중 오류가 발생했습니다.');
