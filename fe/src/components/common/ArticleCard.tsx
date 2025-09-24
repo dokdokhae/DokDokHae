@@ -25,7 +25,7 @@ export interface ArticleProps {
   /** 좋아요 여부 */
   articleLike: boolean;
   /** 읽었는지 여부 */
-  isRead: boolean;
+  articleRead: boolean;
 };
 
 
@@ -38,14 +38,14 @@ export const ArticleCard = ({
   urlToImage,
   exp,
   articleLike,
-  isRead
+  articleRead
 }: ArticleProps) => {
   const navigate = useNavigate();
 
   const handleNavigate = () => {
     // 카드 클릭 시 상세 페이지로 이동하는 로직 구현
-    console.log(`Navigate to article ${articleId} ${isRead ? '(읽음)' : ''}`);
-    if (isRead) {
+    console.log(`Navigate to article ${articleId} ${articleRead ? '(읽음)' : ''}`);
+    if (articleRead) {
       navigate(`/report/${articleId}`);
     } else {
       navigate(`/translate/${articleId}`);

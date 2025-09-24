@@ -9,50 +9,6 @@ import "./ListStyle.css";
 import ListLoading from "./ListLoading";
 import { getSearchResult } from "../services/api/article";
 
-// api 요청해서 받아올 것.
-// const dummy: ArticleProps[] = [
-//   {
-//     articleId: 1,
-//     title: "AI breakthroughs in 2025 are reshaping the tech landscape AI breakthroughs in 2025 are reshaping the tech landscape AI breakthroughs in 2025 are reshaping the tech landscape",
-//     description: "Discover how AI is transforming industries worldwide.",
-//     category: "Science & Technology",
-//     publishedAt: "2025-09-01",
-//     // author: "BBC News",
-//     url: "https://www.bbc.co.uk/news/articles/ai-2025",
-//     urlToImage: "https://picsum.photos/400?random=3",
-//     exp: 3,
-//     articleLike: true,
-//     isRead: false,
-//   },
-//   {
-//     articleId: 2,
-//     title: "Global markets see unexpected growth in Q3",
-//     description: "Stock exchanges are reporting a surprising rebound.",
-//     category: "Business & Economy",
-//     publishedAt: "2025-08-28",
-//     // author: "Financial Ti/mes",
-//     url: "https://www.ft.com/content/markets-growth",
-//     urlToImage: "https://picsum.photos/400?random=10",
-//     exp: 3,
-//     articleLike: true,
-//     isRead: true,
-//   },
-//   {
-//     articleId: 3,
-//     title: "New discoveries in quantum computing",
-//     description: "Scientists have developed faster algorithms for quantum processors.",
-//     category: "Culture & Arts",
-//     publishedAt: "2025-08-20",
-//     // author: "Nature",
-//     url: "https://www.nature.com/articles/quantum-2025",
-//     urlToImage: "https://picsum.photos/400?random=4",
-//     exp: 3,
-//     articleLike: true,
-//     isRead: true,
-//   },
-// ];
-
-
 
 const categoryInitialStates: CategoryProps[] = [
   { item: "News & Politics", state: "deactivated" },
