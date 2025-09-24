@@ -4,10 +4,15 @@ import { useNavigate } from "react-router-dom";
 
 const NotFoundPage = () => {
   const navigate = useNavigate();
+  const isAuthenticated: string | null = localStorage.getItem("accessToken");
 
   const navigateHome = () => {
-    navigate("/", { replace: true })
-  }
+    if (isAuthenticated === null) {
+      navigate("/", { replace: true })
+    } else {
+      navigate("/recommend", { replace: true })
+    };
+  };
 
   return (
     <div

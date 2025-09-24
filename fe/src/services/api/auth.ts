@@ -57,7 +57,7 @@ export const logout = async () => {
     // axios 인스턴스의 기본 헤더에서도 토큰 제거
     delete apiClient.defaults.headers.common['Authorization'];
     // 랜딩페이지로 이동 필요함
-    window.location.href = '/landing';
+    window.location.href = '/';
   } catch (error) {
     console.error('로그아웃 실패:', error);
     throw error;

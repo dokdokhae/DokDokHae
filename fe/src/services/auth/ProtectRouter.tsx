@@ -6,15 +6,15 @@ interface ProtectRouteProps {
 }
 
 export default function ProtectRoute({ children }: ProtectRouteProps) {
-  const isAuthenticated = localStorage.getItem("accessToken");
+  const isAuthenticated: string | null = localStorage.getItem("accessToken");
 
-  if (!isAuthenticated) {
-    localStorage.setItem(
-      "redirectPath",
-      window.location.pathname + window.location.search,
-    );
+  if (isAuthenticated === null) {
+    // localStorage.setItem(
+    //   "redirectPath",
+    //   window.location.pathname + window.location.search,
+    // );
     window.alert("로그인 후 사용할 수 있습니다.");
-    return <Navigate to="/landing" replace />;
+    return <Navigate to="/" replace />;
   }
 
   return children;
