@@ -16,6 +16,7 @@ export const TranslatePage: React.FC = () => {
   const [scraps, setScraps] = React.useState<Set<number>>(new Set());
   const [translations, setTranslations] = React.useState<Record<number, string>>({});
   const [readCompleteSent, setReadCompleteSent] = React.useState<boolean>(false);
+  const [hasUnsavedChanges, setHasUnsavedChanges] = React.useState<boolean>(false);
 
   const leftRefs = React.useRef<Record<number, HTMLDivElement | null>>({});
   const rightRefs = React.useRef<Record<number, HTMLDivElement | null>>({});
@@ -125,7 +126,36 @@ export const TranslatePage: React.FC = () => {
     };
     container.addEventListener('scroll', handler);
     return () => container.removeEventListener('scroll', handler);
-  }, [readCompleteSent, article]);
+   }, [readCompleteSent, article]);
+
+  // 뒤로가기/페이지 이탈 시 경고
+  React.useEffect(() => {
+    const handleBeforeUnload = (e: BeforeUnloadEvent) => {
+      if (hasUnsavedChanges) {
+        e.preventDefault();
+        e.returnValue = '변경 사항이 저장되지 않습니다. 정말 나가시겠습니까?';
+        return e.returnValue;
+      }
+    };
+
+    const handlePopState = () => {
+      if (hasUnsavedChanges) {
+        const confirmed = window.confirm('변경 사항이 저장되지 않습니다. 정말 나가시겠습니까?');
+        if (!confirmed) {
+          // 뒤로가기 취소: 현재 페이지로 다시 이동
+          window.history.pushState(null, '', window.location.pathname);
+        }
+      }
+    };
+
+    window.addEventListener('beforeunload', handleBeforeUnload);
+    window.addEventListener('popstate', handlePopState);
+
+    return () => {
+      window.removeEventListener('beforeunload', handleBeforeUnload);
+      window.removeEventListener('popstate', handlePopState);
+    };
+  }, [hasUnsavedChanges]);
 
   const handleLike = async () => {
     if (!article) return;
@@ -166,6 +196,7 @@ export const TranslatePage: React.FC = () => {
 
   const handleTranslationChange = (sentenceNumber: number, text: string) => {
     setTranslations(prev => ({ ...prev, [sentenceNumber]: text }));
+    setHasUnsavedChanges(true);
   };
 
   // const isAllTranslated = React.useMemo(() => {
