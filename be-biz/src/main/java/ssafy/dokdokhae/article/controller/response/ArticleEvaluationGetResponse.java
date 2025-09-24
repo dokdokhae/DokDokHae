@@ -42,7 +42,7 @@ public record ArticleEvaluationGetResponse(
 					originalSentence.getText(),
 					userTranslation,
 					originalSentence.getTranslation(),
-					evaluation.getAiFeedback(),
+					evalDetail == null ? null : evalDetail.getFeedback(),
 					isCorrect,
 					sentenceLike
 				);
