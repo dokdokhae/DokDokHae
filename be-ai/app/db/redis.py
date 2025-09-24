@@ -18,8 +18,8 @@ EVENT_CONSUMER = "fastapi_consumer"
 async def write_event_to_stream(member_id: int, event: dict):
     data = {
         "member_id": str(member_id),
-        "article_id": event.get("article_id") or "",
-        "event_type": event["event_type"],
+        "article_id": event.get("articleId") or "",
+        "event_type": event["eventType"],
         "timestamp": event["timestamp"].isoformat(),
     }
     await redis_client.xadd(EVENT_STREAM_KEY, data)
