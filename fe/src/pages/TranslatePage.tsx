@@ -17,6 +17,7 @@ export const TranslatePage: React.FC = () => {
   const [translations, setTranslations] = React.useState<Record<number, string>>({});
   const [readCompleteSent, setReadCompleteSent] = React.useState<boolean>(false);
   const [hasUnsavedChanges, setHasUnsavedChanges] = React.useState<boolean>(false);
+  const [isLoading, setIsLoading] = React.useState<boolean>(true);
 
   const leftRefs = React.useRef<Record<number, HTMLDivElement | null>>({});
   const rightRefs = React.useRef<Record<number, HTMLDivElement | null>>({});
@@ -68,12 +69,14 @@ export const TranslatePage: React.FC = () => {
     (async () => {
       if (!articleId) {
         // setLoading(false);
+        setIsLoading(false);
         setError('articleId가 필요합니다.');
         return;
       }
       
       try {
         // setLoading(true);
+        setIsLoading(true);
         const data = await getArticleDetail(articleId);
         if (!mounted) return;
         // Guard: 이미 읽음이면 리포트 페이지로 리다이렉트
@@ -100,6 +103,7 @@ export const TranslatePage: React.FC = () => {
         setError(e?.message ?? '기사 로드 실패');
       } finally {
         // if (mounted) setLoading(false);
+        if (mounted) setIsLoading(false);
       }
     })();
     return () => { mounted = false; };
@@ -221,6 +225,53 @@ export const TranslatePage: React.FC = () => {
   // if (loading) {
   //   return <div style={{ padding: '24px' }}>불러오는 중...</div>;
   // }
+
+  if (isLoading) {
+    return (
+      <div>
+        <div style={{
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          justifyContent: "center",
+          height: "300px",
+          gap: "24px"
+        }}>
+          <p style={{ fontSize: "1.2rem", color: "#888" }}>로딩 중입니다...</p>
+          <div style={{
+            display: "flex",
+            gap: "12px",
+            height: "32px",
+            alignItems: "flex-end"
+          }}>
+            {[0, 1, 2].map(i => (
+              <span
+                key={i}
+                style={{
+                  display: "inline-block",
+                  width: "12px",
+                  height: "12px",
+                  borderRadius: "50%",
+                  background: "var(--color-primary-500)",
+                  animation: `bounce 1s infinite`,
+                  animationDelay: `${i * 0.2}s`
+                }}
+              />
+            ))}
+            <style>
+              {`
+              @keyframes bounce {
+                0%, 80%, 100% { transform: translateY(0); }
+                40% { transform: translateY(-16px); }
+              }
+            `}
+            </style>
+          </div>
+        </div>
+      </div>
+    );
+  };
+
   if (error) {
     return <div style={{ padding: '24px', color: 'var(--color-error-900)' }}>{error}</div>;
   }

@@ -27,6 +27,7 @@ export const VocabularyPage: React.FC = () => {
   const [words, setWords] = useState<MappedWord[]>([]);
   // const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
+  const [isLoading, setIsLoading] = useState<boolean>(true);
 
   const learnedParam = useMemo(() => {
     if (activeTab === 'unlearned') return 'STUDYING';
@@ -39,6 +40,7 @@ export const VocabularyPage: React.FC = () => {
     (async () => {
       try {
         // setLoading(true);
+        setIsLoading(true);
         setError(null);
         const data = await getBookMarkWords(learnedParam);
         if (!mounted) return;
@@ -70,6 +72,7 @@ export const VocabularyPage: React.FC = () => {
         setError(e?.message ?? '단어 목록을 불러오지 못했습니다.');
       } finally {
         // if (mounted) setLoading(false);
+        if (mounted) setIsLoading(false);
       }
     })();
     return () => { mounted = false; };
@@ -129,6 +132,52 @@ export const VocabularyPage: React.FC = () => {
   };
 
   const filteredWords = getFilteredWords();
+  if (isLoading) {
+    return (
+      <div>
+        <div style={{
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          justifyContent: "center",
+          height: "300px",
+          gap: "24px"
+        }}>
+          <p style={{ fontSize: "1.2rem", color: "#888" }}>로딩 중입니다...</p>
+          <div style={{
+            display: "flex",
+            gap: "12px",
+            height: "32px",
+            alignItems: "flex-end"
+          }}>
+            {[0, 1, 2].map(i => (
+              <span
+                key={i}
+                style={{
+                  display: "inline-block",
+                  width: "12px",
+                  height: "12px",
+                  borderRadius: "50%",
+                  background: "var(--color-primary-500)",
+                  animation: `bounce 1s infinite`,
+                  animationDelay: `${i * 0.2}s`
+                }}
+              />
+            ))}
+            <style>
+              {`
+              @keyframes bounce {
+                0%, 80%, 100% { transform: translateY(0); }
+                40% { transform: translateY(-16px); }
+              }
+            `}
+            </style>
+          </div>
+        </div>
+      </div>
+    );
+  };
+
 
   // if (loading) {
   //   return <div style={{ padding: '24px' }}>불러오는 중...</div>;
@@ -149,10 +198,10 @@ export const VocabularyPage: React.FC = () => {
         padding: '24px'
       }}>
         {/* 페이지 제목 */}
-        <h2 className="h2" 
-        style={{
-          margin: '0 0 24px 0'
-        }}>
+        <h2 className="h2"
+          style={{
+            margin: '0 0 24px 0'
+          }}>
           나의 단어장
         </h2>
 
@@ -220,7 +269,7 @@ export const VocabularyPage: React.FC = () => {
             ))
           ) : (
             <p className="p1">
-                저장된 단어가 없어요! 공부하러 가볼까요?
+              저장된 단어가 없어요! 공부하러 가볼까요?
             </p>
           )}
         </div>

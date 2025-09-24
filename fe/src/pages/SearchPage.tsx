@@ -3,10 +3,9 @@ import ErrorIcon from "../assets/icons/error_24dp_1F1F1F_FILL1_wght400_GRAD0_ops
 import { CategoryGroup } from "../features/search/CategoryGroup";
 import type { ArticleProps } from "../components/common/ArticleCard";
 import { ArticleCard } from "../components/common/ArticleCard";
-import { Suspense, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import type { CategoryProps } from "../features/search/Category";
 import "./ListStyle.css";
-import ListLoading from "./ListLoading";
 import { getSearchResult } from "../services/api/article";
 
 
@@ -26,6 +25,7 @@ const SearchPage = () => {
   const [articleList, setArticleList] = useState<ArticleProps[]>([]);
   const [categories, setCategories] = useState<CategoryProps[]>(categoryInitialStates);
   const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
+  const [isLoading, setIsLoading] = useState<boolean>(true);
 
   const [searchParams] = useSearchParams()
   const keyword = searchParams.get("keyword") || "";
@@ -34,12 +34,14 @@ const SearchPage = () => {
   // keywordrk 변경될 때마다 categories를 업데이트
   useEffect(() => {
     const fetchData = async () => {
+      setIsLoading(true);
       try {
         const response = await getSearchResult(keyword);
+
         if (response.articles) {
           setArticleList(response.articles)
-          // 카테고리 상태 업데이트
 
+          // 카테고리 상태 업데이트
           const responseCategories = new Set(response.articles.map((article: ArticleProps) => article.category));
 
           setCategories(
@@ -53,6 +55,8 @@ const SearchPage = () => {
         }
       } catch (error) {
         console.log("검색 요청 실패:", error);
+      } finally {
+        setIsLoading(false);
       };
     };
     fetchData();
@@ -83,100 +87,143 @@ const SearchPage = () => {
     });
   };
 
+  if (isLoading) {
+    return (
+      <div>
+        <div style={{
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          justifyContent: "center",
+          height: "300px",
+          gap: "24px"
+        }}>
+          <p style={{ fontSize: "1.2rem", color: "#888" }}>로딩 중입니다...</p>
+          <div style={{
+            display: "flex",
+            gap: "12px",
+            height: "32px",
+            alignItems: "flex-end"
+          }}>
+            {[0, 1, 2].map(i => (
+              <span
+                key={i}
+                style={{
+                  display: "inline-block",
+                  width: "12px",
+                  height: "12px",
+                  borderRadius: "50%",
+                  background: "var(--color-primary-500)",
+                  animation: `bounce 1s infinite`,
+                  animationDelay: `${i * 0.2}s`
+                }}
+              />
+            ))}
+            <style>
+              {`
+              @keyframes bounce {
+                0%, 80%, 100% { transform: translateY(0); }
+                40% { transform: translateY(-16px); }
+              }
+            `}
+            </style>
+          </div>
+        </div>
+      </div>
+    );
+  };
+
 
   return (
-    <Suspense fallback={<ListLoading />}>
-
+    <div
+      style={{
+        display: 'flex',
+        flexDirection: 'column',
+        justifyContent: "center",
+        alignItems: 'flex-start',
+        margin: "0 auto",
+        maxWidth: "1280px",
+      }}
+      className="flex-item"
+    >
       <div
         style={{
+          width: "100%",
           display: 'flex',
           flexDirection: 'column',
           justifyContent: "center",
           alignItems: 'flex-start',
-          margin: "0 auto",
-          maxWidth: "1280px",
+          padding: '50px 0',
+          gap: '20px',
         }}
-        className="flex-item"
       >
+        {/* 검색어와 결과의 길이 */}
         <div
           style={{
+            display: "flex",
             width: "100%",
-            display: 'flex',
-            flexDirection: 'column',
-            justifyContent: "center",
-            alignItems: 'flex-start',
-            padding: '50px 0',
-            gap: '20px',
+            flexDirection: "column",
+            gap: "10px",
+            alignItems: "flex-start",
           }}
         >
-          {/* 검색어와 결과의 길이 */}
           <div
             style={{
               display: "flex",
+              flexDirection: "row",
               width: "100%",
-              flexDirection: "column",
-              gap: "10px",
-              alignItems: "flex-start",
+              maxWidth: "1280px",
             }}
           >
-            <div
+            <h2
               style={{
-                display: "flex",
-                flexDirection: "row",
-                width: "100%",
-                maxWidth: "1280px",
+                width: "content-fit",
+                maxWidth: "calc(100% - 200px)",
+                maxHeight: "46px",
+                display: "-webkit-box",
+                WebkitLineClamp: 1,
+                WebkitBoxOrient: "vertical",
+                overflow: "hidden",
+                textOverflow: "ellipsis",
               }}
-            >
-              <h2
-                style={{
-                  width: "content-fit",
-                  maxWidth: "calc(100% - 200px)",
-                  maxHeight: "46px",
-                  display: "-webkit-box",
-                  WebkitLineClamp: 1,
-                  WebkitBoxOrient: "vertical",
-                  overflow: "hidden",
-                  textOverflow: "ellipsis",
-                }}
-              >"{keyword}</h2>
-              <h2>" 검색 결과</h2>
-            </div>
-
-            <p>{articleList.length}개의 기사를 찾았습니다.</p>
+            >"{keyword}</h2>
+            <h2>" 검색 결과</h2>
           </div>
-          {/* 카테고리 필터링 */}
-          <CategoryGroup categoryStates={categories} onSelect={handleSelect} />
-          {/* 결과 리스트 */}
-          {isResult ? (
-            <div
-              style={{
-                display: 'flex',
-                gap: "40px",
-                flexWrap: "wrap",
-              }}
-            >
-              {filteredArticles.map((article) => (
-                <ArticleCard key={article.articleId} {...article} />
-              ))}
-            </div>
-          ) : (
-            <div
-              style={{
-                display: "flex",
-                flexDirection: "column",
-                width: "100%",
-                margin: "auto",
-                justifyContent: "center",
-                alignItems: "center",
-              }}
-            >
-              <ErrorIcon style={{ marginTop: "100px", width: "125px", height: "125px", fill: "var(--color-neutral-light-500)" }} />
-              <p>검색어의 철자가 정확한지 다시 한 번 확인해 주세요.</p>
-            </div>
-          )}
+
+          <p>{articleList.length}개의 기사를 찾았습니다.</p>
         </div>
+        {/* 카테고리 필터링 */}
+        <CategoryGroup categoryStates={categories} onSelect={handleSelect} />
+        {/* 결과 리스트 */}
+        {isResult ? (
+          <div
+            style={{
+              display: 'flex',
+              gap: "40px",
+              flexWrap: "wrap",
+            }}
+          >
+            {filteredArticles.map((article) => (
+              <ArticleCard key={article.articleId} {...article} />
+            ))}
+          </div>
+        ) : (
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              width: "100%",
+              margin: "auto",
+              justifyContent: "center",
+              alignItems: "center",
+            }}
+          >
+            <ErrorIcon style={{ marginTop: "100px", width: "125px", height: "125px", fill: "var(--color-neutral-light-500)" }} />
+            <p>검색 결과가 없습니다.</p>
+          </div>
+        )}
       </div>
-    </Suspense >
+    </div>
   );
 };
 

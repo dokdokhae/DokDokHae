@@ -94,7 +94,54 @@ export const ReportPage: React.FC = () => {
     if (article?.url) window.open(article.url, '_blank');
   };
 
-  if (loading) return <div style={{ padding: '24px' }}>불러오는 중...</div>;
+  // if (loading) return <div style={{ padding: '24px' }}>불러오는 중...</div>;
+    if (loading) {
+    return (
+      <div>
+        <div style={{
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          justifyContent: "center",
+          height: "300px",
+          gap: "24px"
+        }}>
+          <p style={{ fontSize: "1.2rem", color: "#888" }}>로딩 중입니다...</p>
+          <div style={{
+            display: "flex",
+            gap: "12px",
+            height: "32px",
+            alignItems: "flex-end"
+          }}>
+            {[0, 1, 2].map(i => (
+              <span
+                key={i}
+                style={{
+                  display: "inline-block",
+                  width: "12px",
+                  height: "12px",
+                  borderRadius: "50%",
+                  background: "var(--color-primary-500)",
+                  animation: `bounce 1s infinite`,
+                  animationDelay: `${i * 0.2}s`
+                }}
+              />
+            ))}
+            <style>
+              {`
+              @keyframes bounce {
+                0%, 80%, 100% { transform: translateY(0); }
+                40% { transform: translateY(-16px); }
+              }
+            `}
+            </style>
+          </div>
+        </div>
+      </div>
+    );
+  };
+
+
   if (error) return <div style={{ padding: '24px', color: 'var(--color-error-900)' }}>{error}</div>;
   if (!article || !report) return <div style={{ padding: '24px' }}>데이터가 없습니다.</div>;
 
