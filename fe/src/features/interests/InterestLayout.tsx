@@ -88,8 +88,8 @@ export const InterestLayout: React.FC<InterestLayoutProps> = ({ onInterestChange
               title={interest.title}
               description={interest.description}
               category={interest.category}
-              selected={selectedInterests.includes(interest.id)}
-              onClick={() => handleInterestClick(interest.id)}
+              selected={selectedInterests.includes(interest.category)}
+              onClick={() => handleInterestClick(interest.category)}
             />
           ))}
         </div>
