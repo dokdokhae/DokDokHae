@@ -14,7 +14,7 @@ class ArticleRepository:
                 )
 
     async def get_raw_articles(self):
-        cursor = await self.collection.find({"status": "raw"})
+        cursor = self.collection.find({"status": "raw"})
         raw_article = []
         async for article in cursor:
             raw_article.append(article)

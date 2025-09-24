@@ -16,7 +16,7 @@ class Submission(BaseModel):
         populate_by_name = True
 
 class EvaluateRequestDto(BaseModel):
-    submissions = list[Submission]
+    submissions : list[Submission]
 
 class LLMRequest(BaseModel):
     sentence_id: int

@@ -1,6 +1,13 @@
+from app.word.repository import VocabRepository
+
 class DifficultyMeter:
-    def __init__(self):
+    def __init__(self, repo: VocabRepository):
+        self.repo = repo
+        self.cerf_vocab = None
         self.common_words = {"the", "a", "an", "is", "are", "be", "was", "were", "of", "in", "to", "for", "with", "on", "at", "as", "by", "that", "which"}
+        
+    async def load_cerf_vocab(self):
+        self.cerf_vocab = await self.repo.get_cefr_vocab()
 
     def _calculate_lexical_difficulty(self, sentences):
         total_words = 0
@@ -23,14 +30,14 @@ class DifficultyMeter:
         unique_words = len(set(vocab))
         ttr = unique_words / total_words if total_words > 0 else 0
 
-        # difficult_count = 0
-        # for word in vocab:
-        #     if word in self.cerf_vocab and self.cerf_vocab[word] in ["B2", "C1", "C2"]
-        #         difficult_count += 1
-        # difficult_word_ratio = difficult_count / total_words if total_words > 0 else 0
+        difficult_count = 0
+        for word in vocab:
+            if word in self.cerf_vocab and self.cerf_vocab[word] in ["B2", "C1", "C2"]:
+                difficult_count += 1
+        difficult_word_ratio = difficult_count / total_words if total_words > 0 else 0
 
-        # score = (1 - common_word_ratio) * 0.4 + (1 - ttr) * 0.3 + (difficult_word_ratio) * 0.3
-        score = (1 - common_word_ratio) * 0.6 + ttr * 0.4
+        score = (1 - common_word_ratio) * 0.4 + (1 - ttr) * 0.3 + (difficult_word_ratio) * 0.3
+        # score = (1 - common_word_ratio) * 0.6 + ttr * 0.4
         return min(max(score, 0.0), 1.0)
 
     def _calculate_syntactic_difficulty(self, sentences):
@@ -69,7 +76,7 @@ class DifficultyMeter:
         ner_ratio = named_entity_count / total_words
         return ner_ratio
     
-    def calculate_difficulty(self, sentences):
+    def calculate_difficulty(self, sentences: dict):
         lexical_difficulty = self._calculate_lexical_difficulty(sentences)
         syntactic_difficulty = self._calculate_syntactic_difficulty(sentences)
         ner_difficulty = self._calculate_ner_difficulty(sentences)

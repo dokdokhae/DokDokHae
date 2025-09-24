@@ -1,6 +1,7 @@
 import spacy
 import re
 from bs4 import BeautifulSoup
+from app.models.translation_model import PapagoTranslator
 
 try:
     nlp = spacy.load("en_core_web_sm")
@@ -10,8 +11,8 @@ except OSError:
     nlp = spacy.load("en_core_web_sm")
 
 class Preprocessor:
-    def __init__(self):
-        pass
+    def __init__(self, translator: PapagoTranslator):
+        self.translator = translator
 
     async def parse_html(self, text):
         soup = BeautifulSoup(text, "html.parser")

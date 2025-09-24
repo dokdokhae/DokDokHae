@@ -1,10 +1,11 @@
 import spacy
 from fastapi import Depends
 from motor.motor_asyncio import AsyncIOMotorDatabase
-from datetime import datetime
+from datetime import datetime, timezone
 from app.models.embedding_model import SBERTEmbedder
 from app.models.translation_model import PapagoTranslator
 from app.models.process_model import Preprocessor
+from app.models.difficulty_rating_model import DifficultyMeter
 from app.core.logging import logger
 from app.news.repository import ArticleRepository
 
@@ -23,14 +24,14 @@ class WordService:
     def __init__(
         self,
         repo: ArticleRepository,
-        embedding_model: SBERTEmbedder = Depends(SBERTEmbedder),
-        translator: PapagoTranslator = Depends(PapagoTranslator),
-        preprocessor: Preprocessor = Depends(Preprocessor),
+        embedding_model: SBERTEmbedder,
+        preprocessor: Preprocessor,
+        difficulty_meter: DifficultyMeter
     ):
         self.repo = repo
         self.embedding_model = embedding_model
-        self.translator = translator
         self.preprocessor = preprocessor
+        self.difficulty_meter = difficulty_meter
 
 
     # async def get_raw_articles(self):
@@ -77,7 +78,7 @@ class WordService:
         logger.info(f"Processing article: {title}")
 
         try:
-            paragraphs = self.preprocessor.clean_text(article["raw_content"])
+            paragraphs = await self.preprocessor.clean_text(article["raw_content"])
 
             processed_sentences = []
             text_for_embedding = ""
@@ -108,15 +109,17 @@ class WordService:
                     sentence_id += 1
 
             embedding_vector = await self.embedding_model.get_embedding(text_for_embedding)
+            difficulty = self.difficulty_meter.calculate_difficulty(processed_sentences)
 
             article_update = {
                 "sentences" : processed_sentences,
                 "status": "processed",
-                "processed_at": datetime.now().isoformat(),
+                "processed_at": datetime.now(timezone.utc).isoformat(),
                 "embedding_vector": embedding_vector,
+                "difficulty": difficulty
             }
 
-            await self.repo.update_article_data(self.db, article["_id"], article_update)
+            await self.repo.update_article_data(article["_id"], article_update)
 
         except Exception as e:
             logger.error(f"Error cleaning content for article {title}: {e}")

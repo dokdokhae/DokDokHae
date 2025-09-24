@@ -27,7 +27,6 @@ class NewsService:
         self.base_url = "https://content.guardianapis.com/search"
         self.repo = repo
         self.model = model
-        self.word_service = WordService()
 
     async def fetch_api_news(self):
         logger.info("starting news collection job...")
@@ -38,6 +37,7 @@ class NewsService:
             "from-date": "2020-01-01",
             "to-date": today_str,
             "show-fields": "body, headline, thumbnail",
+            "page": 2,
             "page-size": 50,
             "order-by": "newest",
         }
@@ -58,7 +58,7 @@ class NewsService:
                     logger.info(f'Skip {result.get("webTitle", "")}')
                     continue
                 
-                formatted_content = self.model.parse_html(body)
+                formatted_content = await self.model.parse_html(body)
 
                 section_id = result.get("sectionId", "")
                 category = categorize(section_id)
@@ -83,7 +83,6 @@ class NewsService:
                     popularity_7d=0,
                     popularity_updated_at=None,
                     processed_at=None,
-                    create_at=datetime(timezone)
                 )
 
                 articles_to_insert.append(article.model_dump())
