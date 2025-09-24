@@ -81,64 +81,64 @@ const EyesLoading: React.FC = () => {
 
   return (
     <div style={{
+      position: 'fixed', inset: 0,
       display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
-      minHeight: '100vh', padding: '24px', background: '#0b0b0b', color: '#fff'
+      padding: 0, background: '#0b0b0b', color: '#fff', overflow: 'hidden', zIndex: 50
     }}>
       <style>{`
-        .progress-bar { width: 320px; height: 8px; background: rgba(255,255,255,.15); border-radius: 4px; overflow: hidden; margin: 16px 0 28px; }
+        .progress-bar { width: min(640px, 80vw); height: 10px; background: rgba(255,255,255,.15); border-radius: 5px; overflow: hidden; margin: 16px 0 28px; }
         .progress-fill { height: 100%; background: linear-gradient(90deg, #6EE7F9, #A78BFA); border-radius: 4px; transition: width .3s ease; }
-        .arena { width: 280px; height: 180px; border-radius: 12px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.15); position: relative; overflow: hidden; }
-        .ball { width: 18px; height: 18px; background: #fff; border-radius: 50%; position: absolute; left: calc(50% - 9px); top: calc(50% - 9px); }
-        @keyframes move-vertical { 0% { transform: translate(-50%, -70px); } 50% { transform: translate(-50%, 70px); } 100% { transform: translate(-50%, -70px);} }
-        @keyframes move-horizontal { 0% { transform: translate(-120px, -50%); } 50% { transform: translate(120px, -50%); } 100% { transform: translate(-120px, -50%);} }
-        /* 8자 무빙 (대략적인 패스) */
+        .arena { position: fixed; inset: 0; background: transparent; overflow: hidden; }
+        .ball { width: 28px; height: 28px; background: #fff; box-shadow: 0 0 24px rgba(255,255,255,.35); border-radius: 50%; position: absolute; left: 50%; top: 50%; }
+        @keyframes move-vertical { 0% { transform: translate(-50%, -40vh); } 50% { transform: translate(-50%, 40vh); } 100% { transform: translate(-50%, -40vh);} }
+        @keyframes move-horizontal { 0% { transform: translate(-45vw, -50%); } 50% { transform: translate(45vw, -50%); } 100% { transform: translate(-45vw, -50%);} }
+        /* 8자 무빙 (대략적인 패스, 화면 전체 사용) */
         @keyframes move-infinity {
-          0% { transform: translate(-80px, 0); }
-          12% { transform: translate(-40px, -40px); }
+          0% { transform: translate(-30vw, 0); }
+          12% { transform: translate(-15vw, -20vh); }
           25% { transform: translate(0, 0); }
-          37% { transform: translate(40px, 40px); }
-          50% { transform: translate(80px, 0); }
-          62% { transform: translate(40px, -40px); }
+          37% { transform: translate(15vw, 20vh); }
+          50% { transform: translate(30vw, 0); }
+          62% { transform: translate(15vw, -20vh); }
           75% { transform: translate(0, 0); }
-          87% { transform: translate(-40px, 40px); }
-          100% { transform: translate(-80px, 0); }
+          87% { transform: translate(-15vw, 20vh); }
+          100% { transform: translate(-30vw, 0); }
         }
       `}</style>
 
       {/* 상단 문구 */}
-      <div style={{ textAlign: 'center', marginBottom: 18 }}>
+      <div style={{ textAlign: 'center', marginBottom: 18, zIndex: 2 }}>
         <div className="h3" style={{ margin: 0, color: '#E5E7EB' }}>{steps[currentStep]}</div>
         <div className="p1" style={{ marginTop: 6, color: '#9CA3AF' }}>채점 완료 시 자동으로 결과 화면으로 이동합니다</div>
       </div>
 
       {/* 프로그레스 */}
-      <div className="progress-bar"><div className="progress-fill" style={{ width: `${Math.min(progress, 100)}%` }} /></div>
+      <div className="progress-bar" style={{ zIndex: 2 }}><div className="progress-fill" style={{ width: `${Math.min(progress, 100)}%` }} /></div>
 
       {/* 눈 건강 영역 */}
-      <div className="arena" style={{ marginBottom: 16 }}>
+      <div className="arena">
         {phase === 'submitted' && (
-          <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#D1D5DB' }}>
+          <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#D1D5DB', zIndex: 1 }}>
             제출이 완료되었습니다
           </div>
         )}
         {phase === 'exercise' && blink > 0 && (
-          <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column', gap: 8 }}>
+          <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column', gap: 8, zIndex: 1 }}>
             <div className="p1" style={{ color: '#D1D5DB' }}>눈을 5번 깜빡여보세요</div>
-            <div className="h2" style={{ color: '#FFFFFF' }}>{blink}</div>
+            <div className="h2" style={{ color: '#FFFFFF', fontSize: '56px' }}>{blink}</div>
           </div>
         )}
         {phase === 'exercise' && blink <= 0 && (
-          <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <div style={{ position: 'absolute', inset: 0 }}>
             <div
               className="ball"
               style={{
-                transform: pattern === 'vertical' ? 'translate(-50%, -70px)' : pattern === 'horizontal' ? 'translate(-120px, -50%)' : 'translate(-80px, 0)',
                 animation:
                   pattern === 'vertical'
-                    ? 'move-vertical 2s ease-in-out infinite'
+                    ? 'move-vertical 2.2s ease-in-out infinite'
                     : pattern === 'horizontal'
-                      ? 'move-horizontal 2s ease-in-out infinite'
-                      : 'move-infinity 4s ease-in-out infinite'
+                      ? 'move-horizontal 2.2s ease-in-out infinite'
+                      : 'move-infinity 5.5s ease-in-out infinite'
               }}
             />
           </div>
@@ -146,7 +146,7 @@ const EyesLoading: React.FC = () => {
       </div>
 
       {/* 하단 보조 문구 */}
-      <div className="p2" style={{ color: '#9CA3AF' }}>검정색 배경의 흰 공을 눈으로 따라가 보세요</div>
+      <div className="p2" style={{ color: '#9CA3AF', zIndex: 2 }}>검정색 배경의 흰 공을 눈으로 따라가 보세요</div>
     </div>
   );
 };
