@@ -58,7 +58,7 @@ public record OAuth2UserInfo(
 
 	private static OAuth2UserInfo ofGoogle(Map<String, Object> attributes) {
 		String oauth2Id = Objects.toString(attributes.get("sub"));
-		String name = Objects.toString(attributes.get("nickname"), null);
+		String name = Objects.toString(attributes.get("name"), null);
 
 		return OAuth2UserInfo.builder()
 			.oauth2Id(oauth2Id)
