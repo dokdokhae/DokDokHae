@@ -37,7 +37,7 @@ const LevelTestPage: React.FC<LevelTestPageProps> = ({
       const testInit = await getTestInit();
       if (testInit) {
         alert('이미 회원가입을 완료하셨습니다.');
-        window.location.href = '/';
+        window.location.href = '/recommend';
       }
     };
     fetchData();
