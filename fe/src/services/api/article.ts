@@ -30,6 +30,7 @@ export interface ArticleDetailGetResponse {
   thumbnail: string;
   articleLike: boolean;
   sentences: SentenceDto[];
+  articleRead: boolean;
 }
 
 export interface ApiSuccessResponse<T> {

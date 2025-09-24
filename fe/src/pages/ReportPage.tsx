@@ -2,7 +2,7 @@ import React from 'react';
 import { NewsLayout } from '../features/translate/NewsLayout';
 import { ReportCard } from '../features/report/ReportCard';
 import { NewsButton } from '../features/translate/NewsButton';
-import { useParams } from 'react-router-dom';
+import { useParams, useNavigate } from 'react-router-dom';
 import { getArticleDetail, likeArticle, unlikeArticle, bookmarkSentence, unbookmarkSentence, type ArticleDetailGetResponse } from '../services/api/article';
 import { getReportDetail, type ReportDetailResponse } from '../services/api/report';
 
@@ -19,6 +19,7 @@ export const ReportPage: React.FC = () => {
   const [error, setError] = React.useState<string | null>(null);
 
   const { articleId } = useParams();
+  const navigate = useNavigate();
 
   const setLeftRef = (n: number) => (el: HTMLDivElement | null) => { leftRefs.current[n] = el; };
   const setRightRef = (n: number) => (el: HTMLDivElement | null) => { rightRefs.current[n] = el; };
@@ -34,10 +35,14 @@ export const ReportPage: React.FC = () => {
       }
       try {
         setLoading(true);
-        const [articleData, reportData] = await Promise.all([
-          getArticleDetail(articleId),
-          getReportDetail(articleId),
-        ]);
+        const articleData = await getArticleDetail(articleId);
+        if (!mounted) return;
+        // Guard: 아직 읽지 않았으면 번역 페이지로 리다이렉트
+        if (!articleData.articleRead) {
+          navigate(`/translate/${articleId}`, { replace: true });
+          return;
+        }
+        const reportData = await getReportDetail(articleId);
         if (!mounted) return;
         setArticle(articleData);
         setReport(reportData);
@@ -152,6 +157,7 @@ export const ReportPage: React.FC = () => {
                 isCorrect={e.isCorrect}
                 isBookmarked={scraps.has(e.sentenceId)}
                 onToggleBookmark={() => handleToggleSentenceScrap(e.sentenceId)}
+                aiFeedback={e.aiFeedback}
               />
             </div>
           ))}

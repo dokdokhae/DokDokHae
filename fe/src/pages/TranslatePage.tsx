@@ -4,8 +4,8 @@ import { TranslationCard, type GrammarAnalysis } from '../features/translate/Tra
 import type { NewsToken } from '../features/translate/news';
 import { NewsButton } from '../features/translate/NewsButton';
 import { Button } from '../components/common/Button';
-import { getArticleDetail, likeArticle, unlikeArticle, bookmarkSentence, unbookmarkSentence, type ArticleDetailGetResponse, type TokenDto, evaluateArticle, postReadCompleteEvent } from '../services/api/article';
-import { useParams } from 'react-router-dom';
+import { getArticleDetail, likeArticle, unlikeArticle, bookmarkSentence, unbookmarkSentence, type ArticleDetailGetResponse, type TokenDto, postReadCompleteEvent } from '../services/api/article';
+import { useParams, useNavigate } from 'react-router-dom';
 
 export const TranslatePage: React.FC = () => {
   const [selected, setSelected] = React.useState<number | null>(null);
@@ -16,6 +16,7 @@ export const TranslatePage: React.FC = () => {
   const [scraps, setScraps] = React.useState<Set<number>>(new Set());
   const [translations, setTranslations] = React.useState<Record<number, string>>({});
   const [readCompleteSent, setReadCompleteSent] = React.useState<boolean>(false);
+  const [hasUnsavedChanges, setHasUnsavedChanges] = React.useState<boolean>(false);
 
   const leftRefs = React.useRef<Record<number, HTMLDivElement | null>>({});
   const rightRefs = React.useRef<Record<number, HTMLDivElement | null>>({});
@@ -32,6 +33,7 @@ export const TranslatePage: React.FC = () => {
   const scrollToRight = (n: number) => rightRefs.current[n]?.scrollIntoView({ behavior: 'smooth', block: 'center' });
 
   const { articleId } = useParams();
+  const navigate = useNavigate();
 
   const mapToken = (t: TokenDto): NewsToken => ({
     text: t.text,
@@ -69,17 +71,24 @@ export const TranslatePage: React.FC = () => {
         setError('articleId가 필요합니다.');
         return;
       }
+      
       try {
         // setLoading(true);
         const data = await getArticleDetail(articleId);
         if (!mounted) return;
+        // Guard: 이미 읽음이면 리포트 페이지로 리다이렉트
+        if (data.articleRead) {
+          navigate(`/report/${articleId}`, { replace: true });
+          return;
+        }
         setArticle(data);
         setLiked(Boolean(data.articleLike));
         // 초기 번역/스크랩 상태 반영
         const initTranslations: Record<number, string> = {};
         const initScraps = new Set<number>();
         data.sentences.forEach((s) => {
-          initTranslations[s.sentenceId] = s.translation || '';
+          // 입력칸은 기본적으로 빈값으로 시작 (API 번역값은 힌트/표시용으로만 사용)
+          initTranslations[s.sentenceId] = '';
           if (s.sentenceLike) initScraps.add(s.sentenceId);
         });
         // 제목 번역은 초기값 공란으로 관리 (사용자 입력 대상)
@@ -117,7 +126,36 @@ export const TranslatePage: React.FC = () => {
     };
     container.addEventListener('scroll', handler);
     return () => container.removeEventListener('scroll', handler);
-  }, [readCompleteSent, article]);
+   }, [readCompleteSent, article]);
+
+  // 뒤로가기/페이지 이탈 시 경고
+  React.useEffect(() => {
+    const handleBeforeUnload = (e: BeforeUnloadEvent) => {
+      if (hasUnsavedChanges) {
+        e.preventDefault();
+        e.returnValue = '변경 사항이 저장되지 않습니다. 정말 나가시겠습니까?';
+        return e.returnValue;
+      }
+    };
+
+    const handlePopState = () => {
+      if (hasUnsavedChanges) {
+        const confirmed = window.confirm('변경 사항이 저장되지 않습니다. 정말 나가시겠습니까?');
+        if (!confirmed) {
+          // 뒤로가기 취소: 현재 페이지로 다시 이동
+          window.history.pushState(null, '', window.location.pathname);
+        }
+      }
+    };
+
+    window.addEventListener('beforeunload', handleBeforeUnload);
+    window.addEventListener('popstate', handlePopState);
+
+    return () => {
+      window.removeEventListener('beforeunload', handleBeforeUnload);
+      window.removeEventListener('popstate', handlePopState);
+    };
+  }, [hasUnsavedChanges]);
 
   const handleLike = async () => {
     if (!article) return;
@@ -158,12 +196,27 @@ export const TranslatePage: React.FC = () => {
 
   const handleTranslationChange = (sentenceNumber: number, text: string) => {
     setTranslations(prev => ({ ...prev, [sentenceNumber]: text }));
+    setHasUnsavedChanges(true);
   };
 
-  const isAllTranslated = React.useMemo(() => {
-    const sentenceTranslations = (article?.sentences ?? []).map((s) => (translations[s.sentenceId] || '').trim());
-    return sentenceTranslations.every((t) => t.length > 0);
-  }, [translations, article]);
+  // const isAllTranslated = React.useMemo(() => {
+  //   const sentenceTranslations = (article?.sentences ?? []).map((s) => (translations[s.sentenceId] || '').trim());
+  //   return sentenceTranslations.every((t) => t.length > 0);
+  // }, [translations, article]);
+
+  // 모든 입력이 1~300자 범위인지 검사하고, 최초로 실패한 문장의 sentenceId를 반환
+  const getFirstInvalidSentenceId = (): number | null => {
+    if (!article) return null;
+    const MAX = 300;
+    for (const s of article.sentences) {
+      const v = (translations[s.sentenceId] || '');
+      const len = v.trim().length;
+      if (len === 0 || len > MAX) {
+        return s.sentenceId;
+      }
+    }
+    return null;
+  };
 
   // if (loading) {
   //   return <div style={{ padding: '24px' }}>불러오는 중...</div>;
@@ -261,15 +314,31 @@ export const TranslatePage: React.FC = () => {
           <div style={{ margin: '12px 0px', display: 'flex', justifyContent: 'center' }} >
             <Button 
               label="채점하기" 
-              onClick={() => {
-                evaluateArticle(article.id, {
-                  submissions: Object.entries(translations).map(([sentenceId, translation]) => ({
-                    sentenceId: parseInt(sentenceId),
-                    userTranslation: translation,
-                  }))
-                });
+              onClick={async () => {
+                const invalidId = getFirstInvalidSentenceId();
+                if (invalidId !== null) {
+                  scrollToLeft(invalidId);
+                  scrollToRight(invalidId);
+                  window.alert('모든 칸이 입력되어야 합니다.');
+                  return;
+                }
+                try {
+                  // 로딩 페이지로 즉시 이동 (평가 호출은 로딩 페이지에서 실행)
+                  setHasUnsavedChanges(false);
+                  navigate(`/evaluation/${articleId}`, {
+                    replace: true,
+                    state: {
+                      submissions: (article.sentences || []).map((s) => ({
+                        sentenceId: s.sentenceId,
+                        userTranslation: translations[s.sentenceId] || '',
+                      })),
+                    },
+                  });
+                } catch (e) {
+                  console.error('채점 페이지 이동 실패', e);
+                }
               }} 
-              nonactive={!isAllTranslated}
+              nonactive={false}
             />
           </div>
         </div>
