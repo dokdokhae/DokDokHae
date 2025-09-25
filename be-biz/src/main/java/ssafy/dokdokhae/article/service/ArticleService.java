@@ -78,9 +78,9 @@ public class ArticleService {
 			.collect(Collectors.toSet());
 
 		for(Article article : articles) {
-			boolean articleRead = evaluates.contains(article.getId());
 			boolean articleLike = articleLikes.contains(article.getId());
-			articleDtos.add(ArticleDto.of(article, articleRead, articleLike));
+			boolean articleRead = evaluates.contains(article.getId());
+			articleDtos.add(ArticleDto.of(article, articleLike, articleRead));
 		}
 		return articleDtos;
 	}
