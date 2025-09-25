@@ -37,6 +37,7 @@ export const TranslatePage: React.FC = () => {
 
   const { articleId } = useParams();
   const navigate = useNavigate();
+  const isNavigatingBack = React.useRef(false);
 
   const mapToken = (t: TokenDto): NewsToken => ({
     text: t.text,
@@ -130,11 +131,11 @@ export const TranslatePage: React.FC = () => {
     };
 
     const handlePopState = async () => {
-      if (hasUnsavedChanges) {
-        // 뒤로가기를 즉시 취소하고 현재 페이지 유지
+      // 저장되지 않은 변경 사항이 있고, 사용자가 아직 확인하지 않은 경우에만 실행
+      if (hasUnsavedChanges && !isNavigatingBack.current) {
+        // 뒤로가기를 즉시 취소하고 현재 페이지 히스토리를 다시 추가
         window.history.pushState(null, '', window.location.pathname);
         
-        // SweetAlert2로 사용자 확인
         const result = await Swal.fire({
           title: '페이지를 떠나시겠습니까?',
           text: '변경 사항이 저장되지 않습니다.',
@@ -148,9 +149,10 @@ export const TranslatePage: React.FC = () => {
         });
 
         if (result.isConfirmed) {
-          // 사용자가 확인하면 실제로 뒤로가기 실행
-          setHasUnsavedChanges(false); // 경고를 비활성화한 후
-          window.history.back();
+          // 사용자가 확인하면, ref를 true로 설정하여 다음 popstate 이벤트를 무시하도록 함
+          isNavigatingBack.current = true;
+          // react-router를 통해 안전하게 뒤로가기 실행
+          navigate(-1);
         }
       }
     };
@@ -165,7 +167,7 @@ export const TranslatePage: React.FC = () => {
       window.removeEventListener('beforeunload', handleBeforeUnload);
       window.removeEventListener('popstate', handlePopState);
     };
-  }, [hasUnsavedChanges]);
+  }, [hasUnsavedChanges, navigate]);
 
   const handleLike = async () => {
     if (!article) return;
