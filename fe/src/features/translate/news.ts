@@ -295,15 +295,29 @@ export const sentenceCards = newsDoc.sentences.map((s) => {
         grammarProperties = { type: 'verb', label: 'V', badge: 'below' };
         break;
       case 'nsubj':
+      case 'csubj':
         grammarProperties = { type: 'subject', label: 'S', badge: 'below' };
         break;
+      case 'obj':
       case 'dobj':
-      case 'pobj':
+      case 'iobj':
+      case 'pobj': // Non-UD but in mock data, kept as object
         grammarProperties = { type: 'object', label: 'O', badge: 'below' };
         break;
-      case 'amod':
-      case 'advmod':
-        grammarProperties = { type: 'modifier', label: '수식', badge: 'none' };
+      case 'ccomp':
+      case 'xcomp':
+        grammarProperties = { type: 'complement', label: 'C', badge: 'below' };
+        break;
+      case 'advmod': // Adverbial modifier
+      case 'obl': // Oblique nominal
+      case 'advcl': // Adverbial clause modifier
+        grammarProperties = { type: 'adverbial', label: '부사류', badge: 'none' };
+        break;
+      case 'amod': // Adjectival modifier
+      case 'compound': // Compound
+      case 'acl': // Adjectival clause
+      case 'nmod': // Nominal modifier
+        grammarProperties = { type: 'modifier', label: '수식어', badge: 'none' };
         break;
     }
 
@@ -321,12 +335,22 @@ export const sentenceCards = newsDoc.sentences.map((s) => {
     }
   });
 
-  // 2단계: 수식어(modifier) 요소에 대해 수식 대상 연결
+  // 2단계: 수식어(modifier/adverbial) 요소에 대해 수식 대상 연결
+  const modifierLikeTags = [
+    'advmod',
+    'obl',
+    'advcl',
+    'amod',
+    'compound',
+    'acl',
+    'nmod',
+  ];
   s.tokens.forEach((token) => {
-    if (token.dep_tag === 'amod' || token.dep_tag === 'advmod') {
+    if (modifierLikeTags.includes(token.dep_tag)) {
       const headToken = s.tokens.find((t) => t.text === token.head_token_text);
 
-      if (headToken) {
+      // 자기 자신을 가리키지 않도록 방지
+      if (headToken && headToken !== token) {
         const modifierGrammarIndex = tokenToGrammarIndexMap.get(token);
         const headGrammarIndex = tokenToGrammarIndexMap.get(headToken);
 

@@ -26,11 +26,11 @@
 
 /* ===== 정보 버튼 ===== */
 .tc-info-btn {
-  width: 20px; height: 20px; border: none; background: none; cursor: pointer; padding: 0;
+  width: 28px; height: 28px; border: none; background: none; cursor: pointer; padding: 0;
   display: flex; align-items: center; justify-content: center; border-radius: 50%;
 }
-.tc-info-icon { width: 16px; height: 16px; fill: var(--color-neutral-dark-600); }
-.tc-info-btn:hover .tc-info-icon { fill: var(--color-neutral-dark-900); }
+.tc-info-icon { width: 23px; height: 23px; fill: rgb(74, 74, 227); }
+.tc-info-btn:hover .tc-info-icon { fill: rgb(41, 41, 167); }
 
 /* ===== 북마크 ===== */
 .tc-bookmark {

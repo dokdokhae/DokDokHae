@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 
 export interface NewsLayoutProps {
     title: string;
@@ -24,6 +24,7 @@ export const NewsLayout: React.FC<NewsLayoutProps> = ({
     wrongSentenceNumbers,
 }) => {
     const scrapSet = React.useMemo(() => new Set(scraps), [scraps]);
+    const [hoveredSentence, setHoveredSentence] = useState<number | null>(null);
 
     return (
         <div style={{ height: 'auto', overflowY: 'auto', background: "var(--color-neutral-light-300)", border: '1px solid var(--color-neutral-light-500)', borderRadius: '12px', padding: '16px' }}>
@@ -34,6 +35,8 @@ export const NewsLayout: React.FC<NewsLayoutProps> = ({
                 onKeyDown={(e) => {
                     if (e.key === 'Enter' || e.key === ' ') onSelect?.(0);
                 }}
+                onMouseEnter={() => setHoveredSentence(0)}
+                onMouseLeave={() => setHoveredSentence(null)}
                 style={{
                     cursor: 'pointer',
                     borderRadius: '6px',
@@ -47,7 +50,7 @@ export const NewsLayout: React.FC<NewsLayoutProps> = ({
                     display: 'inline', 
                     padding: '4px 12px',
                     borderRadius: '6px',
-                    background: isTitleScrapped ? 'linear-gradient(0deg, var(--color-primary-100), var(--color-primary-100))' : 'transparent',
+                    background: isTitleScrapped ? 'linear-gradient(0deg, var(--color-primary-100), var(--color-primary-100))' : hoveredSentence === 0 ? 'var(--color-neutral-light-500)' : 'transparent',
                     transition: 'background 0.2s ease',
                     boxDecorationBreak: 'clone', /* 줄바꿈 시에도 스타일 유지 */
                 }}>{title}</h3>
@@ -62,6 +65,8 @@ export const NewsLayout: React.FC<NewsLayoutProps> = ({
                             onKeyDown={(e) => {
                                 if (e.key === 'Enter' || e.key === ' ') onSelect?.(c.sentenceNumber);
                             }}
+                            onMouseEnter={() => setHoveredSentence(c.sentenceNumber)}
+                            onMouseLeave={() => setHoveredSentence(null)}
                             style={{
                                 cursor: 'pointer',
                                 borderRadius: '6px',
@@ -76,7 +81,7 @@ export const NewsLayout: React.FC<NewsLayoutProps> = ({
                                 borderRadius: '6px',
                                 background: scrapSet.has(c.sentenceNumber)
                                     ? 'linear-gradient(0deg, var(--color-primary-100), var(--color-primary-100))'
-                                    : selected === c.sentenceNumber ? 'var(--color-neutral-light-300)' : 'transparent',
+                                    : selected === c.sentenceNumber ? 'var(--color-neutral-light-300)' : hoveredSentence === c.sentenceNumber ? 'var(--color-neutral-light-500)' :'transparent',
                                 transition: 'background 0.2s ease',
                                 boxDecorationBreak: 'clone', /* 줄바꿈 시에도 스타일 유지 */
                                 color: 'var(--color-neutral-dark-900)',
