@@ -10,7 +10,7 @@ import LogoPic from "../../assets/images/Logo_pic.png";
 export const XLCard = ({
   articleId,
   title,
-  description,
+  content,
   category,
   publishedAt,
   urlToImage,
@@ -20,9 +20,9 @@ export const XLCard = ({
   isClickable = true,
 }: ArticleProps) => {
 
-  const navigate = useNavigate();  
+  const navigate = useNavigate();
   const [like, setLike] = useState(articleLike);
-  
+
   const handleNavigate = () => {
     if (!isClickable) return;
     // 카드 클릭 시 상세 페이지로 이동하는 로직 구현
@@ -56,7 +56,7 @@ export const XLCard = ({
   return (
     <div className={`article-card-XL ${isClickable ? '' : 'not-clickable'}`}>
       <div className={`article-card-XL-img ${urlToImage && "loaded"}`} onClick={() => handleNavigate()}>
-        {urlToImage ? 
+        {urlToImage ?
           <img
             src={urlToImage}
             alt={`${title} image`}
@@ -77,10 +77,11 @@ export const XLCard = ({
           <p className="category">{category}</p>
           <p>{publishedAt}</p>
           {exp && <p>{exp} kB</p>}
+          {articleRead && <p className="category" style={{ background: "var(--color-primary-900)" }}>read</p>}
         </div>
         <div className="article-card-XL-title" onClick={() => handleNavigate()} >
           <h2 className="heading">{title}</h2>
-          <p className="summary">{description}</p>
+          <p className="summary">{content}</p>
         </div>
       </div>
     </div>

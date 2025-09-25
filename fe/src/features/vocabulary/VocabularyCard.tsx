@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import './VocabularyCard.css';
 import BookmarkIcon from '../../assets/icons/bookmark_fill.svg?react';
+import Swal from 'sweetalert2';
 
 export interface VocabularyCardProps {
   /** 단어 */
@@ -62,6 +63,31 @@ export const VocabularyCard: React.FC<VocabularyCardProps> = ({
   const [showMeaning, setShowMeaning] = useState(defaultShowMeaning);
 
   const handleToggleMeaning = () => setShowMeaning((s) => !s);
+
+  const handleBookmarkClick = async () => {
+    // 북마크 추가하는 경우는 바로 실행
+    if (!isBookmarked) {
+      onToggleBookmark?.();
+      return;
+    }
+
+    // 북마크 제거하는 경우 확인창 표시
+    const result = await Swal.fire({
+      title: '단어 삭제',
+      text: '정말 저장한 단어를 삭제하시겠습니까?',
+      icon: 'question',
+      showCancelButton: true,
+      confirmButtonColor: '#d33',
+      cancelButtonColor: '#6c757d',
+      confirmButtonText: '예, 삭제하기',
+      cancelButtonText: '아니오',
+      reverseButtons: true, // 취소 버튼을 왼쪽에 배치
+    });
+
+    if (result.isConfirmed) {
+      onToggleBookmark?.();
+    }
+  };
 
   // 표시할 예문 소스(신규 examples 우선, 없으면 기존 단일 값)
   const activeExample =
@@ -139,7 +165,7 @@ export const VocabularyCard: React.FC<VocabularyCardProps> = ({
             className={`vc-bookmark ${isBookmarked ? 'is-active' : ''}`}
             aria-pressed={isBookmarked}
             aria-label={isBookmarked ? '북마크 제거' : '북마크 추가'}
-            onClick={onToggleBookmark}
+            onClick={handleBookmarkClick}
             title="북마크"
           >
             <BookmarkIcon className="vc-bookmark__icon" />

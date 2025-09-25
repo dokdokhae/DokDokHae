@@ -1,7 +1,8 @@
 import React from 'react';
 import { NewsLayout } from '../features/translate/NewsLayout';
-import { TranslationCard, type GrammarAnalysis } from '../features/translate/TranslationCard';
+import { TranslationCard } from '../features/translate/TranslationCard';
 import type { NewsToken } from '../features/translate/news';
+import { buildGrammarAnalysis } from '../features/translate/news';
 import { NewsButton } from '../features/translate/NewsButton';
 import { Button } from '../components/common/Button';
 import { getArticleDetail, likeArticle, unlikeArticle, bookmarkSentence, unbookmarkSentence, type ArticleDetailGetResponse, type TokenDto, postReadCompleteEvent } from '../services/api/article';
@@ -40,30 +41,15 @@ export const TranslatePage: React.FC = () => {
   const mapToken = (t: TokenDto): NewsToken => ({
     text: t.text,
     lemma: t.lemma,
-    ner_tag: t.nerTag,
-    dep_tag: t.depTag,
-    head_token_text: t.headTokenText,
+    nerTag: t.nerTag,
+    depTag: t.depTag,
+    headTokenText: t.headTokenText,
   });
 
-  const rangeOf = (text: string, sub: string): { start: number; end: number } => {
-    const start = text.indexOf(sub);
-    return { start, end: start >= 0 ? start + sub.length : -1 };
-  };
+  // rangeOf 함수는 더 이상 필요하지 않음 (buildGrammarAnalysis에서 자동 처리)
 
-  const buildGrammar = (text: string, tokens: NewsToken[]): GrammarAnalysis[] => {
-    const subject = tokens.find((k) => k.dep_tag === 'nsubj');
-    const verb = tokens.find((k) => k.dep_tag === 'ROOT');
-    const grammar: GrammarAnalysis[] = [];
-    if (subject) {
-      const r = rangeOf(text, subject.text);
-      grammar.push({ type: 'subject', start: r.start, end: r.end, label: 'S', badge: 'below' });
-    }
-    if (verb) {
-      const r = rangeOf(text, verb.text);
-      grammar.push({ type: 'verb', start: r.start, end: r.end, label: 'V', badge: 'below' });
-    }
-    return grammar;
-  };
+  // buildGrammar를 buildGrammarAnalysis로 대체
+  // 이제 Universal Dependencies 기반의 상세한 구문 분석 제공
 
   React.useEffect(() => {
     let mounted = true;
@@ -143,15 +129,34 @@ export const TranslatePage: React.FC = () => {
       }
     };
 
-    const handlePopState = () => {
+    const handlePopState = async () => {
       if (hasUnsavedChanges) {
-        const confirmed = window.confirm('변경 사항이 저장되지 않습니다. 정말 나가시겠습니까?');
-        if (!confirmed) {
-          // 뒤로가기 취소: 현재 페이지로 다시 이동
-          window.history.pushState(null, '', window.location.pathname);
+        // 뒤로가기를 즉시 취소하고 현재 페이지 유지
+        window.history.pushState(null, '', window.location.pathname);
+        
+        // SweetAlert2로 사용자 확인
+        const result = await Swal.fire({
+          title: '페이지를 떠나시겠습니까?',
+          text: '변경 사항이 저장되지 않습니다.',
+          icon: 'warning',
+          showCancelButton: true,
+          confirmButtonColor: '#d33',
+          cancelButtonColor: '#6c757d',
+          confirmButtonText: '네, 떠날게요',
+          cancelButtonText: '머무르기',
+          reverseButtons: true,
+        });
+
+        if (result.isConfirmed) {
+          // 사용자가 확인하면 실제로 뒤로가기 실행
+          setHasUnsavedChanges(false); // 경고를 비활성화한 후
+          window.history.back();
         }
       }
     };
+
+    // 페이지 진입 시 history state 설정 (뒤로가기 감지용)
+    window.history.pushState(null, '', window.location.pathname);
 
     window.addEventListener('beforeunload', handleBeforeUnload);
     window.addEventListener('popstate', handlePopState);
@@ -321,7 +326,7 @@ export const TranslatePage: React.FC = () => {
         <div style={{ maxHeight: '80vh', overflowY: 'auto', padding: '8px', justifyContent: 'center' }}>
           {firstSentence && (() => {
             const firstTokens: NewsToken[] = (firstSentence.tokens ?? []).map(mapToken);
-            const firstGrammar = buildGrammar(firstSentence.text, firstTokens);
+            const firstGrammar = buildGrammarAnalysis(firstSentence.text, firstTokens);
             return (
               <TranslationCard
                 key={`title-${firstSentence.sentenceId}`}
@@ -341,7 +346,7 @@ export const TranslatePage: React.FC = () => {
           })()}
           {article.sentences.slice(1).map((s) => {
             const tokens: NewsToken[] = (s.tokens ?? []).map(mapToken);
-            const grammar = buildGrammar(s.text, tokens);
+            const grammar = buildGrammarAnalysis(s.text, tokens);
             return (
               <div key={s.sentenceId} ref={setRightRef(s.sentenceId)} style={{ margin: '12px 0px' }}>
                 <TranslationCard
