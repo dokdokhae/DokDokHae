@@ -256,11 +256,6 @@ export interface GrammarAnalysisForCard {
   groupId?: string;
 }
 
-const rangeOf = (text: string, sub: string): { start: number; end: number } => {
-  const start = text.indexOf(sub);
-  return { start, end: start >= 0 ? start + sub.length : -1 };
-};
-
 export const titleCard = {
   type: 'title' as const,
   originalText: newsDoc.title,
@@ -269,19 +264,78 @@ export const titleCard = {
 };
 
 export const sentenceCards = newsDoc.sentences.map((s) => {
-  const subjectToken = s.tokens.find((t) => t.dep_tag === 'nsubj');
-  const verbToken = s.tokens.find((t) => t.dep_tag === 'ROOT');
-
-  const subjectRange = subjectToken ? rangeOf(s.text, subjectToken.text) : { start: -1, end: -1 };
-  const verbRange = verbToken ? rangeOf(s.text, verbToken.text) : { start: -1, end: -1 };
-
   const grammar: GrammarAnalysisForCard[] = [];
-  if (subjectToken) {
-    grammar.push({ type: 'subject', ...subjectRange, label: 'S', badge: 'below' });
-  }
-  if (verbToken) {
-    grammar.push({ type: 'verb', ...verbRange, label: 'V', badge: 'below' });
-  }
+  const tokenToGrammarIndexMap = new Map<NewsToken, number>();
+  const tokenRanges = new Map<NewsToken, { start: number; end: number }>();
+
+  // 토큰 순서가 문장 순서와 같다고 가정하고, 각 토큰의 위치 계산
+  let currentIndex = 0;
+  s.tokens.forEach((token) => {
+    const index = s.text.indexOf(token.text, currentIndex);
+    if (index !== -1) {
+      tokenRanges.set(token, { start: index, end: index + token.text.length });
+      currentIndex = index + token.text.length;
+    } else {
+      // 대소문자 문제 등으로 못찾는 경우, 문장 처음부터 다시 검색 (최후의 수단)
+      const fallbackIndex = s.text.toLowerCase().indexOf(token.text.toLowerCase());
+      if (fallbackIndex !== -1) {
+        tokenRanges.set(token, { start: fallbackIndex, end: fallbackIndex + token.text.length });
+      } else {
+        tokenRanges.set(token, { start: -1, end: -1 });
+      }
+    }
+  });
+
+  // 1단계: 각 토큰을 순회하며 기본 문법 요소 생성
+  s.tokens.forEach((token, index) => {
+    let grammarProperties: Omit<GrammarAnalysisForCard, 'start' | 'end' | 'groupId'> | null = null;
+
+    switch (token.dep_tag) {
+      case 'ROOT':
+        grammarProperties = { type: 'verb', label: 'V', badge: 'below' };
+        break;
+      case 'nsubj':
+        grammarProperties = { type: 'subject', label: 'S', badge: 'below' };
+        break;
+      case 'dobj':
+      case 'pobj':
+        grammarProperties = { type: 'object', label: 'O', badge: 'below' };
+        break;
+      case 'amod':
+      case 'advmod':
+        grammarProperties = { type: 'modifier', label: '수식', badge: 'none' };
+        break;
+    }
+
+    if (grammarProperties) {
+      const range = tokenRanges.get(token);
+      if (range && range.start !== -1) {
+        const grammarItem: GrammarAnalysisForCard = {
+          ...grammarProperties,
+          ...range,
+          groupId: `token-${s.id}-${index}`,
+        };
+        grammar.push(grammarItem);
+        tokenToGrammarIndexMap.set(token, grammar.length - 1);
+      }
+    }
+  });
+
+  // 2단계: 수식어(modifier) 요소에 대해 수식 대상 연결
+  s.tokens.forEach((token) => {
+    if (token.dep_tag === 'amod' || token.dep_tag === 'advmod') {
+      const headToken = s.tokens.find((t) => t.text === token.head_token_text);
+
+      if (headToken) {
+        const modifierGrammarIndex = tokenToGrammarIndexMap.get(token);
+        const headGrammarIndex = tokenToGrammarIndexMap.get(headToken);
+
+        if (modifierGrammarIndex !== undefined && headGrammarIndex !== undefined) {
+          grammar[modifierGrammarIndex].modifies = headGrammarIndex;
+        }
+      }
+    }
+  });
 
   return {
     sentenceNumber: s.id + 1,
