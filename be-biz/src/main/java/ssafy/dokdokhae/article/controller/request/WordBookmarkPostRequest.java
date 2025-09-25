@@ -11,6 +11,14 @@ public record WordBookmarkPostRequest(
 
 	@Schema(description = "북마크에 추가할 단어", example = "apple")
 	@NotEmpty(message = "단어는 비어있을 수 없습니다.")
-	String word
+	String word,
+
+	@Schema(description = "북마크에 추가할 단어의 뜻", example = "사과")
+	@NotEmpty(message = "뜻은 비어있을 수 없습니다.")
+	String meaning,
+
+	@Schema(description = "북마크에 추가할 단어의 품사", example = "명사")
+	@NotEmpty(message = "품사는 비어있을 수 없습니다.")
+	String pos
 ) {
 }

@@ -26,18 +26,21 @@ public class WordCacheService {
   private final RedisTemplate<String, Object> redisTemplate;
   private static final String WORD_CACHE_PREFIX = "word:";
 
-  public void putIfAbsentInCache(String word, WordResponse content) throws JsonProcessingException {
+  public void putIfAbsentInCache(Long memberId, String word, WordResponse content) {
+    try {
+      String redisKey = WORD_CACHE_PREFIX + word;
+      ListOperations<String, Object> listOps = redisTemplate.opsForList();
+      String newEntry = objectMapper.writeValueAsString(content);
+      List<Object> existingEntries = listOps.range(redisKey, 0, -1);
 
-    String redisKey = WORD_CACHE_PREFIX + word;
-    ListOperations<String, Object> listOps = redisTemplate.opsForList();
-    String newEntry = objectMapper.writeValueAsString(content);
-    List<Object> existingEntries = listOps.range(redisKey, 0, -1);
+      if (existingEntries != null && existingEntries.contains(newEntry)) {
+        return;
+      }
 
-    if (existingEntries != null && existingEntries.contains(newEntry)) {
-      return;
+      listOps.rightPush(redisKey, newEntry);
+    } catch (JsonProcessingException e){
+      throw new BizException(BizErrorCode.CACHE_DESERIALIZATION_ERROR);
     }
-
-    listOps.rightPush(redisKey, newEntry);
   }
 
   public List<WordCacheResponse> getMeaningsAndPos(String word) {
