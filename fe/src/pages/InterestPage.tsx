@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { InterestLayout } from '../features/interests/InterestLayout';
 import { Button } from '../components/common/Button';
 import { getTestInit } from '../services/api/me';
+import Swal from 'sweetalert2';
 
 export const InterestPage: React.FC = () => {
   const [selectedCount, setSelectedCount] = useState(0);
@@ -11,7 +12,7 @@ export const InterestPage: React.FC = () => {
     const fetchData = async () => {
       const testInit = await getTestInit();
       if (testInit) {
-        alert('이미 회원가입을 완료하셨습니다.');
+        Swal.fire('이미 회원가입을 완료하셨습니다.');
         window.location.href = '/recommend';
       }
     };

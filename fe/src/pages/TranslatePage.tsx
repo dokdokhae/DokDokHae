@@ -6,6 +6,7 @@ import { NewsButton } from '../features/translate/NewsButton';
 import { Button } from '../components/common/Button';
 import { getArticleDetail, likeArticle, unlikeArticle, bookmarkSentence, unbookmarkSentence, type ArticleDetailGetResponse, type TokenDto, postReadCompleteEvent } from '../services/api/article';
 import { useParams, useNavigate } from 'react-router-dom';
+import Swal from 'sweetalert2';
 
 export const TranslatePage: React.FC = () => {
   const [selected, setSelected] = React.useState<number | null>(null);
@@ -370,7 +371,7 @@ export const TranslatePage: React.FC = () => {
                 if (invalidId !== null) {
                   scrollToLeft(invalidId);
                   scrollToRight(invalidId);
-                  window.alert('모든 칸이 입력되어야 합니다.');
+                  Swal.fire('모든 칸이 입력되어야 합니다.');
                   return;
                 }
                 try {
