@@ -1,19 +1,17 @@
 package ssafy.dokdokhae.word.domain.service;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
-
+import lombok.RequiredArgsConstructor;
 import org.springframework.data.redis.core.ListOperations;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
-
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
-
-import lombok.RequiredArgsConstructor;
+import org.springframework.transaction.annotation.Transactional;
 import ssafy.dokdokhae.common.exception.BizErrorCode;
 import ssafy.dokdokhae.common.exception.BizException;
 import ssafy.dokdokhae.word.domain.service.response.WordCacheResponse;
@@ -21,15 +19,18 @@ import ssafy.dokdokhae.word.domain.service.response.WordResponse;
 
 @Service
 @RequiredArgsConstructor
+@Transactional(readOnly = true)
 public class WordCacheService {
+
   private final ObjectMapper objectMapper;
   private final RedisTemplate<String, Object> redisTemplate;
   private static final String WORD_CACHE_PREFIX = "word:";
   private static final String MEMBER_CACHE_PREFIX = "member:";
 
+  @Transactional
   public void putIfAbsentInCache(Long memberId, String word, WordResponse content) {
     try {
-      String redisKey = MEMBER_CACHE_PREFIX+ memberId + WORD_CACHE_PREFIX + word;
+      String redisKey = MEMBER_CACHE_PREFIX + memberId + WORD_CACHE_PREFIX + word;
       ListOperations<String, Object> listOps = redisTemplate.opsForList();
       String newEntry = objectMapper.writeValueAsString(content);
       List<Object> existingEntries = listOps.range(redisKey, 0, -1);
@@ -39,9 +40,14 @@ public class WordCacheService {
       }
 
       listOps.rightPush(redisKey, newEntry);
-    } catch (JsonProcessingException e){
+    } catch (JsonProcessingException e) {
       throw new BizException(BizErrorCode.CACHE_DESERIALIZATION_ERROR);
     }
+  }
+
+  @Transactional
+  public void deleteWordCache(Long memberId, String word) {
+    redisTemplate.delete(MEMBER_CACHE_PREFIX + memberId + WORD_CACHE_PREFIX + word);
   }
 
   public List<WordCacheResponse> getMeaningsAndPos(Long memberId, String word) {
