@@ -1,14 +1,15 @@
 import React from 'react';
 import './NewsVoca.css';
 import BookmarkIcon from '../../assets/icons/bookmark_fill.svg?react';
-import { searchWords, type WordInterpretResponse } from '../../services/api/word';
+import type { WordInterpretResponse } from '../../services/api/word';
 import type { NewsToken } from './news';
 
 export interface NewsVocaProps {
   top: number;
   left: number;
   token: NewsToken;
-  sentence: string;
+  wordData?: WordInterpretResponse | null; // API 결과를 직접 받음
+  isLoading?: boolean; // 로딩 상태도 받음
   isScrapped?: boolean; 
   onScrap: () => void;
   onClose: () => void;
@@ -18,40 +19,16 @@ export const NewsVoca: React.FC<NewsVocaProps> = ({
   top,
   left,
   token,
-  sentence,
+  wordData: apiWordData,
+  isLoading = false,
   isScrapped = false,
   onScrap,
   onClose,
 }) => {
-  const [result, setResult] = React.useState<WordInterpretResponse | null>(null);
-  const [isLoading, setIsLoading] = React.useState(true);
-
-  React.useEffect(() => {
-    let mounted = true;
-    setIsLoading(true);
-    (async () => {
-      try {
-        const data = await searchWords(token.lemma, sentence);
-        if (!mounted) return;
-        setResult(data);
-      } catch (_) {
-        if (!mounted) return;
-        setResult(null);
-      } finally {
-        if (mounted) {
-          setIsLoading(false);
-        }
-      }
-    })();
-    return () => {
-      mounted = false;
-    };
-  }, [token.lemma, sentence]);
-
   const wordData = {
     lemma: token.lemma,
-    meanings: result?.meaning ? [result.meaning] : [],
-    partOfSpeech: result?.pos,
+    meanings: apiWordData?.meaning ? [apiWordData.meaning] : [],
+    partOfSpeech: apiWordData?.pos,
   };
 
   const renderContent = () => {

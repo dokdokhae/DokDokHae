@@ -6,34 +6,60 @@ import { AnalyzedText } from './AnalyzedText';
 import { ModifierArrows } from './ModifierArrows';
 import { TranslationInput } from './TranslationInput';
 import { CardHeader } from './CardHeader';
-import { bookmarkWord, unbookmarkWord, getWordInterpret } from '../../services/api/word';
+import { bookmarkWord, unbookmarkWord, getWordInterpret, searchWords, type WordInterpretResponse } from '../../services/api/word';
 
-/** 문장 내 문법 요소 정의 */
+/** 문장 내 문법 요소 정의 - Universal Dependencies 기반 확장 */
 export interface GrammarAnalysis {
-  /** 문법 요소 타입 */
+  /** 문법 요소 타입 - Universal Dependencies 관계 기반 */
   type:
-    | 'subject'     // S
-    | 'verb'        // V
-    | 'object'      // O
-    | 'complement'  // C
-    | 'adverbial'   // 부사/전치사구
-    | 'modifier';   // 수식어(관계사 등)
+    // 핵심 논항 (Core Arguments)
+    | 'subject'           // nsubj, csubj - 주어
+    | 'verb'             // ROOT - 동사/서술어
+    | 'object'           // obj, iobj - 목적어
+    | 'ccomp'            // ccomp - 절 보어 (동사/형용사의 의존절)
+    | 'xcomp'            // xcomp - 제어 절 보어 (주어 공유)
+    // 수식어 (Modifiers)
+    | 'amod'             // amod - 형용사 수식어
+    | 'advmod'           // advmod - 부사 수식어  
+    | 'nmod'             // nmod - 명사 수식어
+    | 'acl'              // acl - 관계절/형용사절
+    | 'advcl'            // advcl - 부사절
+    // 기타 중요한 관계들
+    | 'obl'              // obl - 사격 명사구 (전치사구 등)
+    | 'compound'         // compound - 복합어
+    | 'det'              // det - 한정사
+    | 'prep'             // prep - 전치사 (비표준이지만 시각화용)
+    | 'conj'             // conj - 등위접속
+    | 'appos'            // appos - 동격
+    // 레거시 지원 (하위 호환성)
+    | 'complement'       // 일반 보어
+    | 'adverbial'        // 일반 부사류
+    | 'modifier';        // 일반 수식어
 
   /** 텍스트 내 시작/끝 인덱스 (반개방구간) */
   start: number;
   end: number;
 
-  /** 뱃지(label) 텍스트 (예: 'S', 'V', '관계사', '전치사구', 'mod' 등) */
+  /** 뱃지(label) 텍스트 - 한국어 문법 용어 */
   label: string;
+
+  /** 상세 설명 (툴팁용) */
+  description?: string;
 
   /** 수식 대상 인덱스(수식어인 경우) */
   modifies?: number;
 
-  /** 경계 괄호 표시: 전치사구/관계절을 이미지처럼 묶어 보여주기 */
-  boundary?: 'paren' | 'bracket';
+  /** 경계 괄호 표시: 절/구를 시각적으로 묶어 표시 */
+  boundary?: 'paren' | 'bracket' | 'curly';
 
-  /** 라벨 배지 위치: 이미지처럼 항상 보이게 */
+  /** 라벨 배지 위치 */
   badge?: 'below' | 'above' | 'none';
+
+  /** Universal Dependencies 원본 태그 */
+  depTag?: string;
+
+  /** 절의 유형 (ccomp/xcomp용) */
+  clauseType?: 'finite' | 'nonfinite' | 'reported_speech' | 'control';
 
   groupId?: string;
 }
@@ -77,6 +103,8 @@ export const TranslationCard: React.FC<TranslationCardProps> = ({
     left: number;
     token: NewsToken;
     sentence: string;
+    wordData?: WordInterpretResponse | null;
+    isLoading?: boolean;
   } | null>(null);
 
   // TODO: 실제 스크랩된 단어 목록은 외부 상태(e.g., Recoil, Redux)로 관리해야 합니다.
@@ -162,33 +190,66 @@ export const TranslationCard: React.FC<TranslationCardProps> = ({
         top = maxTop;
       }
 
-      // 현재 단어 북마크 상태 조회
-      if (typeof sentenceNumber === 'number') {
-        try {
-          const bookmarked = await getWordInterpret(articleId, sentenceNumber, token.lemma);
-          setScrappedWords((prev) => {
-            const next = new Set(prev);
-            if (bookmarked) next.add(token.lemma); else next.delete(token.lemma);
-            return next;
-          });
-        } catch (e) {
-          // 무시: 상태 조회 실패 시 로컬 상태 유지
-        }
-      }
+      // 팝오버 초기화 (로딩 상태로)
       setVocaPopover({
         top,
         left,
         token,
         sentence: originalText,
+        wordData: null,
+        isLoading: true,
       });
+
+      // 단어 정보와 북마크 상태를 병렬로 조회
+      try {
+        const [wordInfo, bookmarked] = await Promise.all([
+          searchWords(token.lemma, originalText),
+          typeof sentenceNumber === 'number' ? 
+            getWordInterpret(articleId, sentenceNumber, token.lemma) : 
+            Promise.resolve(false)
+        ]);
+
+        // 북마크 상태 업데이트
+        if (typeof sentenceNumber === 'number') {
+          setScrappedWords((prev) => {
+            const next = new Set(prev);
+            if (bookmarked) next.add(token.lemma); else next.delete(token.lemma);
+            return next;
+          });
+        }
+
+        // 단어 정보를 포함하여 팝오버 업데이트
+        setVocaPopover(prev => prev ? {
+          ...prev,
+          wordData: wordInfo,
+          isLoading: false,
+        } : null);
+      } catch (e) {
+        console.error('단어 정보 조회 실패', e);
+        // 에러 시 로딩 상태 해제
+        setVocaPopover(prev => prev ? {
+          ...prev,
+          wordData: null,
+          isLoading: false,
+        } : null);
+      }
     }
   };
 
   const handleScrapWord = async (token: NewsToken) => {
     if (typeof sentenceNumber !== 'number') return;
+    
+    // 이미 조회된 단어 정보 사용
+    const currentWordData = vocaPopover?.wordData;
+    if (!currentWordData) {
+      console.error('단어 정보를 찾을 수 없습니다.');
+      return;
+    }
+
     try {
       const bookmarked = await getWordInterpret(articleId, sentenceNumber, token.lemma);
       if (bookmarked) {
+        // 북마크 해제
         await unbookmarkWord(articleId, sentenceNumber, token.lemma);
         setScrappedWords((prev) => {
           const next = new Set(prev);
@@ -196,7 +257,8 @@ export const TranslationCard: React.FC<TranslationCardProps> = ({
           return next;
         });
       } else {
-        await bookmarkWord(articleId, token.lemma, sentenceNumber);
+        // 북마크 추가 - 이미 조회된 단어 정보 사용
+        await bookmarkWord(articleId, token.lemma, sentenceNumber, currentWordData.meaning, currentWordData.pos);
         setScrappedWords((prev) => {
           const next = new Set(prev);
           next.add(token.lemma);
@@ -241,7 +303,8 @@ export const TranslationCard: React.FC<TranslationCardProps> = ({
           top={vocaPopover.top}
           left={vocaPopover.left}
           token={vocaPopover.token}
-          sentence={vocaPopover.sentence}
+          wordData={vocaPopover.wordData}
+          isLoading={vocaPopover.isLoading}
           isScrapped={scrappedWords.has(vocaPopover.token.lemma)}
           onScrap={() => handleScrapWord(vocaPopover.token)}
           onClose={() => setVocaPopover(null)}

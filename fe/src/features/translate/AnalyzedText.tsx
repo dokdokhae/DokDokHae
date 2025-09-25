@@ -137,7 +137,7 @@ export const AnalyzedText: React.FC<AnalyzedTextProps> = ({
     });
 
     // 단일 요소의 boundary(전치사구 등)도 경계로 추가
-    const singleBoundaries: { pos: number; type: 'open' | 'close'; style: 'paren' | 'bracket' }[] = [];
+    const singleBoundaries: { pos: number; type: 'open' | 'close'; style: 'paren' | 'bracket' | 'curly' }[] = [];
     items.forEach((it) => {
       if (it.boundary) {
         singleBoundaries.push({ pos: it.start, type: 'open', style: it.boundary });
@@ -156,7 +156,15 @@ export const AnalyzedText: React.FC<AnalyzedTextProps> = ({
       ];
     });
     singleBoundaries.forEach((b) => {
-      const ch = b.style === 'paren' ? (b.type === 'open' ? '(' : ')') : (b.type === 'open' ? '[' : ']');
+      let ch: string;
+      if (b.style === 'paren') {
+        ch = b.type === 'open' ? '(' : ')';
+      } else if (b.style === 'curly') {
+        ch = b.type === 'open' ? '{' : '}';
+      } else {
+        ch = b.type === 'open' ? '[' : ']';
+      }
+      
       (b.type === 'open' ? opensAt : closesAt)[b.pos] = [
         ...((b.type === 'open' ? opensAt : closesAt)[b.pos] || []),
         ch,
@@ -184,14 +192,41 @@ export const AnalyzedText: React.FC<AnalyzedTextProps> = ({
         );
       });
 
-      // 해당 문법 덩어리
+      // 해당 문법 덩어리 - Universal Dependencies 정보 포함
       const text = originalText.slice(it.start, it.end);
+      
+      // 절 타입 정보와 상세 설명을 data attribute로 전달
+      const dataAttributes: Record<string, string> = {
+        'data-index': it.index.toString(),
+        'data-dep-tag': it.depTag || '',
+      };
+      
+      if (it.clauseType) {
+        dataAttributes['data-clause-type'] = it.clauseType;
+      }
+      
+      if (it.boundary) {
+        dataAttributes['data-boundary'] = it.boundary;
+      }
+      
+      // 툴팁용 title 속성 생성
+      let titleText = it.label;
+      if (it.description) {
+        titleText += `: ${it.description}`;
+      }
+      if (it.depTag) {
+        titleText += ` (${it.depTag})`;
+      }
+
       parts.push(
         <span
           key={`grammar-${it.index}`}
           id={`grammar-element-${it.index}`}
-          className={`tc-grammar tc-grammar--${it.type}`}
-          data-index={it.index}
+          className={`tc-grammar tc-grammar--${it.type}${
+            it.clauseType === 'reported_speech' ? ' tc-grammar--reported' : ''
+          }`}
+          title={titleText}
+          {...dataAttributes}
         >
           <span className="tc-grammar__text">{renderClickableTokens(text, it.start)}</span>
           {it.badge !== 'none' && (
@@ -201,6 +236,22 @@ export const AnalyzedText: React.FC<AnalyzedTextProps> = ({
               }`}
             >
               {it.label}
+              {/* ccomp/xcomp 차이점을 시각적으로 표시 */}
+              {(it.type === 'ccomp' || it.type === 'xcomp') && it.clauseType && (
+                <span className="tc-grammar__clause-indicator">
+                  {it.clauseType === 'finite' && '⚡'}
+                  {it.clauseType === 'nonfinite' && '◯'}
+                  {it.clauseType === 'control' && '↗'}
+                  {it.clauseType === 'reported_speech' && '💬'}
+                </span>
+              )}
+            </span>
+          )}
+          
+          {/* Universal Dependencies 상세 정보 표시 (디버그/개발용) */}
+          {process.env.NODE_ENV === 'development' && it.depTag && (
+            <span className="tc-grammar__debug-info">
+              {it.depTag}
             </span>
           )}
         </span>

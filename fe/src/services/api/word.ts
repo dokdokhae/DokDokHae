@@ -6,10 +6,10 @@ export interface ApiSuccessResponse<T> {
   data: T;
 }
 
-export const bookmarkWord = async (articleId: string, word: string, sentenceId: number) => {
+export const bookmarkWord = async (articleId: string, word: string, sentenceId: number, meaning: string, pos: string) => {
   const { data } = await apiClient.post<ApiSuccessResponse<void>>(
     `/api/biz/v1/articles/${encodeURIComponent(articleId)}/word`,
-    { sentenceId, word }
+    { sentenceId, word, meaning, pos }
   );
   return data.status;
 };
