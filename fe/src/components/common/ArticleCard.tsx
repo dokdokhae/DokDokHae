@@ -104,6 +104,7 @@ export const ArticleCard = ({
           <p className="category">{category}</p>
           <p>{publishedAt}</p>
           {exp && <p>{exp} kB</p>}
+          {articleRead && <p className="category" style={{ background: "var(--color-primary-900)" }}>read</p>}
         </div>
         <div className="article-card-title" onClick={handleNavigate}>
           <h3>{title}</h3>
