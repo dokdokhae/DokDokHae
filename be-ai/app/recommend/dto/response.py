@@ -12,7 +12,7 @@ class FeedArticle(BaseModel):
     published_at: date = Field(alias="publishedAt")
     url: Optional[str] = None
     url_to_image: Optional[str] = Field(default=None, alias="urlToImage")
-    exp: int = 1
+    exp: float = 1.0
     article_like: bool = Field(default=False, alias="articleLike")
     article_read: bool = Field(default=False, alias="articleRead")
 
