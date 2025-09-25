@@ -188,7 +188,6 @@ class RecommendRepository:
                 "published_at": 1,
                 "category": 1,
                 "difficulty": 1,
-                "exp": 1,
                 "view_7d": 1,
                 "like_7d": 1,
                 "grade_7d": 1,

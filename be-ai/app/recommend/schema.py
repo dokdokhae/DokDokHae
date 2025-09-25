@@ -62,7 +62,6 @@ class ArticleCandidate(BaseModel):
     published_at: datetime
     category: Optional[str] = None
     difficulty: Optional[float] = None
-    exp: Optional[float] = None
     embedding_vector: Optional[List[float]] = None
     popularity_score: Optional[float] = None
     view_7d: int = 0

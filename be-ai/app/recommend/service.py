@@ -381,7 +381,7 @@ class RecommendService:
                 publishedAt=(c.published_at.date() if isinstance(c.published_at, datetime) else c.published_at),
                 url=c.url,
                 urlToImage=c.url_to_image,
-                exp=int(c.exp) if c.exp is not None else 1,
+                exp=1,
                 articleLike=c.id in liked_articles,
                 articleRead=c.id in recent_read,
             )
