@@ -7,8 +7,8 @@ import { NewsLayout } from '../features/translate/NewsLayout';
 import { TranslationCard } from '../features/translate/TranslationCard';
 import { ReportCard } from '../features/report/ReportCard';
 import { NewsButton } from '../features/translate/NewsButton';
-import { sentenceCards, titleCard } from '../features/translate/news';
 import { mockReport } from '../features/report/mockReport';
+import type { GrammarAnalysisForCard } from '../features/translate/news';
 
 // 스크롤 애니메이션 훅
 const useScrollAnimation = () => {
@@ -59,6 +59,78 @@ const mockArticles = [
     exp: 35,
     articleLike: true,
     articleRead: true,
+  }
+];
+
+// 랜딩페이지용 데모 번역 데이터
+const demoTitleCard = {
+  originalText: "Breaking: New technology revolutionizes remote learning",
+  grammarAnalysis: [
+    {
+      type: 'subject' as const,
+      start: 20,
+      end: 30,
+      label: '주어',
+      badge: 'below' as const,
+    },
+    {
+      type: 'verb' as const,
+      start: 31,
+      end: 45,
+      label: '서술어',
+      badge: 'below' as const,
+    }
+  ] as GrammarAnalysisForCard[],
+};
+
+const demoSentenceCards = [
+  {
+    sentenceNumber: 1,
+    originalText: "Schools worldwide are adopting innovative digital tools.",
+    translatedText: "전 세계 학교들이 혁신적인 디지털 도구를 도입하고 있습니다.",
+    grammarAnalysis: [
+      {
+        type: 'subject' as const,
+        start: 0,
+        end: 7,
+        label: '주어',
+        badge: 'below' as const,
+      },
+      {
+        type: 'verb' as const,
+        start: 18,
+        end: 26,
+        label: '서술어',
+        badge: 'below' as const,
+      }
+    ] as GrammarAnalysisForCard[],
+  },
+  {
+    sentenceNumber: 2,
+    originalText: "Students can now learn more effectively from home.",
+    translatedText: "학생들은 이제 집에서 더 효과적으로 학습할 수 있습니다.",
+    grammarAnalysis: [
+      {
+        type: 'subject' as const,
+        start: 0,
+        end: 8,
+        label: '주어',
+        badge: 'below' as const,
+      },
+      {
+        type: 'verb' as const,
+        start: 17,
+        end: 22,
+        label: '서술어',
+        badge: 'below' as const,
+      }
+    ] as GrammarAnalysisForCard[],
+  },
+  {
+    sentenceNumber: 3,
+    originalText: "This represents a major shift in educational methods.",
+    translatedText: "이는 교육 방법의 주요한 변화를 나타냅니다.",
+    grammarAnalysis: [] as GrammarAnalysisForCard[],
   }
 ];
 
@@ -243,8 +315,12 @@ const LandingPage: React.FC = () => {
                 {/* 왼쪽 패널 미리보기 */}
                   <div style={{ maxHeight: '350px', overflowY: 'auto', background: 'var(--color-neutral-light-300)', borderRadius: 8, padding: 12 }}>
                   <NewsLayout
-                    title={titleCard.originalText}
-                    sentences={sentenceCards.slice(0, 3).map(s => ({ sentenceNumber: s.sentenceNumber, originalText: s.originalText }))}
+                    title={demoTitleCard.originalText}
+                    sentences={demoSentenceCards.slice(0, 3).map(s => ({ 
+                      sentenceNumber: s.sentenceNumber, 
+                      originalText: s.originalText,
+                      paragraphEnd: false 
+                    }))}
                     selected={null}
                     scraps={[]}
                     onSelect={() => {}}
@@ -253,7 +329,7 @@ const LandingPage: React.FC = () => {
                     setSentenceRef={() => () => null}
                   />
                   <div style={{ display: 'flex', justifyContent: 'center', margin: '12px 0', gap: 12 }}>
-                    <NewsButton type="heart"isActive={false} />
+                    <NewsButton type="heart" isActive={false} />
                     <NewsButton type="link" />
                   </div>
                 </div>
@@ -264,13 +340,13 @@ const LandingPage: React.FC = () => {
                     type="title"
                     articleId={demoArticleId}
                     sentenceNumber={undefined}
-                    originalText={titleCard.originalText}
+                    originalText={demoTitleCard.originalText}
                     translatedText=""
-                    grammarAnalysis={titleCard.grammarAnalysis}
+                    grammarAnalysis={demoTitleCard.grammarAnalysis}
                     tokens={[]}
                     onTranslationChange={() => {}}
                   />
-                  {sentenceCards.slice(0, 2).map((s) => (
+                  {demoSentenceCards.slice(0, 2).map((s) => (
                     <div key={s.sentenceNumber} style={{ margin: '12px 0' }}>
                       <TranslationCard
                         type="sentence"

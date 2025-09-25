@@ -10,7 +10,7 @@ import LogoPic from "../../assets/images/Logo_pic.png";
 export const XLCard = ({
   articleId,
   title,
-  description,
+  content,
   category,
   publishedAt,
   urlToImage,
@@ -80,7 +80,7 @@ export const XLCard = ({
         </div>
         <div className="article-card-XL-title" onClick={() => handleNavigate()} >
           <h2 className="heading">{title}</h2>
-          <p className="summary">{description}</p>
+          <p className="summary">{content}</p>
         </div>
       </div>
     </div>

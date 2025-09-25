@@ -11,7 +11,7 @@ export interface ArticleProps {
   /** 기사의 제목 */
   title: string;
   /** 요약 */
-  description?: string;
+  content?: string;
   /** 카테고리 */
   category: "News & Politics" | "Business & Economy" | "Science & Technology" | "Culture & Arts" | "Sports" | "Lifestyle & Health" | "Society" | "Opinion";
   /** 발행일 */

@@ -1,7 +1,8 @@
 import React from 'react';
 import { NewsLayout } from '../features/translate/NewsLayout';
-import { TranslationCard, type GrammarAnalysis } from '../features/translate/TranslationCard';
+import { TranslationCard } from '../features/translate/TranslationCard';
 import type { NewsToken } from '../features/translate/news';
+import { buildGrammarAnalysis } from '../features/translate/news';
 import { NewsButton } from '../features/translate/NewsButton';
 import { Button } from '../components/common/Button';
 import { getArticleDetail, likeArticle, unlikeArticle, bookmarkSentence, unbookmarkSentence, type ArticleDetailGetResponse, type TokenDto, postReadCompleteEvent } from '../services/api/article';
@@ -40,30 +41,15 @@ export const TranslatePage: React.FC = () => {
   const mapToken = (t: TokenDto): NewsToken => ({
     text: t.text,
     lemma: t.lemma,
-    ner_tag: t.nerTag,
-    dep_tag: t.depTag,
-    head_token_text: t.headTokenText,
+    nerTag: t.nerTag,
+    depTag: t.depTag,
+    headTokenText: t.headTokenText,
   });
 
-  const rangeOf = (text: string, sub: string): { start: number; end: number } => {
-    const start = text.indexOf(sub);
-    return { start, end: start >= 0 ? start + sub.length : -1 };
-  };
+  // rangeOf 함수는 더 이상 필요하지 않음 (buildGrammarAnalysis에서 자동 처리)
 
-  const buildGrammar = (text: string, tokens: NewsToken[]): GrammarAnalysis[] => {
-    const subject = tokens.find((k) => k.dep_tag === 'nsubj');
-    const verb = tokens.find((k) => k.dep_tag === 'ROOT');
-    const grammar: GrammarAnalysis[] = [];
-    if (subject) {
-      const r = rangeOf(text, subject.text);
-      grammar.push({ type: 'subject', start: r.start, end: r.end, label: 'S', badge: 'below' });
-    }
-    if (verb) {
-      const r = rangeOf(text, verb.text);
-      grammar.push({ type: 'verb', start: r.start, end: r.end, label: 'V', badge: 'below' });
-    }
-    return grammar;
-  };
+  // buildGrammar를 buildGrammarAnalysis로 대체
+  // 이제 Universal Dependencies 기반의 상세한 구문 분석 제공
 
   React.useEffect(() => {
     let mounted = true;
@@ -321,7 +307,7 @@ export const TranslatePage: React.FC = () => {
         <div style={{ maxHeight: '80vh', overflowY: 'auto', padding: '8px', justifyContent: 'center' }}>
           {firstSentence && (() => {
             const firstTokens: NewsToken[] = (firstSentence.tokens ?? []).map(mapToken);
-            const firstGrammar = buildGrammar(firstSentence.text, firstTokens);
+            const firstGrammar = buildGrammarAnalysis(firstSentence.text, firstTokens);
             return (
               <TranslationCard
                 key={`title-${firstSentence.sentenceId}`}
@@ -341,7 +327,7 @@ export const TranslatePage: React.FC = () => {
           })()}
           {article.sentences.slice(1).map((s) => {
             const tokens: NewsToken[] = (s.tokens ?? []).map(mapToken);
-            const grammar = buildGrammar(s.text, tokens);
+            const grammar = buildGrammarAnalysis(s.text, tokens);
             return (
               <div key={s.sentenceId} ref={setRightRef(s.sentenceId)} style={{ margin: '12px 0px' }}>
                 <TranslationCard
