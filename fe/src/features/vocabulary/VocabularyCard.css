@@ -256,3 +256,20 @@
     align-self: flex-end;
   }
 }
+
+/* Styles from NewsVoca for consistent POS display */
+.news-voca__part-of-speech {
+  display: inline-block;
+}
+
+.news-voca__pos-label {
+  display: inline-block;
+  padding: 3px 8px;
+  background-color: var(--color-gray-100);
+  border: 1px solid var(--color-gray-200);
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-gray-700);
+  line-height: 1.2;
+}
