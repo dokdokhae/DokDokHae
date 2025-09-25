@@ -25,10 +25,11 @@ public class WordCacheService {
   private final ObjectMapper objectMapper;
   private final RedisTemplate<String, Object> redisTemplate;
   private static final String WORD_CACHE_PREFIX = "word:";
+  private static final String MEMBER_CACHE_PREFIX = "member:";
 
   public void putIfAbsentInCache(Long memberId, String word, WordResponse content) {
     try {
-      String redisKey = WORD_CACHE_PREFIX + word;
+      String redisKey = MEMBER_CACHE_PREFIX+ memberId + WORD_CACHE_PREFIX + word;
       ListOperations<String, Object> listOps = redisTemplate.opsForList();
       String newEntry = objectMapper.writeValueAsString(content);
       List<Object> existingEntries = listOps.range(redisKey, 0, -1);
@@ -43,8 +44,8 @@ public class WordCacheService {
     }
   }
 
-  public List<WordCacheResponse> getMeaningsAndPos(String word) {
-    String redisKey = WORD_CACHE_PREFIX + word;
+  public List<WordCacheResponse> getMeaningsAndPos(Long memberId, String word) {
+    String redisKey = MEMBER_CACHE_PREFIX + memberId + WORD_CACHE_PREFIX + word;
     ListOperations<String, Object> listOps = redisTemplate.opsForList();
 
     List<Object> entries = listOps.range(redisKey, 0, -1);

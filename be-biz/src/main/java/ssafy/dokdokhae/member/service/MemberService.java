@@ -44,7 +44,7 @@ public class MemberService {
     for (WordBookmark bookmark : bookmarks) {
       List<BookmarkLocation> locations = bookmark.getLocations();
       List<ExampleSentenceResponse> examples = new ArrayList<>();
-      List<WordCacheResponse> wordMeaningsAndPos = wordCacheService.getMeaningsAndPos(bookmark.getWord());
+      List<WordCacheResponse> wordMeaningsAndPos = wordCacheService.getMeaningsAndPos(member.getId(), bookmark.getWord());
 
       for (BookmarkLocation location : locations) {
         Sentence sentence = articleAdapter.findById(location.getArticleId()).getSentences()
