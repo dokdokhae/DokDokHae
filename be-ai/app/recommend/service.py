@@ -355,8 +355,13 @@ class RecommendService:
             # 신선도 점수: 날짜 없을 경우 0
             fresh = 0.0
             if isinstance(c.published_at, datetime):
+                # timezone 처리: published_at이 naive면 UTC로 가정
+                published_at = c.published_at
+                if published_at.tzinfo is None:
+                    published_at = published_at.replace(tzinfo=timezone.utc)
+                
                 # days 단위 감쇠, λ=0.05
-                days = max(0.0, (now - c.published_at).total_seconds() / 86400.0)
+                days = max(0.0, (now - published_at).total_seconds() / 86400.0)
                 try:
                     fresh = float(exp(-0.05 * days))
                 except Exception:
