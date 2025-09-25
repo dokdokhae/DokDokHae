@@ -16,13 +16,15 @@ export const XLCard = ({
   urlToImage,
   exp,
   articleLike,
-  articleRead
+  articleRead,
+  isClickable = true,
 }: ArticleProps) => {
 
   const navigate = useNavigate();  
   const [like, setLike] = useState(articleLike);
   
   const handleNavigate = () => {
+    if (!isClickable) return;
     // 카드 클릭 시 상세 페이지로 이동하는 로직 구현
     console.log(`Navigate to article ${articleId} ${articleRead ? '(읽음)' : ''}`);
     if (articleRead) {
@@ -52,7 +54,7 @@ export const XLCard = ({
   }
 
   return (
-    <div className="article-card-XL">
+    <div className={`article-card-XL ${isClickable ? '' : 'not-clickable'}`}>
       <div className={`article-card-XL-img ${urlToImage && "loaded"}`} onClick={() => handleNavigate()}>
         {urlToImage ? 
           <img

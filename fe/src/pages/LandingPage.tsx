@@ -200,7 +200,7 @@ const LandingPage: React.FC = () => {
               
               {/* XL 카드 */}
               <div style={{ marginBottom: 32 }}>
-                <XLCard {...mockArticles[0]} />
+                <XLCard {...mockArticles[0]} isClickable={false} />
               </div>
               
                <hr style={{ border: 'none', borderTop: '1px solid var(--color-primary-200)', margin: '24px 0' }} />
@@ -212,7 +212,7 @@ const LandingPage: React.FC = () => {
                 gap: 20 
               }}>
                 {mockArticles.map((article) => (
-                  <ArticleCard key={article.articleId} {...article} />
+                  <ArticleCard key={article.articleId} {...article} isClickable={false} />
                 ))}
               </div>
             </div>
@@ -253,8 +253,8 @@ const LandingPage: React.FC = () => {
                     setSentenceRef={() => () => null}
                   />
                   <div style={{ display: 'flex', justifyContent: 'center', margin: '12px 0', gap: 12 }}>
-                    <NewsButton type="heart" onClick={() => {}} isActive={false} />
-                    <NewsButton type="link" onClick={() => {}} />
+                    <NewsButton type="heart"isActive={false} />
+                    <NewsButton type="link" />
                   </div>
                 </div>
 

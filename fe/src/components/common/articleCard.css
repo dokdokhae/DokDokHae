@@ -176,3 +176,15 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
+.article-card.not-clickable,
+.article-card-XL.not-clickable {
+  cursor: default;
+}
+
+.article-card.not-clickable .article-card-img-container,
+.article-card.not-clickable .article-card-title,
+.article-card-XL.not-clickable .article-card-XL-img,
+.article-card-XL.not-clickable .article-card-XL-title {
+  cursor: default;
+}
