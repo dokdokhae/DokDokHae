@@ -59,7 +59,7 @@ const router = createBrowserRouter([
   },
   { path: "/social/callback", element: <ReverseProtectRoute><SocialCallbackPage /></ReverseProtectRoute> },
   { path: "/interest", element: <ProtectRoute><InterestPage /></ProtectRoute> },
-  { path: "/level-test", element: <ProtectRoute><LevelTestPage onExit={() => (window.location.href = '/')} /></ProtectRoute> },
+  { path: "/level-test", element: <ProtectRoute><LevelTestPage onExit={() => (window.location.href = '/recommend')} /></ProtectRoute> },
   { path: "/", element: <ReverseProtectRoute><LandingPage /></ReverseProtectRoute> },
   { path: "*", element: <NotFoundPage /> },
 
