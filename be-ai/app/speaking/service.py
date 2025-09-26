@@ -4,6 +4,8 @@ from google.cloud.speech_v2.types import cloud_speech
 from google.api_core.client_options import ClientOptions
 
 from app.core.config import settings
+from app.core.logging import logger
+
 class SpeackingService:
 
     def __init__(self):
@@ -56,11 +58,7 @@ class SpeackingService:
         responses_iterator = self.client.streaming_recognize(
             requests=requests(config_request, audio_requests)
         )
-        responses = []
-        for response in responses_iterator:
-            responses.append(response)
-            for result in response.results:
-                print(f"Transcript: {result.alternatives[0].transcript}")
+
         transcript = [
             result.alternatives[0].transcript
             for response in responses_iterator
@@ -68,6 +66,7 @@ class SpeackingService:
             if result.alternatives
         ]
 
+        logger.info(f"Transcript: {" ".join(transcript)}")
         return " ".join(transcript)
 
     async def get_ai_feedback(self, text: str):
