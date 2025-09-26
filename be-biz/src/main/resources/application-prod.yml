@@ -19,6 +19,9 @@ spring:
       host: ${MONGODB.PROD.HOST}
       port: ${MONGODB.PROD.PORT}
       database: ${MONGODB.PROD.DATABASE}
+      username: ${MONGODB.PROD.USERNAME}
+      password: ${MONGODB.PROD.PASSWORD}
+      authentication-database: admin
 
 
   # PROD JPA config
