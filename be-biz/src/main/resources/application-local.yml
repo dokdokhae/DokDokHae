@@ -21,6 +21,8 @@ spring:
       host: ${MONGODB.LOCAL.HOST}
       port: ${MONGODB.LOCAL.PORT}
       database: ${MONGODB.LOCAL.DATABASE}
+      username: ${MONGODB.LOCAL.USERNAME}
+      password: ${MONGODB.LOCAL.PASSWORD}
 
   # Local JPA config
   jpa:
