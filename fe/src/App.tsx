@@ -18,6 +18,7 @@ import ProtectRoute from './services/auth/ProtectRouter';
 import ReverseProtectRoute from "./services/auth/ReverseProtectRouter";
 import { VocabularyPage } from "./pages/VocabularyPage";
 import Footer from './components/ui/Footer';
+import ReadingListPage from './pages/ReadingListPage';
 
 
 const LayoutWithHeader = () => {
@@ -46,6 +47,7 @@ const router = createBrowserRouter([
       { path: "/history", element: <ProtectRoute><HistoryPage /></ProtectRoute> },
       { path: "/search", element: <ProtectRoute><SearchPage /></ProtectRoute> },
       { path: "/mypage", element: <ProtectRoute><MyPage /></ProtectRoute> },
+      { path: "/saves", element: <ProtectRoute><ReadingListPage /></ProtectRoute> },
       { path: "/translate/:articleId", element: <ProtectRoute><TranslatePage /></ProtectRoute> },
       { path: "/report/:articleId", element: <ProtectRoute><ReportPage /></ProtectRoute> },
       // 로딩 페이지는 코드 스플리팅 + 보호. 직접 URL 접근은 거부할 수 없으므로 state 검사 필요

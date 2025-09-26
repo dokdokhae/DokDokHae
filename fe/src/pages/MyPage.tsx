@@ -13,10 +13,11 @@ interface Exp {
 
 }
 
-const myPageLinks: Array<"vocabulary" | "likes" | "history"> = [
+const myPageLinks: Array<"vocabulary" | "likes" | "history" | "saves"> = [
   "vocabulary",
   "likes",
   "history",
+  "saves",
 ];
 
 const MyPage = () => {
@@ -204,8 +205,10 @@ const MyPage = () => {
       <div
         style={{
           width: "100%",
-          display: "flex",
-          justifyContent: "space-between",
+          display: "grid",
+          gridTemplateColumns: "repeat(2, 1fr)",
+          gridTemplateRows: "repeat(2, 1fr)",
+          gap: "16px",
         }}
       >
         {myPageLinks.map((type, index) => (
