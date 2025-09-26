@@ -58,8 +58,8 @@ const EyesLoading: React.FC = () => {
   // 채점 API 호출 시작
   React.useEffect(() => {
     const submissions = (location.state?.submissions || []) as Submission[];
-    if (!articleId || submissions.length === 0) {
-      navigate('/', { replace: true });
+    if (!articleId ) {
+      navigate('/recommend', { replace: true });
       return;
     }
     // 0.7초 후 운동 단계로 전환

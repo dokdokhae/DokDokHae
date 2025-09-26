@@ -201,10 +201,20 @@ export const TranslatePage: React.FC = () => {
         reverseButtons: true,
       });
       if (result.isConfirmed) {
-        navigate(`/evaluation/${articleId}`, { replace: true });
+        if (!articleId || !article) return;
+        const submissions = article.sentences.map(s => ({
+          sentenceId: s.sentenceId,
+          userTranslation: translations[s.sentenceId] || ''
+        }));
+        navigate(`/evaluation/${articleId}`, { replace: true, state: { submissions } });
       }
     } else {
-      navigate(`/evaluation/${articleId}`, { replace: true });
+      if (!articleId || !article) return;
+      const submissions = article.sentences.map(s => ({
+        sentenceId: s.sentenceId,
+        userTranslation: translations[s.sentenceId] || ''
+      }));
+      navigate(`/evaluation/${articleId}`, { replace: true, state: { submissions } });
     }
   };
 
