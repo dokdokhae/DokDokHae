@@ -78,6 +78,9 @@ export interface TranslationCardProps {
   onTranslationChange?: (text: string) => void;
   onHintClick?: () => void;
   placeholder?: string;
+  // 문장 재생 제어
+  isSentencePlaying?: boolean;
+  onToggleSentencePlay?: (text: string, sentenceId?: number) => void;
 }
 
 /** 뉴스 기사 번역 카드 컴포넌트 */
@@ -95,6 +98,8 @@ export const TranslationCard: React.FC<TranslationCardProps> = ({
   onTranslationChange,
   onHintClick,
   placeholder = '번역을 입력하세요...',
+  isSentencePlaying = false,
+  onToggleSentencePlay,
 }) => {
   const [inputValue, setInputValue] = useState(translatedText);
   const [showHint, setShowHint] = useState(false);
@@ -270,9 +275,7 @@ export const TranslationCard: React.FC<TranslationCardProps> = ({
     }
   };
 
-  const handleSpeakerClick = () => {
-    console.log('스피커 버튼 클릭');
-  };
+  // CardHeader/NewsVoca 내부에서 직접 TTS 호출하므로 기본 핸들러는 생략
 
 
   return (
@@ -280,7 +283,11 @@ export const TranslationCard: React.FC<TranslationCardProps> = ({
       <CardHeader
         type={type}
         sentenceNumber={sentenceNumber}
-        onSpeakerClick={handleSpeakerClick}
+        originalText={originalText}
+        isPlaying={type === 'sentence' ? isSentencePlaying : false}
+        onTogglePlay={() => {
+          if (type === 'sentence') onToggleSentencePlay?.(originalText, sentenceNumber);
+        }}
         isBookmarked={isBookmarked}
         showHint={showHint}
         onToggleBookmark={onToggleBookmark}
@@ -313,7 +320,6 @@ export const TranslationCard: React.FC<TranslationCardProps> = ({
           isScrapped={scrappedWords.has(vocaPopover.token.lemma)}
           onScrap={() => handleScrapWord(vocaPopover.token)}
           onClose={() => setVocaPopover(null)}
-          onSpeakerClick={handleSpeakerClick}
         />
       )}
 

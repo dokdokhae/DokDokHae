@@ -143,3 +143,31 @@ export const saveTranslation = async (articleId: string, body: autosave) => {
   );
   return data.status;
 }
+
+export const getAudioWord = async (body: { text: string }) => {
+  const { data } = await apiClient.post<ApiSuccessResponse<string>>(
+    `/api/ai/v1/tts/word`,
+    body,
+    {
+      responseType: 'blob',
+    }
+  );
+
+  const blob = new Blob([data.data], { type: 'audio/wav' });
+
+  return blob;
+}
+
+export const getAudioSentence = async (body: { text: string }) => {
+  const { data } = await apiClient.post<ApiSuccessResponse<string>>(
+    `/api/ai/v1/tts/sentence`,
+    body,
+    {
+      responseType: 'blob',
+    }
+  );
+
+  const blob = new Blob([data.data], { type: 'audio/wav' });
+  
+  return blob;
+}

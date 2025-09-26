@@ -3,6 +3,7 @@ import './VocabularyCard.css';
 import BookmarkIcon from '../../assets/icons/bookmark_fill.svg?react';
 import Swal from 'sweetalert2';
 import SpeakerIcon from '../../assets/icons/speaker.svg?react';
+import { getAudioWord } from '../../services/api/article';
 
 export interface VocabularyCardProps {
   /** 단어 */
@@ -20,7 +21,8 @@ export interface VocabularyCardProps {
   /** 예문 페이지 변경 핸들러 */
   onExamplePrev?: () => void;
   onExampleNext?: () => void;
-  onSpeakerClick: () => void;
+  /** 추가 동작이 필요하면 넘겨주세요 (옵션) */
+  onSpeakerClick?: () => void;
   /** 예문 */
   example?: string; 
   /** 예문 원문 링크 */
@@ -134,14 +136,26 @@ export const VocabularyCard: React.FC<VocabularyCardProps> = ({
           <div className="vc-word">{word}</div>
 
           <button
-        type="button"
-        className="vc-speaker-btn"
-        onClick={onSpeakerClick}
-        aria-label="듣기"
-        title="듣기"
-      >
-        <SpeakerIcon className="vc-speaker-icon" />
-      </button>
+            type="button"
+            className="vc-speaker-btn"
+            onClick={async () => {
+              try {
+                const text = (word || '').trim();
+                if (!text) return;
+                const blob = await getAudioWord({ text });
+                const url = URL.createObjectURL(blob);
+                const audio = new Audio(url);
+                await audio.play();
+              } catch (e) {
+                console.error('단어 음성 재생 실패', e);
+              }
+              onSpeakerClick?.();
+            }}
+            aria-label="듣기"
+            title="듣기"
+          >
+            <SpeakerIcon className="vc-speaker-icon" />
+          </button>
 
           {/* 단어 뜻 토글 (24px bold, mr 25px) */}
           <button

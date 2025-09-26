@@ -5,6 +5,8 @@ import { NewsButton } from '../features/translate/NewsButton';
 import { useParams, useNavigate } from 'react-router-dom';
 import { getArticleDetail, likeArticle, unlikeArticle, bookmarkSentence, unbookmarkSentence, type ArticleDetailGetResponse } from '../services/api/article';
 import { getReportDetail, type ReportDetailResponse } from '../services/api/report';
+import { Speaking } from '../features/report/Speaking';
+
 
 export const ReportPage: React.FC = () => {
   const [selected, setSelected] = React.useState<number | null>(null);
@@ -209,6 +211,7 @@ export const ReportPage: React.FC = () => {
             </div>
           ))}
         </div>
+        <Speaking articleId={articleId} />
       </div>
     </div>
   );
