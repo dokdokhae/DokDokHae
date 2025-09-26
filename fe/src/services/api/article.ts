@@ -145,29 +145,19 @@ export const saveTranslation = async (articleId: string, body: autosave) => {
 }
 
 export const getAudioWord = async (body: { text: string }) => {
-  const { data } = await apiClient.post<ApiSuccessResponse<string>>(
+  const { data } = await apiClient.post<Blob>(
     `/api/ai/v1/tts/word`,
     body,
-    {
-      responseType: 'blob',
-    }
+    { responseType: 'blob' as any }
   );
-
-  const blob = new Blob([data.data], { type: 'audio/wav' });
-
-  return blob;
+  return data;
 }
 
 export const getAudioSentence = async (body: { text: string }) => {
-  const { data } = await apiClient.post<ApiSuccessResponse<string>>(
+  const { data } = await apiClient.post<Blob>(
     `/api/ai/v1/tts/sentence`,
     body,
-    {
-      responseType: 'blob',
-    }
+    { responseType: 'blob' as any }
   );
-
-  const blob = new Blob([data.data], { type: 'audio/wav' });
-  
-  return blob;
+  return data;
 }

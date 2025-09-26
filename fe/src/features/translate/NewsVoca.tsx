@@ -116,10 +116,12 @@ export const NewsVoca: React.FC<NewsVocaProps> = ({
             if (!text) return;
             const blob = await getAudioWord({ text });
             const url = URL.createObjectURL(blob);
-            const audio = new Audio(url);
+            const audio = new Audio();
+            audio.src = url;
+            audio.hidden = true;
             await audio.play();
           } catch (e) {
-            console.error('단어 음성 재생 실패', e);
+            alert('오류: ' + (e as any)?.message);
           }
           onSpeakerClick?.();
         }}
