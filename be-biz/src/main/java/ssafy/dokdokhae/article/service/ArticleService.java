@@ -3,6 +3,7 @@ package ssafy.dokdokhae.article.service;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -10,14 +11,18 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import lombok.RequiredArgsConstructor;
+import ssafy.dokdokhae.article.controller.request.AutosaveArticleRequest;
 import ssafy.dokdokhae.article.controller.response.ArticleDetailGetResponse;
 import ssafy.dokdokhae.article.controller.response.ArticleEvaluationGetResponse;
 import ssafy.dokdokhae.article.domain.Article;
 import ssafy.dokdokhae.article.domain.ArticleLike;
+import ssafy.dokdokhae.article.domain.AutosaveArticle;
+import ssafy.dokdokhae.article.domain.AutosaveSentence;
 import ssafy.dokdokhae.article.domain.Evaluate;
 import ssafy.dokdokhae.article.domain.SentenceBookmark;
 import ssafy.dokdokhae.article.repository.ArticleAdapter;
 import ssafy.dokdokhae.article.repository.ArticleLikeAdapter;
+import ssafy.dokdokhae.article.repository.AutosaveArticleRepository;
 import ssafy.dokdokhae.article.repository.EvaluateAdapter;
 import ssafy.dokdokhae.article.repository.SentenceBookmarkAdapter;
 import ssafy.dokdokhae.article.service.dto.ArticleDto;
@@ -33,6 +38,7 @@ public class ArticleService {
 	private final ArticleAdapter articleAdapter;
 	private final EvaluateAdapter evaluateAdapter;
 	private final UserEventPublisher userEventPublisher;
+	private final AutosaveArticleRepository autosaveArticleRepository;
 
 	public ArticleDetailGetResponse getArticleDetail(Member member, String articleId) {
 		Article article = articleAdapter.findById(articleId);
@@ -110,5 +116,30 @@ public class ArticleService {
 			.collect(Collectors.toSet());
 
 		return ArticleEvaluationGetResponse.of(evaluate, article, likedSentenceIds);
+	}
+
+	@Transactional
+	public void autosaveArticle(Member member, String articleId, AutosaveArticleRequest request) {
+		Article article = articleAdapter.findById(articleId);
+
+		List<AutosaveSentence> newSentences = request.autosave().stream()
+			.map(data -> new AutosaveSentence(data.sentenceId(), data.userTranslation()))
+			.toList();
+
+		Optional<AutosaveArticle> existingAutosave = autosaveArticleRepository.findByMemberIdAndArticleId(member.getId(), article.getId());
+
+		if (existingAutosave.isPresent()) {
+			AutosaveArticle autosaveToUpdate = existingAutosave.get();
+			autosaveToUpdate.updateSentences(newSentences);
+			autosaveArticleRepository.save(autosaveToUpdate);
+		} else {
+			AutosaveArticle newAutosave = AutosaveArticle.builder()
+				.memberId(member.getId())
+				.articleId(article.getId())
+				.autosaveSentences(newSentences)
+				.createdAt(Instant.now())
+				.build();
+			autosaveArticleRepository.save(newAutosave);
+		}
 	}
 }

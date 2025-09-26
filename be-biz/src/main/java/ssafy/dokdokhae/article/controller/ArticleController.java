@@ -7,6 +7,7 @@ import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -14,7 +15,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
-import ssafy.dokdokhae.article.controller.request.WordBookmarkDeleteRequest;
+import ssafy.dokdokhae.article.controller.request.AutosaveArticleRequest;
 import ssafy.dokdokhae.article.controller.request.WordBookmarkPostRequest;
 import ssafy.dokdokhae.article.controller.request.WordRequest;
 import ssafy.dokdokhae.article.controller.response.ArticleDetailGetResponse;
@@ -129,5 +130,15 @@ public class ArticleController implements ArticleControllerDocs {
 		if (!ObjectId.isValid(articleId)) {
 			throw new BizException(BizErrorCode.INVALID_PARAMETER);
 		}
+	}
+
+	@PutMapping("/{articleId}/autosave")
+	public ApiSuccessResponse<Void> autosaveArticles(
+		@AuthMember Member member,
+		@PathVariable(name = "articleId") String articleId,
+		@RequestBody AutosaveArticleRequest request
+	) {
+		articleService.autosaveArticle(member, articleId, request);
+		return ApiSuccessResponse.of();
 	}
 }
