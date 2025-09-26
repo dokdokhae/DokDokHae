@@ -15,12 +15,14 @@ import ssafy.dokdokhae.article.domain.WordBookmark;
 import ssafy.dokdokhae.article.domain.WordStatus;
 import ssafy.dokdokhae.common.exception.BizException;
 import ssafy.dokdokhae.member.domain.Member;
+import ssafy.dokdokhae.word.domain.service.WordCacheService;
 
 @Repository
 @RequiredArgsConstructor
 public class WordBookmarkAdapter {
-	private final WordBookmarkRepository wordBookmarkRepository;
-	private final BookmarkLocationRepository bookmarkLocationRepository;
+  private final WordCacheService wordCacheService;
+  private final WordBookmarkRepository wordBookmarkRepository;
+  private final BookmarkLocationRepository bookmarkLocationRepository;
 
 	@Transactional
 	public void bookmarkWord(Member member, String word, Article article, Integer sentenceId) {
@@ -42,6 +44,7 @@ public class WordBookmarkAdapter {
 		WordBookmark wordBookmark = wordBookmarkRepository.findByMemberIdAndWord(member.getId(), word)
 			.orElseGet(() -> new WordBookmark(member.getId(), word));
 
+     wordCacheService.deleteWordCache(member.getId(), word);
 		 wordBookmarkRepository.delete(wordBookmark);
 	}
 

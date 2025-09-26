@@ -24,7 +24,7 @@ const interestData: InterestData[] = [
   },
   {
     id: 'science-tech',
-    title: '과학 & 기술',
+    title: '과학기술',
     description: 'IT / AI / 우주과학',
     category: 'Science & Technology'
   },
@@ -42,7 +42,7 @@ const interestData: InterestData[] = [
   },
   {
     id: 'lifestyle',
-    title: '라이프스타일',
+    title: '라이프',
     description: '패션 / 여행 / 음식',
     category: 'Lifestyle & Health'
   },
