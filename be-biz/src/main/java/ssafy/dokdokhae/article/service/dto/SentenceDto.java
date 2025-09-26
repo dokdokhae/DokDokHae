@@ -8,11 +8,12 @@ public record SentenceDto(
 	Integer sentenceId,
 	String text,
 	String translation,
+	String userTranslation,
 	boolean paragraphEnd,
 	boolean sentenceLike,
 	List<TokenDto> tokens
 ) {
-	public static SentenceDto of(Sentence sentence, boolean isLiked) {
+	public static SentenceDto of(Sentence sentence, String userTranslation, boolean isLiked) {
 		List<TokenDto> tokenDtos = sentence.getTokens().stream()
 			.map(TokenDto::of)
 			.toList();
@@ -21,6 +22,7 @@ public record SentenceDto(
 			sentence.getSentenceId(),
 			sentence.getText(),
 			sentence.getTranslation(),
+			userTranslation,
 			sentence.isParagraphEnd(),
 			isLiked,
 			tokenDtos
