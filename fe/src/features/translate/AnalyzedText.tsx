@@ -247,13 +247,6 @@ export const AnalyzedText: React.FC<AnalyzedTextProps> = ({
               )}
             </span>
           )}
-          
-          {/* Universal Dependencies 상세 정보 표시 (디버그/개발용) */}
-          {process.env.NODE_ENV === 'development' && it.depTag && (
-            <span className="tc-grammar__debug-info">
-              {it.depTag}
-            </span>
-          )}
         </span>
       );
 

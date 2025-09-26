@@ -24,6 +24,15 @@
 }
 .tc-header-right { margin-left: auto; display: flex; align-items: center; gap: 12px; }
 
+/* ===== 스피커 버튼 ===== */
+.tc-speaker-btn {
+  width: 28px; height: 28px; border: none; background: none; cursor: pointer; padding: 0;
+  display: flex; align-items: center; justify-content: center; border-radius: 50%;
+}
+
+.tc-speaker-btn svg { width: 23px; height: 23px; fill: var(--color-neutral-dark-700); }
+.tc-speaker-btn:hover svg { fill: var(--color-neutral-dark-400); }
+
 /* ===== 정보 버튼 ===== */
 .tc-info-btn {
   width: 28px; height: 28px; border: none; background: none; cursor: pointer; padding: 0;

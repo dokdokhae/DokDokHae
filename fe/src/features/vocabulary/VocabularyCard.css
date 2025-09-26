@@ -84,6 +84,15 @@
   margin-left: 25px;
 }
 
+/* ===== 스피커 버튼 ===== */
+.vc-speaker-btn {
+  width: 28px; height: 28px; border: none; background: none; cursor: pointer; padding: 0; margin-left: 10px;
+  display: flex; align-items: center; justify-content: center; border-radius: 50%;
+}
+
+.vc-speaker-btn svg { width: 23px; height: 23px; fill: var(--color-neutral-dark-700); }
+.vc-speaker-btn:hover svg { fill: var(--color-neutral-dark-400); }
+
 /* ===== 단어 뜻 토글 (24px bold, margin-right 25px) ===== */
 .vc-meaning {
   font-family: var(--font-family-primary);

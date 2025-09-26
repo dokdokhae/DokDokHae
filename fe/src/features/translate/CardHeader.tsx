@@ -1,12 +1,14 @@
 import React from 'react';
 import BookmarkIcon from '../../assets/icons/bookmark_fill.svg?react';
 import InfoIcon from '../../assets/icons/info.svg?react';
+import SpeakerIcon from '../../assets/icons/speaker.svg?react';
 
 export interface CardHeaderProps {
   type: 'title' | 'sentence';
   sentenceNumber?: number;
   isBookmarked: boolean;
   showHint: boolean;
+  onSpeakerClick: () => void;
   onToggleBookmark?: () => void;
   onHintClick: () => void;
 }
@@ -16,6 +18,7 @@ export const CardHeader: React.FC<CardHeaderProps> = ({
   sentenceNumber,
   isBookmarked,
   showHint,
+  onSpeakerClick,
   onToggleBookmark,
   onHintClick,
 }) => {
@@ -24,6 +27,16 @@ export const CardHeader: React.FC<CardHeaderProps> = ({
   return (
     <div className="tc-header">
       <span className="tc-label">{getLabel()}</span>
+
+      <button
+        type="button"
+        className="tc-speaker-btn"
+        onClick={onSpeakerClick}
+        aria-label="듣기"
+        title="듣기"
+      >
+        <SpeakerIcon className="tc-speaker-icon" />
+      </button>
 
       <button
         type="button"

@@ -21,6 +21,12 @@
   border-bottom: 1px solid #f0f0f0;
 }
 
+.news-voca__header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
 .news-voca__lemma {
   font-size: 1.3rem;
   font-weight: 700;
@@ -28,6 +34,15 @@
   color: #1a1a1a;
   letter-spacing: -0.02em;
 }
+
+/* ===== 스피커 버튼 ===== */
+.tc-speaker-btn {
+  width: 28px; height: 28px; border: none; background: none; cursor: pointer; padding: 0;
+  display: flex; align-items: center; justify-content: center; border-radius: 50%;
+}
+
+.tc-speaker-btn svg { width: 23px; height: 23px; fill: var(--color-neutral-dark-700); }
+.tc-speaker-btn:hover svg { fill: var(--color-neutral-dark-400); }
 
 .news-voca__actions {
   display: flex;

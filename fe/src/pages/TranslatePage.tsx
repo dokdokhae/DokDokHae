@@ -5,7 +5,7 @@ import type { NewsToken } from '../features/translate/news';
 import { buildGrammarAnalysis } from '../features/translate/news';
 import { NewsButton } from '../features/translate/NewsButton';
 import { Button } from '../components/common/Button';
-import { getArticleDetail, likeArticle, unlikeArticle, bookmarkSentence, unbookmarkSentence, type ArticleDetailGetResponse, type TokenDto, postReadCompleteEvent } from '../services/api/article';
+import { getArticleDetail, likeArticle, unlikeArticle, bookmarkSentence, unbookmarkSentence, type ArticleDetailGetResponse, type TokenDto, postReadCompleteEvent, saveTranslation } from '../services/api/article';
 import { useParams, useNavigate } from 'react-router-dom';
 import Swal from 'sweetalert2';
 
@@ -18,7 +18,6 @@ export const TranslatePage: React.FC = () => {
   const [scraps, setScraps] = React.useState<Set<number>>(new Set());
   const [translations, setTranslations] = React.useState<Record<number, string>>({});
   const [readCompleteSent, setReadCompleteSent] = React.useState<boolean>(false);
-  const [hasUnsavedChanges, setHasUnsavedChanges] = React.useState<boolean>(false);
   const [isLoading, setIsLoading] = React.useState<boolean>(true);
 
   const leftRefs = React.useRef<Record<number, HTMLDivElement | null>>({});
@@ -37,7 +36,7 @@ export const TranslatePage: React.FC = () => {
 
   const { articleId } = useParams();
   const navigate = useNavigate();
-  const isNavigatingBack = React.useRef(false);
+  // const isNavigatingBack = React.useRef(false);
 
   const mapToken = (t: TokenDto): NewsToken => ({
     text: t.text,
@@ -78,12 +77,9 @@ export const TranslatePage: React.FC = () => {
         const initTranslations: Record<number, string> = {};
         const initScraps = new Set<number>();
         data.sentences.forEach((s) => {
-          // 입력칸은 기본적으로 빈값으로 시작 (API 번역값은 힌트/표시용으로만 사용)
-          initTranslations[s.sentenceId] = '';
+          initTranslations[s.sentenceId] = s.userTranslation || '';
           if (s.sentenceLike) initScraps.add(s.sentenceId);
         });
-        // 제목 번역은 초기값 공란으로 관리 (사용자 입력 대상)
-        initTranslations[0] = '';
         setTranslations(initTranslations);
         setScraps(initScraps);
       } catch (e: any) {
@@ -119,55 +115,6 @@ export const TranslatePage: React.FC = () => {
     container.addEventListener('scroll', handler);
     return () => container.removeEventListener('scroll', handler);
    }, [readCompleteSent, article]);
-
-  // 뒤로가기/페이지 이탈 시 경고
-  React.useEffect(() => {
-    const handleBeforeUnload = (e: BeforeUnloadEvent) => {
-      if (hasUnsavedChanges) {
-        e.preventDefault();
-        e.returnValue = '변경 사항이 저장되지 않습니다. 정말 나가시겠습니까?';
-        return e.returnValue;
-      }
-    };
-
-    const handlePopState = async () => {
-      // 저장되지 않은 변경 사항이 있고, 사용자가 아직 확인하지 않은 경우에만 실행
-      if (hasUnsavedChanges && !isNavigatingBack.current && window.history.state?.usr?.isNavigatingBack !== true) {
-        // 뒤로가기를 즉시 취소하고 현재 페이지 히스토리를 다시 추가
-        window.history.pushState(null, '', window.location.pathname);
-        
-        const result = await Swal.fire({
-          title: '페이지를 떠나시겠습니까?',
-          text: '변경 사항이 저장되지 않습니다.',
-          icon: 'warning',
-          showCancelButton: true,
-          confirmButtonColor: '#d33',
-          cancelButtonColor: '#6c757d',
-          confirmButtonText: '네, 떠날게요',
-          cancelButtonText: '머무르기',
-          reverseButtons: true,
-        });
-
-        if (result.isConfirmed) {
-          // 사용자가 확인하면, ref를 true로 설정하여 다음 popstate 이벤트를 무시하도록 함
-          window.history.pushState({ isNavigatingBack: true }, '', window.location.pathname); // Add state to indicate navigation
-          // react-router를 통해 안전하게 뒤로가기 실행
-          navigate(-1);
-        }
-      }
-    };
-
-    // 페이지 진입 시 history state 설정 (뒤로가기 감지용)
-    window.history.pushState(null, '', window.location.pathname);
-
-    window.addEventListener('beforeunload', handleBeforeUnload);
-    window.addEventListener('popstate', handlePopState);
-
-    return () => {
-      window.removeEventListener('beforeunload', handleBeforeUnload);
-      window.removeEventListener('popstate', handlePopState);
-    };
-  }, [hasUnsavedChanges, navigate]);
 
   const handleLike = async () => {
     if (!article) return;
@@ -208,31 +155,57 @@ export const TranslatePage: React.FC = () => {
 
   const handleTranslationChange = (sentenceNumber: number, text: string) => {
     setTranslations(prev => ({ ...prev, [sentenceNumber]: text }));
-    setHasUnsavedChanges(true);
   };
 
-  // const isAllTranslated = React.useMemo(() => {
-  //   const sentenceTranslations = (article?.sentences ?? []).map((s) => (translations[s.sentenceId] || '').trim());
-  //   return sentenceTranslations.every((t) => t.length > 0);
-  // }, [translations, article]);
-
-  // 모든 입력이 1~300자 범위인지 검사하고, 최초로 실패한 문장의 sentenceId를 반환
-  const getFirstInvalidSentenceId = (): number | null => {
-    if (!article) return null;
-    const MAX = 300;
-    for (const s of article.sentences) {
-      const v = (translations[s.sentenceId] || '');
-      const len = v.trim().length;
-      if (len === 0 || len > MAX) {
-        return s.sentenceId;
-      }
+  const handleSave = async () => {
+    if (!articleId || !article) return;
+    try {
+      await saveTranslation(articleId, {
+        autosave: article.sentences.map(s => ({
+          sentenceId: s.sentenceId,
+          userTranslation: translations[s.sentenceId] || ''
+        }))
+      });
+      Swal.fire({
+        title: '임시저장 성공',
+        text: '작성한 내용이 임시저장되었습니다.',
+        icon: 'success',
+      });
+    } catch (e) {
+      console.error('임시저장 실패', e);
+      Swal.fire({
+        title: '임시저장 실패',
+        text: '오류가 발생하여 저장하지 못했습니다.',
+        icon: 'error',
+      });
     }
-    return null;
   };
 
-  // if (loading) {
-  //   return <div style={{ padding: '24px' }}>불러오는 중...</div>;
-  // }
+  const inValidation = () => {
+    return article?.sentences.every(s => translations[s.sentenceId] !== '');
+  };
+
+  const handleEvaluate = async () => {
+    if (!inValidation()) {
+      const result = await Swal.fire({
+        title: '채점하기',
+        text: '모든 문장이 입력되지 않았습니다. 정말 채점하시겠습니까?',
+        icon: 'question',
+        showCancelButton: true,
+        confirmButtonText: '확인',
+        cancelButtonText: '취소',
+        confirmButtonColor: 'var(--color-primary-500)',
+        cancelButtonColor: 'var(--color-neutral-dark-500)',
+        reverseButtons: true,
+      });
+      if (result.isConfirmed) {
+        navigate(`/evaluation/${articleId}`, { replace: true });
+      }
+    } else {
+      navigate(`/evaluation/${articleId}`, { replace: true });
+    }
+  };
+
 
   if (isLoading) {
     return (
@@ -287,8 +260,10 @@ export const TranslatePage: React.FC = () => {
     return <div style={{ padding: '24px' }}>데이터가 없습니다.</div>;
   }
 
-  const firstSentence = article.sentences[0];
-  const leftSentences = article.sentences.slice(1).map((s) => ({
+  const totalSentences = article.sentences.length;
+  const completedSentences = article.sentences.filter(s => translations[s.sentenceId]?.trim() !== '').length;
+
+  const leftSentences = article.sentences.map((s) => ({
     sentenceNumber: s.sentenceId,
     originalText: s.text,
     paragraphEnd: s.paragraphEnd,
@@ -298,23 +273,16 @@ export const TranslatePage: React.FC = () => {
     <div style={{ padding: '24px' }}>
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
         {/* 왼쪽 패널 */}
-        <div style={{ maxHeight: '80vh', overflowY: 'auto' }} ref={leftScrollContainerRef}>
+        <div style={{ maxHeight: '90vh', overflowY: 'auto' }} ref={leftScrollContainerRef}>
           <div style={{ padding: '8px' }}>
             <NewsLayout
-              title={firstSentence?.text || ''}
-              sentences={leftSentences}
+              title={article.title}
+              sentences={leftSentences.slice(1)}
               selected={selected}
               scraps={[...scraps]}
-              onSelect={(n) => {
-                setSelected(n);
-                if (n === 0 && firstSentence) {
-                  scrollToRight(firstSentence.sentenceId);
-                } else {
-                  scrollToRight(n);
-                }
-              }}
-              onTitleScrap={() => firstSentence && handleToggleSentenceScrap(firstSentence.sentenceId)}
-              isTitleScrapped={firstSentence ? scraps.has(firstSentence.sentenceId) : false}
+              onSelect={(n) => { scrollToRight(n); }}
+              onTitleScrap={() => handleToggleSentenceScrap(article.sentences[0].sentenceId)}
+              isTitleScrapped={scraps.has(article.sentences[0].sentenceId)}
               setSentenceRef={setLeftRef}
             />
           </div>
@@ -325,34 +293,14 @@ export const TranslatePage: React.FC = () => {
         </div>
 
         {/* 오른쪽 패널 */}
-        <div style={{ maxHeight: '80vh', overflowY: 'auto', padding: '8px', justifyContent: 'center' }}>
-          {firstSentence && (() => {
-            const firstTokens: NewsToken[] = (firstSentence.tokens ?? []).map(mapToken);
-            const firstGrammar = buildGrammarAnalysis(firstSentence.text, firstTokens);
-            return (
-              <TranslationCard
-                key={`title-${firstSentence.sentenceId}`}
-                type="title"
-                articleId={article.id}
-                sentenceNumber={firstSentence.sentenceId}
-                originalText={firstSentence.text}
-                translatedText={translations[firstSentence.sentenceId] || ''}
-                grammarAnalysis={firstGrammar}
-                tokens={firstTokens}
-                isBookmarked={scraps.has(firstSentence.sentenceId)}
-                onToggleBookmark={() => handleToggleSentenceScrap(firstSentence.sentenceId)}
-                onTranslationChange={(text) => handleTranslationChange(firstSentence.sentenceId, text)}
-                onHintClick={() => setSelected(0)}
-              />
-            );
-          })()}
-          {article.sentences.slice(1).map((s) => {
+        <div style={{ maxHeight: '83vh', overflowY: 'auto', padding: '8px', justifyContent: 'center' }}>
+          {article.sentences.map((s) => {
             const tokens: NewsToken[] = (s.tokens ?? []).map(mapToken);
             const grammar = buildGrammarAnalysis(s.text, tokens);
             return (
               <div key={s.sentenceId} ref={setRightRef(s.sentenceId)} style={{ margin: '12px 0px' }}>
                 <TranslationCard
-                  type="sentence"
+                  type={s.sentenceId === 0 ? "title" : "sentence"}
                   articleId={article.id}
                   sentenceNumber={s.sentenceId}
                   originalText={s.text}
@@ -370,36 +318,44 @@ export const TranslatePage: React.FC = () => {
               </div>
             );
           })}
-          <div style={{ margin: '12px 0px', display: 'flex', justifyContent: 'center' }} >
-            <Button 
-              label="채점하기" 
-              onClick={async () => {
-                const invalidId = getFirstInvalidSentenceId();
-                if (invalidId !== null) {
-                  scrollToLeft(invalidId);
-                  scrollToRight(invalidId);
-                  Swal.fire('모든 칸이 입력되어야 합니다.');
-                  return;
-                }
-                try {
-                  // 로딩 페이지로 즉시 이동 (평가 호출은 로딩 페이지에서 실행)
-                  setHasUnsavedChanges(false);
-                  navigate(`/evaluation/${articleId}`, {
-                    replace: true,
-                    state: {
-                      submissions: (article.sentences || []).map((s) => ({
-                        sentenceId: s.sentenceId,
-                        userTranslation: translations[s.sentenceId] || '',
-                      })),
-                    },
-                  });
-                } catch (e) {
-                  console.error('채점 페이지 이동 실패', e);
-                }
-              }} 
-              nonactive={false}
-            />
-          </div>
+        </div>
+      </div>
+      {/* 액션 바 */}
+      <div style={{
+        position: 'fixed',
+        bottom: '24px',
+        right: '24px',
+        width: 'calc(50% - 32px)', // 오른쪽 섹션에 맞춤
+        backgroundColor: 'white',
+        borderRadius: '12px',
+        // boxShadow: '0 4px 12px rgba(0, 0, 0, 0.15)',
+        padding: '12px 24px',
+        display: 'flex',
+        justifyContent: 'space-between',
+        alignItems: 'center',
+        zIndex: 1000,
+        transition: 'transform 0.3s ease-in-out',
+      }}>
+        <div style={{ fontSize: '1rem', fontWeight: '600', color: 'var(--color-neutral-dark-700)' }}>
+          <span>Progress: </span>
+          <span style={{ color: 'var(--color-secondary-900)' }}>{completedSentences}</span>
+          <span> / {totalSentences}</span>
+        </div>
+        <div style={{ display: 'flex', gap: '12px' }}>
+          <Button
+            size="medium"
+            third
+            label="임시저장"
+            style={{ width: '100px', fontSize: '1rem' }}
+            onClick={handleSave}
+          />
+          <Button
+            size="medium"
+            primary
+            style={{ width: '100px', fontSize: '1rem' }}
+            label="채점하기"
+            onClick={handleEvaluate}
+          />
         </div>
       </div>
     </div>

@@ -270,12 +270,17 @@ export const TranslationCard: React.FC<TranslationCardProps> = ({
     }
   };
 
+  const handleSpeakerClick = () => {
+    console.log('스피커 버튼 클릭');
+  };
+
 
   return (
     <div className="tc-card">
       <CardHeader
         type={type}
         sentenceNumber={sentenceNumber}
+        onSpeakerClick={handleSpeakerClick}
         isBookmarked={isBookmarked}
         showHint={showHint}
         onToggleBookmark={onToggleBookmark}
@@ -308,6 +313,7 @@ export const TranslationCard: React.FC<TranslationCardProps> = ({
           isScrapped={scrappedWords.has(vocaPopover.token.lemma)}
           onScrap={() => handleScrapWord(vocaPopover.token)}
           onClose={() => setVocaPopover(null)}
+          onSpeakerClick={handleSpeakerClick}
         />
       )}
 
