@@ -132,9 +132,13 @@ export const postReadCompleteEvent = async (body: AiEventRequest) => {
   return data.status;
 };
 
-export const saveTranslation = async (articleId: string, body: EvaluateRequest) => {
-  const { data } = await apiClient.post<ApiSuccessResponse<void>>(
-    `/api/ai/v1/articles/${encodeURIComponent(articleId)}/outosave`,
+export interface autosave {
+  autosave: Submission[];
+}
+
+export const saveTranslation = async (articleId: string, body: autosave) => {
+  const { data } = await apiClient.put<ApiSuccessResponse<void>>(
+    `/api/biz/v1/articles/${encodeURIComponent(articleId)}/autosave`,
     body
   );
   return data.status;

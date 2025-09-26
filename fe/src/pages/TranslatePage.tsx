@@ -161,7 +161,7 @@ export const TranslatePage: React.FC = () => {
     if (!articleId || !article) return;
     try {
       await saveTranslation(articleId, {
-        submissions: article.sentences.map(s => ({
+        autosave: article.sentences.map(s => ({
           sentenceId: s.sentenceId,
           userTranslation: translations[s.sentenceId] || ''
         }))
