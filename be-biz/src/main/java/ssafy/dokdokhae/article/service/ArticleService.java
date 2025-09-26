@@ -49,8 +49,13 @@ public class ArticleService {
 			.map(SentenceBookmark::getSentenceId)
 			.collect(Collectors.toSet());
 
+		Optional<AutosaveArticle> optionalAutosave =
+			autosaveArticleRepository.findByMemberIdAndArticleId(member.getId(), article.getId());
+
+		AutosaveArticle autosaveArticle = optionalAutosave.orElse(null);
+
 		userEventPublisher.publishUserEvent(member.getId(), article.getId(), "OPEN", Instant.now());
-		return ArticleDetailGetResponse.of(article, articleLike, articleRead, likedSentenceIds);
+		return ArticleDetailGetResponse.of(article, autosaveArticle, articleLike, articleRead, likedSentenceIds);
 	}
 
 	@Transactional(readOnly = true)
