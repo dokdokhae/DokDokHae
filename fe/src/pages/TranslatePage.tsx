@@ -223,6 +223,18 @@ export const TranslatePage: React.FC = () => {
 
   // ===== 페이지 이탈 보호 (뒤로가기/새로고침) =====
   React.useEffect(() => {
+    // 뒤로가기 가드
+    const onPopState = () => {
+      if (!isChanged) return; // 변경사항 없으면 기본 동작 허용
+
+      window.history.pushState(null, '', window.location.href);
+      
+      const shouldLeave = window.confirm('저장되지 않았습니다. 정말 나가겠습니까?');
+      if (shouldLeave) {
+        window.history.back();
+      }
+    };
+
     const beforeUnload = (e: BeforeUnloadEvent) => {
       if (!isChanged || !articleId || !article) return;
 
@@ -230,9 +242,12 @@ export const TranslatePage: React.FC = () => {
       e.returnValue = '저장되지 않았습니다. 정말 나가겠습니까?';
     };
 
+    window.history.pushState(null, '', window.location.href);
+    window.addEventListener('popstate', onPopState);
     window.addEventListener('beforeunload', beforeUnload);
 
     return () => {
+      window.removeEventListener('popstate', onPopState);
       window.removeEventListener('beforeunload', beforeUnload);
     };
   }, [isChanged, article, articleId]);
