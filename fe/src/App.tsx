@@ -17,6 +17,7 @@ import LandingPage from './pages/LandingPage';
 import ProtectRoute from './services/auth/ProtectRouter';
 import ReverseProtectRoute from "./services/auth/ReverseProtectRouter";
 import { VocabularyPage } from "./pages/VocabularyPage";
+import Footer from './components/ui/Footer';
 
 
 const LayoutWithHeader = () => {
@@ -30,6 +31,7 @@ const LayoutWithHeader = () => {
         <div style={{ flex: 1 }}>
           <Outlet />
         </div>
+        <Footer />
       </div>
     </>
   );
