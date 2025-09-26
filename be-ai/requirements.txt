@@ -8,7 +8,7 @@ catalogue==2.0.10
 certifi==2025.8.3
 cffi==2.0.0
 charset-normalizer==3.4.3
-click==8.2.1
+click==8.1.7
 cloudpathlib==0.22.0
 colorama==0.4.6
 confection==0.1.5
@@ -98,3 +98,4 @@ watchfiles==1.1.0
 weasel==0.4.1
 websockets==15.0.1
 wrapt==1.17.3
+gTTS==2.5.3

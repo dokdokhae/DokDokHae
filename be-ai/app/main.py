@@ -25,6 +25,7 @@ from app.models.embedding_model import SBERTEmbedder
 from app.models.translation_model import PapagoTranslator
 from app.models.difficulty_rating_model import DifficultyMeter
 from app.core.logging import logger
+from app.tts.api import router as tts_router
 
 async def collect_news():
     db = await get_mongo()
@@ -125,6 +126,7 @@ def create_app() -> FastAPI:
 
     app.include_router(events_router)
     app.include_router(evaluate_router)
+    app.include_router(tts_router)
 
     @app.exception_handler(RequestValidationError)
     async def validation_exception_handler(request: Request, exc: RequestValidationError):
