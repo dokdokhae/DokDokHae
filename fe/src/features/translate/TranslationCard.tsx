@@ -270,12 +270,17 @@ export const TranslationCard: React.FC<TranslationCardProps> = ({
     }
   };
 
+  const handleSpeakerClick = () => {
+    console.log('스피커 버튼 클릭');
+  };
+
 
   return (
     <div className="tc-card">
       <CardHeader
         type={type}
         sentenceNumber={sentenceNumber}
+        onSpeakerClick={handleSpeakerClick}
         isBookmarked={isBookmarked}
         showHint={showHint}
         onToggleBookmark={onToggleBookmark}

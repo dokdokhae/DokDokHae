@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import './VocabularyCard.css';
 import BookmarkIcon from '../../assets/icons/bookmark_fill.svg?react';
 import Swal from 'sweetalert2';
+import SpeakerIcon from '../../assets/icons/speaker.svg?react';
 
 export interface VocabularyCardProps {
   /** 단어 */
@@ -19,8 +20,9 @@ export interface VocabularyCardProps {
   /** 예문 페이지 변경 핸들러 */
   onExamplePrev?: () => void;
   onExampleNext?: () => void;
+  onSpeakerClick: () => void;
   /** 예문 */
-  example?: string;
+  example?: string; 
   /** 예문 원문 링크 */
   exampleUrl?: string;
   /** 완료 여부 (좌측 바 색상 및 체크박스 스타일 반영) */
@@ -58,11 +60,16 @@ export const VocabularyCard: React.FC<VocabularyCardProps> = ({
   onToggleBookmark,
   onPrev,
   onNext,
+  onSpeakerClick,
   defaultShowMeaning = false,
 }) => {
   const [showMeaning, setShowMeaning] = useState(defaultShowMeaning);
 
   const handleToggleMeaning = () => setShowMeaning((s) => !s);
+
+  const handleSpeakerClick = () => {
+    console.log('스피커 버튼 클릭');
+  };
 
   const handleBookmarkClick = async () => {
     // 북마크 추가하는 경우는 바로 실행
@@ -129,6 +136,16 @@ export const VocabularyCard: React.FC<VocabularyCardProps> = ({
 
           {/* 단어 (32px bold, ml 25px) */}
           <div className="vc-word">{word}</div>
+
+          <button
+            type="button"
+            className="vc-speaker-btn"
+            onClick={handleSpeakerClick}
+            aria-label="듣기"
+            title="듣기"
+          >
+            <SpeakerIcon className="vc-speaker-icon" />
+          </button>
 
           {/* 단어 뜻 토글 (24px bold, mr 25px) */}
           <button
