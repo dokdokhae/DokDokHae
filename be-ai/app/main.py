@@ -12,6 +12,7 @@ from app.db.redis import ensure_stream_group
 from app.news.service import NewsService
 from app.recommend.api import router as events_router
 from app.evaluation.api import router as evaluate_router
+from app.speaking.api import router as speaking_router
 from app.recommend.worker import run_consumer_forever
 from app.word.service import WordService
 from app.common.utils import fail, success
@@ -21,21 +22,21 @@ from app.news.repository import ArticleRepository
 from app.word.repository import VocabRepository
 from app.models.process_model import Preprocessor
 from app.models.embedding_model import SBERTEmbedder
-from app.models.translation_model import PapagoTranslator
+from app.models.translation_model import PapagoTranslator, GeminiTranslator
 from app.models.difficulty_rating_model import DifficultyMeter
 from app.core.logging import logger
 
 async def collect_news():
     db = await get_mongo()
     repo = ArticleRepository(db)
-    translator = PapagoTranslator()
+    # translator = PapagoTranslator()
+    translator = GeminiTranslator()
     news_service = NewsService(repo=repo, model=Preprocessor(translator=translator), api_key=settings.GUARDIAN_KEY)
     await news_service.fetch_api_news()
 
     vocab_repo = VocabRepository(db)
     difficulty_model = DifficultyMeter(repo=vocab_repo)
     await difficulty_model.load_cerf_vocab()
-
 
     word_service = WordService(
         repo=repo,
@@ -44,14 +45,6 @@ async def collect_news():
         difficulty_meter=difficulty_model
     )
     await word_service.process_raw_articles()
-    
-# async def news_collection_and_preprocess():
-#     NewsService().fetch_api_news()
-#     ### mongo db 연결 전
-#     service = WordService(output_dir="output")
-#     articles = service.get_raw_articles("c:/PJT/S13P21A104/be-ai/articles.txt")
-#     for article in articles:
-#         await service.process_news_article(article)
 
 async def run_popularity_batch():
     mongo = await get_mongo()
@@ -71,7 +64,7 @@ async def lifespan(app: FastAPI):
     scheduler = AsyncIOScheduler()
     scheduler.add_job(
         collect_news,
-        trigger=CronTrigger(hour=13, minute=37),
+        trigger=CronTrigger(hour=8, minute=55),
         id="news_collection_job",
         name="Daily News Collection Job",
         replace_existing=True,
@@ -112,6 +105,7 @@ def create_app() -> FastAPI:
 
     app.include_router(events_router)
     app.include_router(evaluate_router)
+    app.include_router(speaking_router)
 
     @app.exception_handler(RequestValidationError)
     async def validation_exception_handler(request: Request, exc: RequestValidationError):
