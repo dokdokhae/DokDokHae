@@ -18,6 +18,7 @@ import ProtectRoute from './services/auth/ProtectRouter';
 import ReverseProtectRoute from "./services/auth/ReverseProtectRouter";
 import { VocabularyPage } from "./pages/VocabularyPage";
 import Footer from './components/ui/Footer';
+import ReadingListPage from './pages/ReadingListPage';
 
 
 const LayoutWithHeader = () => {
@@ -46,7 +47,7 @@ const router = createBrowserRouter([
       { path: "/history", element: <ProtectRoute><HistoryPage /></ProtectRoute> },
       { path: "/search", element: <ProtectRoute><SearchPage /></ProtectRoute> },
       { path: "/mypage", element: <ProtectRoute><MyPage /></ProtectRoute> },
-      { path: "/translate/:articleId", element: <ProtectRoute><TranslatePage /></ProtectRoute> },
+      { path: "/saves", element: <ProtectRoute><ReadingListPage /></ProtectRoute> },
       { path: "/report/:articleId", element: <ProtectRoute><ReportPage /></ProtectRoute> },
       // 로딩 페이지는 코드 스플리팅 + 보호. 직접 URL 접근은 거부할 수 없으므로 state 검사 필요
       { path: "/evaluation/:articleId", element: (
@@ -59,6 +60,7 @@ const router = createBrowserRouter([
       { path: "/vocabulary", element: <ProtectRoute><VocabularyPage /></ProtectRoute> },
     ],
   },
+  { path: "/translate/:articleId", element: <ProtectRoute><TranslatePage /></ProtectRoute> },
   { path: "/social/callback", element: <ReverseProtectRoute><SocialCallbackPage /></ReverseProtectRoute> },
   { path: "/interest", element: <ProtectRoute><InterestPage /></ProtectRoute> },
   { path: "/level-test", element: <ProtectRoute><LevelTestPage onExit={() => (window.location.href = '/recommend')} /></ProtectRoute> },
