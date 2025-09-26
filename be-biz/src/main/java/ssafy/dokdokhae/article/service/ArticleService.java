@@ -142,4 +142,17 @@ public class ArticleService {
 			autosaveArticleRepository.save(newAutosave);
 		}
 	}
+
+	public List<ArticleDto> getAutosaveArticles(Member member) {
+		List<ArticleDto> articleDtos = new ArrayList<>();
+		List<AutosaveArticle> autosaveArticles = autosaveArticleRepository.findAllByMemberId(member.getId());
+
+		for(AutosaveArticle autosaveArticle : autosaveArticles) {
+			Article article = articleAdapter.findById(autosaveArticle.getArticleId());
+			boolean articleLike = articleLikeAdapter.existByMemberAndArticle(member, article);
+			articleDtos.add(ArticleDto.of(article, articleLike, false));
+		}
+
+		return articleDtos;
+	}
 }

@@ -54,4 +54,7 @@ public interface ArticleControllerDocs {
 
 	@Operation(summary = "기사 임시저장", description = "기사를 임시저장 합니다.")
 	ApiSuccessResponse<Void> autosaveArticles(Member member, String articleId, AutosaveArticleRequest request);
+
+	@Operation(summary = "임시저장 뉴스 기사 목록 조회", description = "현재 로그인한 사용자가 임시저장한 뉴스 기사 목록을 조회합니다.")
+	ApiSuccessResponse<ArticleGetResponse> getAutosaveArticles(Member member);
 }

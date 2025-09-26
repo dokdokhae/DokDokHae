@@ -141,4 +141,9 @@ public class ArticleController implements ArticleControllerDocs {
 		articleService.autosaveArticle(member, articleId, request);
 		return ApiSuccessResponse.of();
 	}
+
+	@GetMapping("/autosaves")
+	public ApiSuccessResponse<ArticleGetResponse> getAutosaveArticles(@AuthMember Member member) {
+		return ApiSuccessResponse.of(new ArticleGetResponse(articleService.getAutosaveArticles(member)));
+	}
 }
