@@ -16,6 +16,7 @@ spring:
     redis:
       host: ${REDIS.LOCAL.HOST}
       port: ${REDIS.LOCAL.PORT}
+      password: ${REDIS.LOCAL.PASSWORD}
     mongodb:
       host: ${MONGODB.LOCAL.HOST}
       port: ${MONGODB.LOCAL.PORT}

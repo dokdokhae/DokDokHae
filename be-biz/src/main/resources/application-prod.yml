@@ -14,10 +14,12 @@ spring:
     redis:
       host: ${REDIS.PROD.HOST}
       port: ${REDIS.PROD.PORT}
+      password: ${REDIS.PROD.PASSWORD}
     mongodb:
       host: ${MONGODB.PROD.HOST}
       port: ${MONGODB.PROD.PORT}
       database: ${MONGODB.PROD.DATABASE}
+
 
   # PROD JPA config
   jpa:
