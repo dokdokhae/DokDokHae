@@ -239,13 +239,15 @@ export const TranslatePage: React.FC = () => {
     try {
       const blob = await getAudioSentence({ text });
       const url = URL.createObjectURL(blob);
-      const audio = new Audio(url);
+      const audio = new Audio();
+      audio.src = url;
       audioRef.current = audio;
       setPlayingSentenceId(sentenceId);
       audio.onended = () => {
         audioRef.current = null;
         setPlayingSentenceId(null);
       };
+      audio.hidden = true;
       await audio.play();
     } catch (e) {
       console.error('문장 음성 재생 실패', e);
