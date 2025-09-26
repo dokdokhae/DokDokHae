@@ -12,6 +12,7 @@ import Swal from 'sweetalert2';
 export const TranslatePage: React.FC = () => {
   const [selected, setSelected] = React.useState<number | null>(null);
   const [article, setArticle] = React.useState<ArticleDetailGetResponse | null>(null);
+  const [isChanged, setIsChanged] = React.useState<boolean>(false);
   // const [loading, setLoading] = React.useState<boolean>(true);
   const [error, setError] = React.useState<string | null>(null);
   const [liked, setLiked] = React.useState<boolean>(false);
@@ -157,9 +158,11 @@ export const TranslatePage: React.FC = () => {
 
   const handleTranslationChange = (sentenceNumber: number, text: string) => {
     setTranslations(prev => ({ ...prev, [sentenceNumber]: text }));
+    setIsChanged(true);
   };
 
   const handleSave = async () => {
+    setIsChanged(false);
     if (!articleId || !article) return;
     try {
       await saveTranslation(articleId, {
@@ -217,6 +220,77 @@ export const TranslatePage: React.FC = () => {
       navigate(`/evaluation/${articleId}`, { replace: true, state: { submissions } });
     }
   };
+
+  // ===== 페이지 이탈 보호 (뒤로가기/새로고침) =====
+  React.useEffect(() => {
+    const allowLeaveRef = { current: false } as { current: boolean };
+
+    // 공통 경고 함수
+    const showLeaveWarning = async (): Promise<boolean> => {
+      return new Promise((resolve) => {
+        Swal.fire({
+          title: '변경 사항이 있습니다!',
+          text: '저장하고 나갈까요?',
+          icon: 'warning',
+          showCancelButton: true,
+          confirmButtonText: '저장하고 나가기',
+          cancelButtonText: '그냥 나가기',
+          reverseButtons: true,
+          allowOutsideClick: false,
+          allowEscapeKey: false,
+        }).then(async (res) => {
+          if (res.isConfirmed) {
+            // 저장하고 나가기
+            try {
+              await handleSave();
+              resolve(true); // 저장 후 나가기 허용
+            } catch {
+              resolve(false); // 저장 실패 시 머무르기
+            }
+          } else {
+            resolve(false); // 그냥 나가기 취소
+          }
+        });
+      });
+    };
+
+    // 뒤로가기 가드
+    const onPopState = async () => {
+      if (!isChanged || allowLeaveRef.current) return;
+
+      // 즉시 되돌려 현재 페이지 유지
+      history.pushState(null, '', window.location.href);
+
+      const shouldLeave = await showLeaveWarning();
+      if (shouldLeave) {
+        allowLeaveRef.current = true;
+        window.history.back();
+      }
+    };
+
+    // 새로고침/탭 닫기 가드
+    const beforeUnload = async (e: BeforeUnloadEvent) => {
+      if (!isChanged || !articleId || !article || allowLeaveRef.current) return;
+
+      const shouldLeave = await showLeaveWarning();
+      if (shouldLeave) {
+        allowLeaveRef.current = true;
+      } else {
+        e.preventDefault();
+        e.returnValue = '';
+      }
+    };
+
+    // 가드용 더미 히스토리 푸시
+    history.pushState(null, '', window.location.href);
+    window.addEventListener('popstate', onPopState);
+    window.addEventListener('beforeunload', beforeUnload);
+
+    return () => {
+      window.removeEventListener('popstate', onPopState);
+      window.removeEventListener('beforeunload', beforeUnload);
+    };
+  }, [isChanged, article, articleId, translations, handleSave]);
 
   // ===== 문장 음성 재생 토글 =====
   const stopCurrentAudio = React.useCallback(() => {
