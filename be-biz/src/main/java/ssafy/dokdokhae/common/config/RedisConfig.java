@@ -1,5 +1,6 @@
 package ssafy.dokdokhae.common.config;
 
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -20,11 +21,17 @@ public class RedisConfig {
 	@Value("${spring.data.redis.port}")
 	private int port;
 
-	@Bean
-	public RedisConnectionFactory redisConnectionFactory() {
-		RedisStandaloneConfiguration redisConfiguration = new RedisStandaloneConfiguration(host, port);
-		return new LettuceConnectionFactory(redisConfiguration);
-	}
+  @Value("${spring.data.redis.password}")
+  private String password;
+
+  @Bean
+  public RedisConnectionFactory redisConnectionFactory() {
+    RedisStandaloneConfiguration redisConfiguration = new RedisStandaloneConfiguration(host, port);
+    if (StringUtils.isNotBlank(password)) {
+      redisConfiguration.setPassword(password);
+    }
+    return new LettuceConnectionFactory(redisConfiguration);
+  }
 
 	@Bean
 	public RedisTemplate<String, Object> redisTemplate(RedisConnectionFactory redisConnectionFactory) {
