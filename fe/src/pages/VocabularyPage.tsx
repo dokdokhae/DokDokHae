@@ -120,6 +120,12 @@ export const VocabularyPage: React.FC = () => {
     // (추가는 기사 화면 플로우에서 처리)
   };
 
+  const handleSpeakerClick = (wordId: string) => {
+    const target = words.find(w => w.id === wordId);
+    if (!target) return;
+    console.log('스피커 버튼 클릭', target.word);
+  };
+
   const handleExampleChange = (wordId: string, direction: 'prev' | 'next') => {
     setWords(prev => prev.map(word => {
       if (word.id === wordId) {
@@ -261,6 +267,7 @@ export const VocabularyPage: React.FC = () => {
                 totalExamplePages={word.exampleTotal}
                 isCompleted={word.isCompleted}
                 isBookmarked={word.isBookmarked}
+                onSpeakerClick={() => handleSpeakerClick(word.id)}
                 onToggleComplete={() => handleToggleComplete(word.id)}
                 onToggleBookmark={() => handleToggleBookmark(word.id)}
                 onExamplePrev={() => handleExampleChange(word.id, 'prev')}
