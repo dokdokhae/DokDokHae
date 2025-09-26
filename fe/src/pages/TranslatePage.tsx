@@ -132,7 +132,7 @@ export const TranslatePage: React.FC = () => {
 
     const handlePopState = async () => {
       // 저장되지 않은 변경 사항이 있고, 사용자가 아직 확인하지 않은 경우에만 실행
-      if (hasUnsavedChanges && !isNavigatingBack.current) {
+      if (hasUnsavedChanges && !isNavigatingBack.current && window.history.state?.usr?.isNavigatingBack !== true) {
         // 뒤로가기를 즉시 취소하고 현재 페이지 히스토리를 다시 추가
         window.history.pushState(null, '', window.location.pathname);
         
@@ -150,7 +150,7 @@ export const TranslatePage: React.FC = () => {
 
         if (result.isConfirmed) {
           // 사용자가 확인하면, ref를 true로 설정하여 다음 popstate 이벤트를 무시하도록 함
-          isNavigatingBack.current = true;
+          window.history.pushState({ isNavigatingBack: true }, '', window.location.pathname); // Add state to indicate navigation
           // react-router를 통해 안전하게 뒤로가기 실행
           navigate(-1);
         }
