@@ -12,7 +12,7 @@ import Swal from 'sweetalert2';
 export const TranslatePage: React.FC = () => {
   const [selected, setSelected] = React.useState<number | null>(null);
   const [article, setArticle] = React.useState<ArticleDetailGetResponse | null>(null);
-  const [isChanged, setIsChanged] = React.useState<boolean>(false);
+  // const [isChanged, setIsChanged] = React.useState<boolean>(false);
   // const [loading, setLoading] = React.useState<boolean>(true);
   const [error, setError] = React.useState<string | null>(null);
   const [liked, setLiked] = React.useState<boolean>(false);
@@ -158,11 +158,9 @@ export const TranslatePage: React.FC = () => {
 
   const handleTranslationChange = (sentenceNumber: number, text: string) => {
     setTranslations(prev => ({ ...prev, [sentenceNumber]: text }));
-    setIsChanged(true);
   };
 
   const handleSave = async () => {
-    setIsChanged(false);
     if (!articleId || !article) return;
     try {
       await saveTranslation(articleId, {
@@ -221,21 +219,37 @@ export const TranslatePage: React.FC = () => {
     }
   };
 
-  // ===== 페이지 이탈 보호 (새로고침/뒤로가기) =====
+  // ===== 뒤로가기: 변경사항 있을 때만 1회 경고 후 진행 =====
+  const isHandlingBackRef = React.useRef(false);
   React.useEffect(() => {
-    const beforeUnload = (e: BeforeUnloadEvent) => {
-      if (!isChanged || !articleId || !article) return;
+    if (!article) return;
+    const hasUnsaved = article.sentences.some(s => (translations[s.sentenceId] || '') !== (s.userTranslation || ''));
 
-      e.preventDefault();
-      e.returnValue = '저장되지 않았습니다. 정말 나가겠습니까?';
+    const onPopState = () => {
+      if (!hasUnsaved || isHandlingBackRef.current) return;
+      isHandlingBackRef.current = true;
+      const leave = window.confirm('변경된 사항이 있습니다. 페이지에서 나가시겠습니까?');
+      if (leave) {
+        window.removeEventListener('popstate', onPopState as EventListener);
+        window.history.back();
+      } else {
+        // 현재 페이지 유지
+        window.history.pushState(null, '', window.location.href);
+      }
+      isHandlingBackRef.current = false;
     };
 
-    window.addEventListener('beforeunload', beforeUnload);
+    if (hasUnsaved) {
+      // 가드용 더미 상태 저장 (한 단계 되돌림 방지)
+      window.history.pushState(null, '', window.location.href);
+      window.addEventListener('popstate', onPopState as EventListener);
+      return () => window.removeEventListener('popstate', onPopState as EventListener);
+    }
+  }, [article, translations]);
 
-    return () => {
-      window.removeEventListener('beforeunload', beforeUnload);
-    };
-  }, [isChanged, article, articleId]);
+
+  
+
 
   // ===== 문장 음성 재생 토글 =====
   const stopCurrentAudio = React.useCallback(() => {
