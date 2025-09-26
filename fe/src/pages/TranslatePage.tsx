@@ -5,7 +5,7 @@ import type { NewsToken } from '../features/translate/news';
 import { buildGrammarAnalysis } from '../features/translate/news';
 import { NewsButton } from '../features/translate/NewsButton';
 import { Button } from '../components/common/Button';
-import { getArticleDetail, likeArticle, unlikeArticle, bookmarkSentence, unbookmarkSentence, type ArticleDetailGetResponse, type TokenDto, postReadCompleteEvent, saveTranslation } from '../services/api/article';
+import { getArticleDetail, likeArticle, unlikeArticle, bookmarkSentence, unbookmarkSentence, type ArticleDetailGetResponse, type TokenDto, postReadCompleteEvent, saveTranslation, getAudioSentence } from '../services/api/article';
 import { useParams, useNavigate } from 'react-router-dom';
 import Swal from 'sweetalert2';
 
@@ -19,6 +19,8 @@ export const TranslatePage: React.FC = () => {
   const [translations, setTranslations] = React.useState<Record<number, string>>({});
   const [readCompleteSent, setReadCompleteSent] = React.useState<boolean>(false);
   const [isLoading, setIsLoading] = React.useState<boolean>(true);
+  const [playingSentenceId, setPlayingSentenceId] = React.useState<number | null>(null);
+  const audioRef = React.useRef<HTMLAudioElement | null>(null);
 
   const leftRefs = React.useRef<Record<number, HTMLDivElement | null>>({});
   const rightRefs = React.useRef<Record<number, HTMLDivElement | null>>({});
@@ -206,6 +208,58 @@ export const TranslatePage: React.FC = () => {
     }
   };
 
+  // ===== 문장 음성 재생 토글 =====
+  const stopCurrentAudio = React.useCallback(() => {
+    try {
+      if (audioRef.current) {
+        audioRef.current.pause();
+        audioRef.current.currentTime = 0;
+      }
+    } catch (e) {
+      // ignore
+    } finally {
+      audioRef.current = null;
+      setPlayingSentenceId(null);
+    }
+  }, []);
+
+  const handleToggleSentencePlay = React.useCallback(async (text: string, sentenceId?: number) => {
+    if (typeof sentenceId !== 'number') return;
+    // 같은 문장 재생 중이면 중지
+    if (playingSentenceId === sentenceId) {
+      stopCurrentAudio();
+      return;
+    }
+
+    // 다른 재생 중이면 먼저 중지
+    if (audioRef.current) {
+      stopCurrentAudio();
+    }
+
+    try {
+      const blob = await getAudioSentence({ text });
+      const url = URL.createObjectURL(blob);
+      const audio = new Audio(url);
+      audioRef.current = audio;
+      setPlayingSentenceId(sentenceId);
+      audio.onended = () => {
+        audioRef.current = null;
+        setPlayingSentenceId(null);
+      };
+      await audio.play();
+    } catch (e) {
+      console.error('문장 음성 재생 실패', e);
+      stopCurrentAudio();
+    }
+  }, [playingSentenceId, stopCurrentAudio]);
+
+  React.useEffect(() => {
+    return () => {
+      // 언마운트 시 오디오 정리
+      stopCurrentAudio();
+    };
+  }, [stopCurrentAudio]);
+
 
   if (isLoading) {
     return (
@@ -314,6 +368,9 @@ export const TranslatePage: React.FC = () => {
                     setSelected(s.sentenceId);
                     scrollToLeft(s.sentenceId);
                   }}
+                // 문장 재생 제어 전달 (문장일 때만 의미 있음)
+                isSentencePlaying={playingSentenceId === s.sentenceId}
+                onToggleSentencePlay={handleToggleSentencePlay}
                 />
               </div>
             );

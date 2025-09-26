@@ -4,6 +4,7 @@ import BookmarkIcon from '../../assets/icons/bookmark_fill.svg?react';
 import type { WordInterpretResponse } from '../../services/api/word';
 import type { NewsToken } from './news';
 import SpeakerIcon from '../../assets/icons/speaker.svg?react';
+import { getAudioWord } from '../../services/api/article';
 
 export interface NewsVocaProps {
   top: number;
@@ -14,7 +15,8 @@ export interface NewsVocaProps {
   isScrapped?: boolean; 
   onScrap: () => void;
   onClose: () => void;
-  onSpeakerClick: () => void;
+  /** 추가 동작이 필요하면 넘겨주세요 (옵션) */
+  onSpeakerClick?: () => void;
 }
 
 export const NewsVoca: React.FC<NewsVocaProps> = ({
@@ -108,7 +110,19 @@ export const NewsVoca: React.FC<NewsVocaProps> = ({
         <button
         type="button"
         className="vc-speaker-btn"
-        onClick={onSpeakerClick}
+        onClick={async () => {
+          try {
+            const text = (token.lemma || '').trim();
+            if (!text) return;
+            const blob = await getAudioWord({ text });
+            const url = URL.createObjectURL(blob);
+            const audio = new Audio(url);
+            await audio.play();
+          } catch (e) {
+            console.error('단어 음성 재생 실패', e);
+          }
+          onSpeakerClick?.();
+        }}
         aria-label="듣기"
         title="듣기"
       >
