@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { NewsLayout } from '../features/translate/NewsLayout';
 import { TranslationCard } from '../features/translate/TranslationCard';
 import type { NewsToken } from '../features/translate/news';
@@ -247,10 +247,25 @@ export const TranslatePage: React.FC = () => {
     }
   }, [article, translations]);
 
+  // ===== 새로고침/탭 닫기: 기본 브라우저 경고만 표시 =====
+  useEffect(() => {
+    if (!article) return;
+    const hasUnsaved = article.sentences.some(
+      (s) => (translations[s.sentenceId] || '') !== (s.userTranslation || ''),
+    );
+
+    const beforeUnload = (e: BeforeUnloadEvent) => {
+      if (!hasUnsaved) return;
+      e.preventDefault();
+      e.returnValue = '';
+    };
+
+    window.addEventListener('beforeunload', beforeUnload);
+    return () => window.removeEventListener('beforeunload', beforeUnload);
+  }, [article, translations]);
+
 
   
-
-
   // ===== 문장 음성 재생 토글 =====
   const stopCurrentAudio = React.useCallback(() => {
     try {
