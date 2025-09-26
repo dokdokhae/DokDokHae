@@ -3,6 +3,7 @@ import './NewsVoca.css';
 import BookmarkIcon from '../../assets/icons/bookmark_fill.svg?react';
 import type { WordInterpretResponse } from '../../services/api/word';
 import type { NewsToken } from './news';
+import SpeakerIcon from '../../assets/icons/speaker.svg?react';
 
 export interface NewsVocaProps {
   top: number;
@@ -13,6 +14,7 @@ export interface NewsVocaProps {
   isScrapped?: boolean; 
   onScrap: () => void;
   onClose: () => void;
+  onSpeakerClick: () => void;
 }
 
 export const NewsVoca: React.FC<NewsVocaProps> = ({
@@ -24,6 +26,7 @@ export const NewsVoca: React.FC<NewsVocaProps> = ({
   isScrapped = false,
   onScrap,
   onClose,
+  onSpeakerClick,
 }) => {
   const wordData = {
     lemma: token.lemma,
@@ -100,7 +103,18 @@ export const NewsVoca: React.FC<NewsVocaProps> = ({
   return (
     <div className="news-voca" style={{ top, left }}>
       <div className="news-voca__header">
+        <div className="news-voca__header-left">
         <h4 className="news-voca__lemma">{wordData.lemma}</h4>
+        <button
+        type="button"
+        className="vc-speaker-btn"
+        onClick={onSpeakerClick}
+        aria-label="듣기"
+        title="듣기"
+      >
+        <SpeakerIcon className="vc-speaker-icon" />
+      </button>
+      </div>
         <div className="news-voca__actions">
           <button
             type="button"

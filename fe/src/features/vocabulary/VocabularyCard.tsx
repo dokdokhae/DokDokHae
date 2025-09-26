@@ -67,10 +67,6 @@ export const VocabularyCard: React.FC<VocabularyCardProps> = ({
 
   const handleToggleMeaning = () => setShowMeaning((s) => !s);
 
-  const handleSpeakerClick = () => {
-    console.log('스피커 버튼 클릭');
-  };
-
   const handleBookmarkClick = async () => {
     // 북마크 추가하는 경우는 바로 실행
     if (!isBookmarked) {
@@ -138,14 +134,14 @@ export const VocabularyCard: React.FC<VocabularyCardProps> = ({
           <div className="vc-word">{word}</div>
 
           <button
-            type="button"
-            className="vc-speaker-btn"
-            onClick={handleSpeakerClick}
-            aria-label="듣기"
-            title="듣기"
-          >
-            <SpeakerIcon className="vc-speaker-icon" />
-          </button>
+        type="button"
+        className="vc-speaker-btn"
+        onClick={onSpeakerClick}
+        aria-label="듣기"
+        title="듣기"
+      >
+        <SpeakerIcon className="vc-speaker-icon" />
+      </button>
 
           {/* 단어 뜻 토글 (24px bold, mr 25px) */}
           <button

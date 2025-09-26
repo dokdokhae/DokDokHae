@@ -313,6 +313,7 @@ export const TranslationCard: React.FC<TranslationCardProps> = ({
           isScrapped={scrappedWords.has(vocaPopover.token.lemma)}
           onScrap={() => handleScrapWord(vocaPopover.token)}
           onClose={() => setVocaPopover(null)}
+          onSpeakerClick={handleSpeakerClick}
         />
       )}
 

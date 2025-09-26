@@ -15,6 +15,7 @@ export interface SentenceDto {
   translation: string;
   paragraphEnd: boolean;
   sentenceLike: boolean;
+  userTranslation: string;
   tokens: TokenDto[];
 }
 
@@ -130,3 +131,11 @@ export const postReadCompleteEvent = async (body: AiEventRequest) => {
   );
   return data.status;
 };
+
+export const saveTranslation = async (articleId: string, body: EvaluateRequest) => {
+  const { data } = await apiClient.post<ApiSuccessResponse<void>>(
+    `/api/ai/v1/articles/${encodeURIComponent(articleId)}/outosave`,
+    body
+  );
+  return data.status;
+}
