@@ -9,7 +9,7 @@ const meta: Meta<typeof Speaking> = {
     docs: {
       description: {
         component:
-          '레포트 화면 우하단 플로팅 버튼으로 여는 스피킹 위젯 UI 목업입니다. 최초 진입 시 영어 안내 멘트가 표시되고, 1회 녹음 후 AI 피드백을 채팅 형식으로 보여줍니다. (백엔드 미연동)',
+          '레포트 화면 우하단 플로팅 버튼으로 여는 스피킹 위젯입니다. 아래 스토리는 녹음 전/중/후 상태를 순서대로 시뮬레이션합니다.',
       },
     },
   },
@@ -19,20 +19,22 @@ const meta: Meta<typeof Speaking> = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {
-  args: {
-    articleId: 'storybook-demo',
-  },
+export const BeforeRecording: Story = {
+  name: '녹음 전',
+  args: { articleId: 'storybook-demo', initialOpen: true },
 };
 
-export const AlreadyAnswered: Story = {
+export const AfterRecording: Story = {
+  name: '녹음 후(목 데이터)',
   args: {
-    articleId: 'storybook-demo-used',
-    mockInitialAnswered: true,
-    mockInitialTranscript:
-      "It was about the main trends in renewable energy adoption and government's incentives.",
-    mockInitialAiFeedback:
-      'Clear summary. Suggestion: add a concrete example from the article to strengthen your point.',
+    articleId: 'storybook-demo',
+    initialOpen: true,
+    mockAfter: {
+      audioUrl: 'data:audio/webm;base64,AAAA',
+      transcription: 'The article is about Alexander Isak transferring to Liverpool.',
+      feedback:
+        '핵심 내용을 잘 짚었습니다. 시간 표현과 관사의 사용을 조금 더 자연스럽게 다듬어 보세요.',
+    },
   },
 };
 
