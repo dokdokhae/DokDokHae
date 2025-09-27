@@ -158,6 +158,7 @@ export const ReportPage: React.FC = () => {
   const wrongSentenceNumbers = report.sentences.filter(s => !s.isCorrect).map(s => s.sentenceId);
 
   const isTitleScrapped = firstSentence ? scraps.has(firstSentence.sentenceId) : false;
+  const isTitleWrong = firstSentence ? wrongSentenceNumbers.includes(firstSentence.sentenceId) : false;
 
   return (
     <div style={{ padding: '24px' }}>
@@ -181,7 +182,8 @@ export const ReportPage: React.FC = () => {
               isTitleScrapped={isTitleScrapped}
               onTitleScrap={() => firstSentence && handleToggleSentenceScrap(firstSentence.sentenceId)}
               setSentenceRef={setLeftRef}
-              wrongSentenceNumbers={wrongSentenceNumbers}
+            wrongSentenceNumbers={wrongSentenceNumbers}
+            isTitleWrong={isTitleWrong}
             />
           </div>
           <div style={{ display: 'flex', justifyContent: 'center', margin: '16px 0', gap: 16 }}>

@@ -11,6 +11,8 @@ export interface NewsLayoutProps {
     setSentenceRef?: (sentenceNumber: number) => (el: HTMLDivElement | null) => void;
     /** 빨간색으로 표시할 '틀린 문장' 번호 목록 (리포트에서 사용) */
     wrongSentenceNumbers?: number[];
+    /** 제목이 오답일 경우 빨간색 표시 (리포트에서 사용) */
+    isTitleWrong?: boolean;
 }
 
 export const NewsLayout: React.FC<NewsLayoutProps> = ({
@@ -22,6 +24,7 @@ export const NewsLayout: React.FC<NewsLayoutProps> = ({
     isTitleScrapped = false,
     setSentenceRef,
     wrongSentenceNumbers,
+    isTitleWrong,
 }) => {
     const scrapSet = React.useMemo(() => new Set(scraps), [scraps]);
     const [hoveredSentence, setHoveredSentence] = useState<number | null>(null);
@@ -53,6 +56,7 @@ export const NewsLayout: React.FC<NewsLayoutProps> = ({
                     background: isTitleScrapped ? 'linear-gradient(0deg, var(--color-primary-100), var(--color-primary-100))' : hoveredSentence === 0 ? 'var(--color-neutral-light-500)' : 'transparent',
                     transition: 'background 0.2s ease',
                     boxDecorationBreak: 'clone', /* 줄바꿈 시에도 스타일 유지 */
+                    color: isTitleWrong ? 'var(--color-error-900)' : 'var(--color-neutral-dark-900)',
                 }}>{title}</h3>
             </div>
             <div>
