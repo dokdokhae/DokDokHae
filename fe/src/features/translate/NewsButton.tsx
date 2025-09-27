@@ -60,8 +60,8 @@ export const NewsButton: React.FC<NewsButtonProps> = ({
       type="button"
       className={baseClassName}
       onClick={onClick}
-      aria-label={type === 'heart' ? (isActive ? '좋아요 취소' : '좋아요') : '링크 복사'}
-      title={type === 'heart' ? (isActive ? '좋아요 취소' : '좋아요') : '링크 복사'}
+      aria-label={type === 'heart' ? (isActive ? '좋아요 취소' : '좋아요') : '링크로 이동'}
+      title={type === 'heart' ? (isActive ? '좋아요 취소' : '좋아요') : '링크로 이동'}
       aria-pressed={type === 'heart' ? isActive : undefined}
     >
       {getIcon()}

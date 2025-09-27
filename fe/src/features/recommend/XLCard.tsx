@@ -4,27 +4,30 @@ import type { ArticleProps } from "../../components/common/ArticleCard";
 import { useState } from "react";
 import { likeArticle, unlikeArticle } from "../../services/api/article";
 import { useNavigate } from "react-router-dom";
+import LogoPic from "../../assets/images/Logo_pic.png";
 
 
 export const XLCard = ({
   articleId,
   title,
-  description,
+  content,
   category,
   publishedAt,
   urlToImage,
   exp,
   articleLike,
-  isRead
+  articleRead,
+  isClickable = true,
 }: ArticleProps) => {
 
-  const navigate = useNavigate();  
+  const navigate = useNavigate();
   const [like, setLike] = useState(articleLike);
-  
+
   const handleNavigate = () => {
+    if (!isClickable) return;
     // 카드 클릭 시 상세 페이지로 이동하는 로직 구현
-    console.log(`Navigate to article ${articleId} ${isRead ? '(읽음)' : ''}`);
-    if (isRead) {
+    console.log(`Navigate to article ${articleId} ${articleRead ? '(읽음)' : ''}`);
+    if (articleRead) {
       navigate(`/report/${articleId}`);
     } else {
       navigate(`/translate/${articleId}`);
@@ -51,15 +54,15 @@ export const XLCard = ({
   }
 
   return (
-    <div className="article-card-XL">
+    <div className={`article-card-XL ${isClickable ? '' : 'not-clickable'}`}>
       <div className={`article-card-XL-img ${urlToImage && "loaded"}`} onClick={() => handleNavigate()}>
-        {urlToImage ? 
+        {urlToImage ?
           <img
             src={urlToImage}
             alt={`${title} image`}
             onLoad={e => loadReal(e.currentTarget)}
           />
-          : <img src="/src/assets/images/Logo_pic.png" alt="no image" className="loaded" />}
+          : <img src={LogoPic} alt="no image" className="loaded" />}
         <button
           type="button"
           onClick={handleLike}
@@ -74,10 +77,11 @@ export const XLCard = ({
           <p className="category">{category}</p>
           <p>{publishedAt}</p>
           {exp && <p>{exp} kB</p>}
+          {articleRead && <p className="category" style={{ background: "var(--color-primary-900)" }}>read</p>}
         </div>
-        <div className="article-card-XL-title">
+        <div className="article-card-XL-title" onClick={() => handleNavigate()} >
           <h2 className="heading">{title}</h2>
-          <p className="summary">{description}</p>
+          <p className="summary">{content}</p>
         </div>
       </div>
     </div>

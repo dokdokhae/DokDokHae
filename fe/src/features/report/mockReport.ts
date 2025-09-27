@@ -1,5 +1,3 @@
-import { sentenceCards } from '../translate/news';
-
 export interface ReportEntry {
   sentenceNumber: number;
   description: string; // original sentence
@@ -16,24 +14,46 @@ export interface ReportMock {
   entries: ReportEntry[];
 }
 
-// 간단 목 데이터: news.ts 기반으로 3문장만 채점, 나머지는 정답 처리
-const defaults = sentenceCards.map((c) => ({
-  sentenceNumber: c.sentenceNumber,
-  description: c.originalText,
-  correctAnswer: c.translatedText ?? '',
-}));
+// 리포트 페이지용 데모 데이터
+const demoSentences = [
+  {
+    sentenceNumber: 1,
+    description: "The innovative AI technology is transforming educational systems worldwide.",
+    correctAnswer: "혁신적인 AI 기술이 전 세계 교육 시스템을 변화시키고 있습니다.",
+  },
+  {
+    sentenceNumber: 2,
+    description: "Students can now access personalized learning experiences through digital platforms.",
+    correctAnswer: "학생들은 이제 디지털 플랫폼을 통해 개인화된 학습 경험에 접근할 수 있습니다.",
+  },
+  {
+    sentenceNumber: 3,
+    description: "This represents a significant shift in how education is delivered and consumed.",
+    correctAnswer: "이는 교육이 전달되고 소비되는 방식의 중요한 변화를 나타냅니다.",
+  },
+  {
+    sentenceNumber: 4,
+    description: "Teachers are adapting their methods to integrate these new technologies effectively.",
+    correctAnswer: "교사들은 이러한 새로운 기술을 효과적으로 통합하기 위해 방법을 조정하고 있습니다.",
+  },
+  {
+    sentenceNumber: 5,
+    description: "The future of education looks increasingly digital and interactive.",
+    correctAnswer: "교육의 미래는 점점 더 디지털화되고 상호작용적으로 보입니다.",
+  }
+];
 
 export const mockReport: ReportMock = {
-  score: 100,
-  wrongSentenceNumbers: [2],
-  entries: defaults.map((d) => {
-    // 예시: 1,2,3번만 오답/북마크 부여
+  score: 85,
+  wrongSentenceNumbers: [2, 4],
+  entries: demoSentences.map((d) => {
+    // 예시: 일부 문장에 오답/북마크 부여
     if (d.sentenceNumber === 1)
       return {
         sentenceNumber: d.sentenceNumber,
         description: d.description,
-        userAnswer: '한국은 기록적인 더운 날을 겪었다.',
-        correctAnswer: d.correctAnswer || '한국은 기록적인 더운 날을 경험했다.',
+        userAnswer: '혁신적인 AI 기술이 전 세계 교육 시스템을 바꾸고 있습니다.',
+        correctAnswer: d.correctAnswer,
         isCorrect: true,
         isBookmarked: false,
       };
@@ -41,20 +61,30 @@ export const mockReport: ReportMock = {
       return {
         sentenceNumber: d.sentenceNumber,
         description: d.description,
-        userAnswer: '그 회사는 새로운 모델을 발표했다.',
-        correctAnswer: d.correctAnswer || '그 회사는 새로운 스마트폰 모델을 출시했다.',
+        userAnswer: '학생들은 디지털 플랫폼을 통해 학습 경험에 접근할 수 있습니다.',
+        correctAnswer: d.correctAnswer,
         isCorrect: false,
-        isBookmarked: false,
-        aiFeedback: 'asjfkdsjfklds로ㅓ럼ㄴㅇ리넝라ㅣㅇ너라ㅣㅁ너라ㅣㅇㄴ머라ㅣㅇ너라ㅣㄴㅁ어라ㅣ아로ㅓㅏ오러ㅏㅇ노라ㅓㄴ오러ㅏ오러ㅏㅇ놀머ㅏㅗㅓㅏafjkldsfjklfjkldsfjkjf',
+        isBookmarked: true,
+        aiFeedback: '"개인화된(personalized)"이라는 중요한 의미가 번역에서 누락되었습니다. 또한 "이제"라는 시간 표현도 포함해야 합니다.',
       };
     if (d.sentenceNumber === 3)
       return {
         sentenceNumber: d.sentenceNumber,
         description: d.description,
-        userAnswer: 'NASA는 화성에서 물을 찾았다.',
-        correctAnswer: d.correctAnswer || 'NASA는 화성에서 물을 발견했다.',
+        userAnswer: '이는 교육이 전달되고 소비되는 방식의 중요한 변화를 나타냅니다.',
+        correctAnswer: d.correctAnswer,
         isCorrect: true,
         isBookmarked: false,
+      };
+    if (d.sentenceNumber === 4)
+      return {
+        sentenceNumber: d.sentenceNumber,
+        description: d.description,
+        userAnswer: '교사들은 새로운 기술을 통합하기 위해 방법을 바꾸고 있습니다.',
+        correctAnswer: d.correctAnswer,
+        isCorrect: false,
+        isBookmarked: true,
+        aiFeedback: '"효과적으로(effectively)"라는 부사와 "조정하고(adapting)"의 의미를 정확히 번역해야 합니다.',
       };
     return {
       sentenceNumber: d.sentenceNumber,

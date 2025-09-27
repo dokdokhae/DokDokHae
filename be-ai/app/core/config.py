@@ -14,6 +14,7 @@ class Settings(BaseSettings):
     REDIS_HOST: str
     REDIS_PORT: int
     REDIS_DB: int
+    REDIS_PASSWORD: str
 
     NAVER_CLIENT_ID: str
     NAVER_CLIENT_SECRET: str
@@ -23,6 +24,10 @@ class Settings(BaseSettings):
     GCP_PROJECT_ID: str
 
     GMS_KEY: str
+    
+    # JWT 설정
+    JWT_SECRET_KEY: str
+    JWT_ALGORITHM: str = "HS512"
     
     RECOMMEND_LEVEL_MARGIN: float = 10.0
     RECOMMEND_DEFAULT_CATEGORIES: list[str] = [
@@ -39,6 +44,7 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(
         env_file=f".env.{os.getenv('ENV', 'dev')}",
         env_file_encoding="utf-8",
+        extra="ignore"
     )
 
 settings = Settings()

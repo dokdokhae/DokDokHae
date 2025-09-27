@@ -5,7 +5,8 @@ export interface Question {
   level: Level;              // CEFR 레벨
   prompt: string;            // 문제 문장
   options: [string, string, string, string];         // 보기 4개
-  answerIndex: number;       // 정답 인덱스(0~3)
+  answerIndex: number;  
+  score: number;     // 정답 인덱스(0~3)
 }
 
 export const questions: Question[] = [
@@ -15,14 +16,16 @@ export const questions: Question[] = [
     level: 'A1',
     prompt: 'My name is Anna. I ___ from Spain.',
     options: ['am', 'is', 'are', 'be'],
-    answerIndex: 0
+    answerIndex: 0,
+    score: 0
   },
   {
     id: 'A1-2',
     level: 'A1',
     prompt: 'This is my brother. ___ name is Tom.',
     options: ['His', 'He', 'Him', "He's"],
-    answerIndex: 0
+    answerIndex: 0,
+    score: 0
   },
   // A2
   {
@@ -30,14 +33,17 @@ export const questions: Question[] = [
     level: 'A2',
     prompt: 'We ___ to the supermarket yesterday to buy some food.',
     options: ['go', 'goes', 'went', 'going'],
-    answerIndex: 2
+    answerIndex: 2,
+    score: 5
+
   },
   {
     id: 'A2-2',
     level: 'A2',
     prompt: 'It\'s very late. I think we should ___ a taxi.',
     options: ['take', 'make', 'do', 'put'],
-    answerIndex: 0
+    answerIndex: 0,
+    score: 5
   },
   // B1
   {
@@ -45,14 +51,17 @@ export const questions: Question[] = [
     level: 'B1',
     prompt: 'She hasn\'t seen her best friend ___ last summer.',
     options: ['for', 'since', 'during', 'from'],
-    answerIndex: 1
+    answerIndex: 1,
+    score: 10
   },
   {
     id: 'B1-2',
     level: 'B1',
     prompt: 'If I ___ enough money, I will buy a new laptop.',
     options: ['have', 'had', 'will have', 'having'],
-    answerIndex: 0
+    answerIndex: 0,
+    score: 10
+
   },
   // B2 (난이도 ↑)
   {
@@ -60,14 +69,17 @@ export const questions: Question[] = [
     level: 'B2',
     prompt: 'By the time we arrived, the play ___ already ___.',
     options: ['has / started', 'had / started', 'was / starting', 'would / start'],
-    answerIndex: 1
+    answerIndex: 1,
+    score: 15
+
   },
   {
     id: 'B2-2',
     level: 'B2',
     prompt: 'Not only ___ the report late, but it also contained several mistakes.',
     options: ['was he submitting', 'he submitted', 'did he submit', 'was the report'],
-    answerIndex: 3
+    answerIndex: 3,
+    score: 15
   },
   // C1
   {
@@ -75,7 +87,8 @@ export const questions: Question[] = [
     level: 'C1',
     prompt: 'Had I known about the traffic, I ___ earlier.',
     options: ['will leave', 'would have left', 'would leave', 'had left'],
-    answerIndex: 1
+    answerIndex: 1,
+    score: 20
   },
   // C2
   {
@@ -83,7 +96,8 @@ export const questions: Question[] = [
     level: 'C2',
     prompt: 'The professor\'s analysis was so ___ that it dismantled long-held assumptions.',
     options: ['cursory', 'profound', 'superficial', 'ambiguous'],
-    answerIndex: 1
+    answerIndex: 1,
+    score: 20
   }
 ];
 

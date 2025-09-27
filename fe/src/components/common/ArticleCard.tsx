@@ -3,7 +3,7 @@ import FavoriteFilled from "../../assets/icons/favorite_24dp_1F1F1F_FILL1_wght40
 import { useState } from "react";
 import { likeArticle, unlikeArticle } from "../../services/api/article";
 import { useNavigate } from "react-router-dom";
-
+import LogoPic from "../../assets/images/Logo_pic.png";
 
 export interface ArticleProps {
   /** 고유 ID */
@@ -11,7 +11,7 @@ export interface ArticleProps {
   /** 기사의 제목 */
   title: string;
   /** 요약 */
-  description?: string;
+  content?: string;
   /** 카테고리 */
   category: "News & Politics" | "Business & Economy" | "Science & Technology" | "Culture & Arts" | "Sports" | "Lifestyle & Health" | "Society" | "Opinion";
   /** 발행일 */
@@ -25,8 +25,10 @@ export interface ArticleProps {
   /** 좋아요 여부 */
   articleLike: boolean;
   /** 읽었는지 여부 */
-  isRead: boolean;
-};
+  articleRead: boolean;
+  /** 클릭 가능 여부 */
+  isClickable?: boolean;
+}
 
 
 export const ArticleCard = ({
@@ -38,14 +40,16 @@ export const ArticleCard = ({
   urlToImage,
   exp,
   articleLike,
-  isRead
+  articleRead,
+  isClickable = true,
 }: ArticleProps) => {
   const navigate = useNavigate();
 
   const handleNavigate = () => {
+    if (!isClickable) return;
     // 카드 클릭 시 상세 페이지로 이동하는 로직 구현
-    console.log(`Navigate to article ${articleId} ${isRead ? '(읽음)' : ''}`);
-    if (isRead) {
+    console.log(`Navigate to article ${articleId} ${articleRead ? '(읽음)' : ''}`);
+    if (articleRead) {
       navigate(`/report/${articleId}`);
     } else {
       navigate(`/translate/${articleId}`);
@@ -53,11 +57,6 @@ export const ArticleCard = ({
   };
 
   const [like, setLike] = useState(articleLike);
-
-  // const handleToggleLike = async (e: React.MouseEvent<HTMLButtonElement>) => {
-
-  //   e.stopPropagation(); // 이미지로 이벤트 전파 차단
-  //   setLike((prev) => !prev);
 
   const handleLike = async (e: React.MouseEvent<HTMLButtonElement>) => {
     e.stopPropagation();
@@ -79,21 +78,23 @@ export const ArticleCard = ({
 
 
   return (
-    <div className="article-card">
-      <div className={`article-card-img-container ${urlToImage && "loading"}`} onClick={() => handleNavigate()}>
-        {urlToImage ?
+    <div className={`article-card ${isClickable ? '' : 'not-clickable'}`}>
+      <div
+        className={`article-card-img-container ${urlToImage && 'loading'}`}
+        onClick={() => handleNavigate()}
+      >
+        {urlToImage ? (
           <img
             src={urlToImage}
             alt={`${title} image`}
             onLoad={e => loadReal(e.currentTarget)}
           />
-          : <img src="/src/assets/images/Logo_pic.png" alt="no image" className="loaded" />}
-        <button
-          type="button"
-          onClick={handleLike}
-        >
+        ) : (
+          <img src={LogoPic} alt="no image" className="loaded" />
+        )}
+        <button type="button" onClick={handleLike}>
           <FavoriteFilled
-            className={`icon ${like ? "liked" : ""}`}
+            className={`icon ${like ? 'liked' : ''}`}
             fill={like ? "var(--color-error-900)" : "transparent"}
           />
         </button>
@@ -103,6 +104,7 @@ export const ArticleCard = ({
           <p className="category">{category}</p>
           <p>{publishedAt}</p>
           {exp && <p>{exp} kB</p>}
+          {articleRead && <p className="category" style={{ background: "var(--color-primary-900)" }}>read</p>}
         </div>
         <div className="article-card-title" onClick={handleNavigate}>
           <h3>{title}</h3>

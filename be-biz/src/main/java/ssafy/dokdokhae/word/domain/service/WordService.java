@@ -31,7 +31,7 @@ public class WordService {
   private String gmsKey;
   private final RestClient restClient;
   private final ObjectMapper objectMapper;
-  private final WordCacheService wordCacheService;
+  // private final WordCacheService wordCacheService;
   public static final String BEARER_PREFIX = "Bearer ";
   public static final String GMS_API_URI = "https://gms.ssafy.io/gmsapi/api.openai.com/v1/chat/completions";
 
@@ -52,7 +52,7 @@ public class WordService {
       String content = openAiWordInterpretResponse.choices().get(0).message().content();
       content = cleanJsonString(content);
       WordResponse response = objectMapper.readValue(content, WordResponse.class);
-      wordCacheService.putIfAbsentInCache(request.word(), response);
+      // wordCacheService.putIfAbsentInCache(request.word(), response);
       return response;
     } catch (Exception e) {
       throw new BizException(BizErrorCode.GMS_DESERIALIZATION_ERROR);
@@ -60,10 +60,7 @@ public class WordService {
   }
 
   private static String generatePrompt(WordInfoRequest request) throws IOException {
-    String promptTemplate = PromptUtil.loadPrompt();
-    return promptTemplate
-        .replace("{sentence}", request.sentence() == null ? "" : request.sentence())
-        .replace("{word}", request.word());
+    return PromptUtil.loadPrompt(request);
   }
 
   private String getFormattedPrompt(String prompt) throws IOException {
@@ -96,3 +93,4 @@ public class WordService {
     return trimmed.trim();
   }
 }
+

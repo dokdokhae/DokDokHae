@@ -22,7 +22,7 @@ public record ArticleDto(
 			article.getCategory(),
 			article.getFormatPublishedAt(),
 			article.getUrl(),
-			article.getThumbnail(),
+			article.getUrlToImage(),
 			article.getDifficulty(),
 			articleLike,
 			articleRead

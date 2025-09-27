@@ -179,8 +179,13 @@ class RecommendService:
         # 2) 후보 선택 → 필터링
         candidates = await self._select_candidates(profile, size, level_margin, is_cold_start)
         recent_read = await self.repository.get_recent_read_articles(member_id, days=7)
-        liked_articles = await self.repository.get_user_liked_articles(member_id)
         unique_candidates = self._filter_and_dedupe(candidates, recent_read)
+
+        # 응답 필드용 조회: articleRead/articleLike (후보 기준)
+        read_ids = await self.repository.get_read_article_ids(member_id, [c.id for c in unique_candidates])
+        liked_ids_str = await self.repository.get_liked_article_ids(member_id, [str(c.id) for c in unique_candidates])
+        liked_articles = {c.id for c in unique_candidates if str(c.id) in liked_ids_str}
+        recent_read = set(read_ids)
 
         # 3) 스코어링
         scored_items = self._score_candidates_weighted(
@@ -350,8 +355,13 @@ class RecommendService:
             # 신선도 점수: 날짜 없을 경우 0
             fresh = 0.0
             if isinstance(c.published_at, datetime):
+                # timezone 처리: published_at이 naive면 UTC로 가정
+                published_at = c.published_at
+                if published_at.tzinfo is None:
+                    published_at = published_at.replace(tzinfo=timezone.utc)
+                
                 # days 단위 감쇠, λ=0.05
-                days = max(0.0, (now - c.published_at).total_seconds() / 86400.0)
+                days = max(0.0, (now - published_at).total_seconds() / 86400.0)
                 try:
                     fresh = float(exp(-0.05 * days))
                 except Exception:
@@ -367,15 +377,16 @@ class RecommendService:
                 final_score = level_score * 0.5 + fresh * 0.3 + pop * 0.2
 
             preview = self._build_preview_content(getattr(c, "sentences", None))
+            # 날짜만 반환하도록 publishedAt을 date로 변환
             article = FeedArticle(
                 articleId=str(c.id),
                 title=c.title,
                 content=preview,
                 category=c.category or "",
-                publishedAt=c.published_at,
+                publishedAt=(c.published_at.date() if isinstance(c.published_at, datetime) else c.published_at),
                 url=c.url,
-                thumbnail=c.thumbnail,
-                exp=1,
+                urlToImage=c.url_to_image,
+                exp=float(c.difficulty) if c.difficulty is not None else 1.0,
                 articleLike=c.id in liked_articles,
                 articleRead=c.id in recent_read,
             )
@@ -434,7 +445,7 @@ class RecommendService:
                     category=a.category,
                     publishedAt=a.published_at,
                     url=a.url,
-                    thumbnail=a.thumbnail,
+                    urlToImage=a.url_to_image,
                     exp=a.exp,
                     articleLike=a.article_like,
                     articleRead=a.article_read,

@@ -4,6 +4,7 @@ import java.util.Map;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import ssafy.dokdokhae.article.controller.request.AutosaveArticleRequest;
 import ssafy.dokdokhae.article.controller.request.WordBookmarkPostRequest;
 import ssafy.dokdokhae.article.controller.request.WordRequest;
 import ssafy.dokdokhae.article.controller.response.ArticleDetailGetResponse;
@@ -50,4 +51,10 @@ public interface ArticleControllerDocs {
 
 	@Operation(summary = "기사 검색", description = "키워드를 기반으로 기사를 검색합니다.")
 	ApiSuccessResponse<ArticleGetResponse> searchArticles(Member member, String keyword);
+
+	@Operation(summary = "기사 임시저장", description = "기사를 임시저장 합니다.")
+	ApiSuccessResponse<Void> autosaveArticles(Member member, String articleId, AutosaveArticleRequest request);
+
+	@Operation(summary = "임시저장 뉴스 기사 목록 조회", description = "현재 로그인한 사용자가 임시저장한 뉴스 기사 목록을 조회합니다.")
+	ApiSuccessResponse<ArticleGetResponse> getAutosaveArticles(Member member);
 }

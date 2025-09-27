@@ -2,6 +2,7 @@ import "./mypageButton.css";
 import FavoriteFilled from "../../assets/icons/favorite_24dp_1F1F1F_FILL1_wght400_GRAD0_opsz24.svg?react";
 import NewsIcon from "../../assets/icons/newsmode_24dp_1F1F1F_FILL0_wght400_GRAD0_opsz24.svg?react";
 import BookMarkIcon from "../../assets/icons/bookmark_24dp_1F1F1F_FILL1_wght400_GRAD0_opsz24.svg?react";
+import PauseIcon from "../../assets/icons/pause_24dp_1F1F1F_FILL1_wght400_GRAD0_opsz24.svg?react";
 
 
 const buttonConfig = {
@@ -22,6 +23,12 @@ const buttonConfig = {
     description: "지금까지 읽은 뉴스들만 모아 보세요",
     Icon: NewsIcon,
     fill: "var(--color-secondary-900)"
+  },
+  saves: {
+    title: "읽고 있는 기사",
+    description: "읽고 있는 기사들을 모아 보세요",
+    Icon: PauseIcon,
+    fill: "black"
   },
 } as const;
 

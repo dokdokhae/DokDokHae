@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { TranslationCard } from './TranslationCard';
 import type { TranslationCardProps, GrammarAnalysis } from './TranslationCard';
-import { sentenceCards } from './news';
+import type { NewsToken } from './news';
 
 const sampleText =
   'This is especially useful to a species that lives in so many different sorts of environments.';
@@ -168,15 +168,30 @@ export const LongTextCard: Story = {
   },
 };
 
-// news.ts 데이터를 사용하는 스토리 (토큰 클릭 테스트용)
+// 토큰 클릭 테스트용 스토리 (토큰 데이터 포함)
 export const WithNewsTokens: Story = {
   args: {
     type: 'sentence',
-    sentenceNumber: sentenceCards[0].sentenceNumber,
-    originalText: sentenceCards[0].originalText,
-    translatedText: sentenceCards[0].translatedText,
-    tokens: sentenceCards[0].tokens,
-    grammarAnalysis: sentenceCards[0].grammarAnalysis,
+    sentenceNumber: 1,
+    originalText: 'Advanced artificial intelligence systems are transforming modern education worldwide.',
+    translatedText: '고급 인공지능 시스템이 전 세계의 현대 교육을 변화시키고 있습니다.',
+    tokens: [
+      { text: 'Advanced', lemma: 'advanced', nerTag: 'O', depTag: 'amod', headTokenText: 'systems' },
+      { text: 'artificial', lemma: 'artificial', nerTag: 'O', depTag: 'amod', headTokenText: 'intelligence' },
+      { text: 'intelligence', lemma: 'intelligence', nerTag: 'O', depTag: 'compound', headTokenText: 'systems' },
+      { text: 'systems', lemma: 'system', nerTag: 'O', depTag: 'nsubj', headTokenText: 'transforming' },
+      { text: 'are', lemma: 'be', nerTag: 'O', depTag: 'aux', headTokenText: 'transforming' },
+      { text: 'transforming', lemma: 'transform', nerTag: 'O', depTag: 'ROOT', headTokenText: 'transforming' },
+      { text: 'modern', lemma: 'modern', nerTag: 'O', depTag: 'amod', headTokenText: 'education' },
+      { text: 'education', lemma: 'education', nerTag: 'O', depTag: 'obj', headTokenText: 'transforming' },
+      { text: 'worldwide', lemma: 'worldwide', nerTag: 'O', depTag: 'advmod', headTokenText: 'transforming' },
+    ] as NewsToken[],
+    grammarAnalysis: [
+      { type: 'subject', start: 0, end: 39, label: '주어', badge: 'below' },
+      { type: 'verb', start: 44, end: 56, label: '동사', badge: 'below' },
+      { type: 'object', start: 57, end: 73, label: '목적어', badge: 'below' },
+      { type: 'advmod', start: 74, end: 83, label: '부사', badge: 'above' },
+    ] as GrammarAnalysis[],
     isBookmarked: false,
     maxCharCount: 200,
     placeholder: '문장을 번역하세요...',

@@ -1,6 +1,8 @@
 /* ===== 실제 카드 (1266px) ===== */
 .vc-card {
-  width: 1280px;
+  width: 100%;
+  max-width: 1260px;
+  min-width: 450px;
   height: 180px;
   background-color: var(--color-neutral-light-300);
   border: 1px solid var(--color-neutral-light-500);
@@ -21,6 +23,7 @@
 .vc-header {
   display: flex;
   align-items: center;
+  min-height: 40px;
 }
 
 .vc-checkbox {
@@ -81,6 +84,15 @@
   margin-left: 25px;
 }
 
+/* ===== 스피커 버튼 ===== */
+.vc-speaker-btn {
+  width: 28px; height: 28px; border: none; background: none; cursor: pointer; padding: 0; margin-left: 10px;
+  display: flex; align-items: center; justify-content: center; border-radius: 50%;
+}
+
+.vc-speaker-btn svg { width: 23px; height: 23px; fill: var(--color-neutral-dark-700); }
+.vc-speaker-btn:hover svg { fill: var(--color-neutral-dark-400); }
+
 /* ===== 단어 뜻 토글 (24px bold, margin-right 25px) ===== */
 .vc-meaning {
   font-family: var(--font-family-primary);
@@ -99,6 +111,22 @@
 .vc-meaning:not(.is-open) {
   color: var(--color-neutral-dark-600);
   text-decoration: underline;
+}
+
+.vc-pos-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  margin-right: 8px;
+  border-radius: 50%;
+  color: var(--color-neutral-dark-900);
+  font-size: 20px;
+  font-weight: bold;
+  font-style: italic;
+  flex-shrink: 0;
+  line-height: 1;
 }
 
 /* ===== 북마크 (SVG 아이콘) ===== */
@@ -237,4 +265,21 @@
   .vc-pagination {
     align-self: flex-end;
   }
+}
+
+/* Styles from NewsVoca for consistent POS display */
+.news-voca__part-of-speech {
+  display: inline-block;
+}
+
+.news-voca__pos-label {
+  display: inline-block;
+  padding: 3px 8px;
+  background-color: var(--color-gray-100);
+  border: 1px solid var(--color-gray-200);
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-gray-700);
+  line-height: 1.2;
 }

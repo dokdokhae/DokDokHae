@@ -3,6 +3,7 @@ import asyncio
 
 from fastapi import FastAPI, Request, HTTPException
 from fastapi.exceptions import RequestValidationError
+from fastapi.middleware.cors import CORSMiddleware
 from apscheduler.schedulers.asyncio import AsyncIOScheduler
 from apscheduler.triggers.cron import CronTrigger
 
@@ -25,6 +26,7 @@ from app.models.embedding_model import SBERTEmbedder
 from app.models.translation_model import PapagoTranslator, GeminiTranslator
 from app.models.difficulty_rating_model import DifficultyMeter
 from app.core.logging import logger
+from app.tts.api import router as tts_router
 
 async def collect_news():
     db = await get_mongo()
@@ -94,9 +96,21 @@ def create_app() -> FastAPI:
     app = FastAPI(
         title=settings.APP_NAME,
         version="1.0.0",
-        docs_url="/docs",
-        openapi_url="/openapi.json",
+        docs_url="/api/ai/v1/docs",
+        openapi_url="/api/ai/v1/openapi.json",
         lifespan=lifespan,
+    )
+
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=[
+            "http://localhost:5173",
+            "https://localhost:5173",
+            "https://j13a104.p.ssafy.io",
+        ],
+        allow_credentials=True,
+        allow_methods=["*"],
+        allow_headers=["*"],
     )
 
     @app.get("/api/ai/v1/health")
@@ -106,6 +120,7 @@ def create_app() -> FastAPI:
     app.include_router(events_router)
     app.include_router(evaluate_router)
     app.include_router(speaking_router)
+    app.include_router(tts_router)
 
     @app.exception_handler(RequestValidationError)
     async def validation_exception_handler(request: Request, exc: RequestValidationError):

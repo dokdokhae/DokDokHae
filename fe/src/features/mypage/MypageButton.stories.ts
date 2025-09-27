@@ -38,3 +38,10 @@ export const History: Story = {
     type: "history"
   },
 };
+
+
+export const Saves: Story = {
+  args: {
+    type: "saves"
+  },
+};

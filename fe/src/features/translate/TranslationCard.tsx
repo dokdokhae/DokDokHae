@@ -6,44 +6,67 @@ import { AnalyzedText } from './AnalyzedText';
 import { ModifierArrows } from './ModifierArrows';
 import { TranslationInput } from './TranslationInput';
 import { CardHeader } from './CardHeader';
+import { bookmarkWord, unbookmarkWord, getWordInterpret, searchWords, type WordInterpretResponse } from '../../services/api/word';
 
-/** 문장 내 문법 요소 정의 */
+/** 문장 내 문법 요소 정의 - Universal Dependencies 기반 확장 */
 export interface GrammarAnalysis {
-  /** 문법 요소 타입 */
+  /** 문법 요소 타입 - Universal Dependencies 관계 기반 */
   type:
-    | 'subject'     // S
-    | 'verb'        // V
-    | 'object'      // O
-    | 'complement'  // C
-    | 'adverbial'   // 부사/전치사구
-    | 'modifier';   // 수식어(관계사 등)
+    // 핵심 논항 (Core Arguments)
+    | 'subject'           // nsubj, csubj - 주어
+    | 'verb'             // ROOT - 동사/서술어
+    | 'object'           // obj, iobj - 목적어
+    | 'ccomp'            // ccomp - 절 보어 (동사/형용사의 의존절)
+    | 'xcomp'            // xcomp - 제어 절 보어 (주어 공유)
+    // 수식어 (Modifiers)
+    | 'amod'             // amod - 형용사 수식어
+    | 'advmod'           // advmod - 부사 수식어  
+    | 'nmod'             // nmod - 명사 수식어
+    | 'acl'              // acl - 관계절/형용사절
+    | 'advcl'            // advcl - 부사절
+    // 기타 중요한 관계들
+    | 'obl'              // obl - 사격 명사구 (전치사구 등)
+    | 'compound'         // compound - 복합어
+    | 'det'              // det - 한정사
+    | 'prep'             // prep - 전치사 (비표준이지만 시각화용)
+    | 'conj'             // conj - 등위접속
+    | 'appos'            // appos - 동격
+    // 레거시 지원 (하위 호환성)
+    | 'complement'       // 일반 보어
+    | 'adverbial'        // 일반 부사류
+    | 'modifier';        // 일반 수식어
 
   /** 텍스트 내 시작/끝 인덱스 (반개방구간) */
   start: number;
   end: number;
 
-  /** 뱃지(label) 텍스트 (예: 'S', 'V', '관계사', '전치사구', 'mod' 등) */
+  /** 뱃지(label) 텍스트 - 한국어 문법 용어 */
   label: string;
+
+  /** 상세 설명 (툴팁용) */
+  description?: string;
 
   /** 수식 대상 인덱스(수식어인 경우) */
   modifies?: number;
 
-  /** 경계 괄호 표시: 전치사구/관계절을 이미지처럼 묶어 보여주기 */
-  boundary?: 'paren' | 'bracket';
+  /** 경계 괄호 표시: 절/구를 시각적으로 묶어 표시 */
+  boundary?: 'paren' | 'bracket' | 'curly';
 
-  /** 라벨 배지 위치: 이미지처럼 항상 보이게 */
+  /** 라벨 배지 위치 */
   badge?: 'below' | 'above' | 'none';
 
-  /**
-   * 여러 요소를 하나의 큰 괄호로 묶고 싶을 때 사용.
-   * 같은 groupId를 공유하는 요소들의 최소 start ~ 최대 end를 자동으로 [ ]로 감쌈.
-   * (관계절 전체 묶음 표현에 사용)
-   */
+  /** Universal Dependencies 원본 태그 */
+  depTag?: string;
+
+  /** 절의 유형 (ccomp/xcomp용) */
+  clauseType?: 'finite' | 'nonfinite' | 'reported_speech' | 'control';
+
   groupId?: string;
 }
 
 export interface TranslationCardProps {
   type: 'title' | 'sentence';
+  articleId: string;
   sentenceNumber?: number;
   originalText: string;
   translatedText?: string;
@@ -55,22 +78,28 @@ export interface TranslationCardProps {
   onTranslationChange?: (text: string) => void;
   onHintClick?: () => void;
   placeholder?: string;
+  // 문장 재생 제어
+  isSentencePlaying?: boolean;
+  onToggleSentencePlay?: (text: string, sentenceId?: number) => void;
 }
 
 /** 뉴스 기사 번역 카드 컴포넌트 */
 export const TranslationCard: React.FC<TranslationCardProps> = ({
   type,
+  articleId,
   sentenceNumber,
   originalText,
   translatedText = '',
   isBookmarked = false,
-  maxCharCount = 200,
+  maxCharCount = 300,
   grammarAnalysis = [],
   tokens = [],
   onToggleBookmark,
   onTranslationChange,
   onHintClick,
   placeholder = '번역을 입력하세요...',
+  isSentencePlaying = false,
+  onToggleSentencePlay,
 }) => {
   const [inputValue, setInputValue] = useState(translatedText);
   const [showHint, setShowHint] = useState(false);
@@ -78,6 +107,9 @@ export const TranslationCard: React.FC<TranslationCardProps> = ({
     top: number;
     left: number;
     token: NewsToken;
+    sentence: string;
+    wordData?: WordInterpretResponse | null;
+    isLoading?: boolean;
   } | null>(null);
 
   // TODO: 실제 스크랩된 단어 목록은 외부 상태(e.g., Recoil, Redux)로 관리해야 합니다.
@@ -115,7 +147,7 @@ export const TranslationCard: React.FC<TranslationCardProps> = ({
     onHintClick?.();
   };
 
-  const handleTokenClick = (
+  const handleTokenClick = async (
     token: NewsToken,
     event: React.MouseEvent<HTMLSpanElement>,
   ) => {
@@ -137,43 +169,113 @@ export const TranslationCard: React.FC<TranslationCardProps> = ({
       const popupWidth = 320;
       const popupHeight = 200; // 대략적인 높이
       
-      // 기본 위치: 토큰 아래쪽
-      let top = rect.bottom - containerRect.top + 8;
+      const spaceAbove = rect.top - containerRect.top;
+      const spaceBelow = containerRect.bottom - rect.bottom;
+
+      // 배치 우선순위: 기본 아래, 하지만 아래 공간이 부족하고 위가 더 넓으면 위에 배치
+      const placeAbove = spaceBelow < popupHeight && spaceAbove > spaceBelow;
+
+      // 기본 위치 계산
+      let top = placeAbove
+        ? rect.top - containerRect.top - popupHeight - 8
+        : rect.bottom - containerRect.top + 8;
       let left = rect.left - containerRect.left + rect.width / 2 - popupWidth / 2;
       
-      // 컨테이너 경계 체크 및 조정
-      if (top + popupHeight > containerRect.height) {
-        // 아래쪽 공간이 부족하면 위쪽에 표시
-        top = rect.top - containerRect.top - popupHeight - 8;
-      }
-      
+      // 컨테이너 경계 체크 및 조정 (클램프)
+      const minTop = 8;
+      const maxTop = Math.max(minTop, containerRect.height - popupHeight - 8);
       if (left < 0) {
         left = 8;
       } else if (left + popupWidth > containerRect.width) {
         left = containerRect.width - popupWidth - 8;
       }
+      if (top < minTop) {
+        top = minTop;
+      } else if (top > maxTop) {
+        top = maxTop;
+      }
 
+      // 팝오버 초기화 (로딩 상태로)
       setVocaPopover({
         top,
         left,
         token,
+        sentence: originalText,
+        wordData: null,
+        isLoading: true,
       });
+
+      // 단어 정보와 북마크 상태를 병렬로 조회
+      try {
+        const [wordInfo, bookmarked] = await Promise.all([
+          searchWords(token.lemma, originalText),
+          typeof sentenceNumber === 'number' ? 
+            getWordInterpret(articleId, sentenceNumber, token.lemma) : 
+            Promise.resolve(false)
+        ]);
+
+        // 북마크 상태 업데이트
+        if (typeof sentenceNumber === 'number') {
+          setScrappedWords((prev) => {
+            const next = new Set(prev);
+            if (bookmarked) next.add(token.lemma); else next.delete(token.lemma);
+            return next;
+          });
+        }
+
+        // 단어 정보를 포함하여 팝오버 업데이트
+        setVocaPopover(prev => prev ? {
+          ...prev,
+          wordData: wordInfo,
+          isLoading: false,
+        } : null);
+      } catch (e) {
+        console.error('단어 정보 조회 실패', e);
+        // 에러 시 로딩 상태 해제
+        setVocaPopover(prev => prev ? {
+          ...prev,
+          wordData: null,
+          isLoading: false,
+        } : null);
+      }
     }
   };
 
-  const handleScrapWord = (token: NewsToken) => {
-    // TODO: 실제 단어 스크랩 API 호출 로직으로 대체해야 합니다.
-    console.log('Scrapping word:', token.lemma);
-    setScrappedWords((prev) => {
-      const newSet = new Set(prev);
-      if (newSet.has(token.lemma)) {
-        newSet.delete(token.lemma);
+  const handleScrapWord = async (token: NewsToken) => {
+    if (typeof sentenceNumber !== 'number') return;
+    
+    // 이미 조회된 단어 정보 사용
+    const currentWordData = vocaPopover?.wordData;
+    if (!currentWordData) {
+      console.error('단어 정보를 찾을 수 없습니다.');
+      return;
+    }
+
+    try {
+      const bookmarked = await getWordInterpret(articleId, sentenceNumber, token.lemma);
+      if (bookmarked) {
+        // 북마크 해제
+        await unbookmarkWord(articleId, sentenceNumber, token.lemma);
+        setScrappedWords((prev) => {
+          const next = new Set(prev);
+          next.delete(token.lemma);
+          return next;
+        });
       } else {
-        newSet.add(token.lemma);
+        // 북마크 추가 - 이미 조회된 단어 정보 사용
+        await bookmarkWord(articleId, token.lemma, sentenceNumber, currentWordData.meaning, currentWordData.pos);
+        setScrappedWords((prev) => {
+          const next = new Set(prev);
+          next.add(token.lemma);
+          return next;
+        });
       }
-      return newSet;
-    });
+    } catch (e) {
+      console.error('단어 북마크 토글 실패', e);
+    }
   };
+
+  // CardHeader/NewsVoca 내부에서 직접 TTS 호출하므로 기본 핸들러는 생략
 
 
   return (
@@ -181,6 +283,11 @@ export const TranslationCard: React.FC<TranslationCardProps> = ({
       <CardHeader
         type={type}
         sentenceNumber={sentenceNumber}
+        originalText={originalText}
+        isPlaying={type === 'sentence' ? isSentencePlaying : false}
+        onTogglePlay={() => {
+          if (type === 'sentence') onToggleSentencePlay?.(originalText, sentenceNumber);
+        }}
         isBookmarked={isBookmarked}
         showHint={showHint}
         onToggleBookmark={onToggleBookmark}
@@ -208,6 +315,8 @@ export const TranslationCard: React.FC<TranslationCardProps> = ({
           top={vocaPopover.top}
           left={vocaPopover.left}
           token={vocaPopover.token}
+          wordData={vocaPopover.wordData}
+          isLoading={vocaPopover.isLoading}
           isScrapped={scrappedWords.has(vocaPopover.token.lemma)}
           onScrap={() => handleScrapWord(vocaPopover.token)}
           onClose={() => setVocaPopover(null)}

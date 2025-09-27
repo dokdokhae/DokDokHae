@@ -31,10 +31,10 @@ async def process_message(repo: RecommendRepository, stream_id: str, data: Dict[
     try:
         logger.info(f"메시지 처리 시작 - stream_id: {stream_id}, data: {data}")
         
-        member_id = int(data.get("memberId"))
-        article_id_str = data.get("articleId")
+        member_id = int(data.get("member_id"))
+        article_id_str = data.get("article_id")
         article_id = ObjectId(article_id_str) if article_id_str and article_id_str.strip() else None
-        event_type = data.get("eventType")
+        event_type = data.get("event_type")
         timestamp = datetime.fromisoformat(data.get("timestamp"))
 
         logger.info(f"파싱된 데이터 - member_id: {member_id}, article_id: {article_id}, event_type: {event_type}")

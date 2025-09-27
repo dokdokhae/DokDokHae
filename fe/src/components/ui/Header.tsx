@@ -33,7 +33,9 @@ export const Header = ({ }: HeaderProps) => {
     e.preventDefault();
 
     if (keyword.trim()) {
-      navigate(`/search?keyword=${encodeURIComponent(keyword)}`);
+      const searchKeyword: string = keyword.trim();
+      setKeyword("");
+      navigate(`/search?keyword=${encodeURIComponent(searchKeyword)}`);
       inputRef.current?.blur(); // ⬅️ 입력창 포커스 해제
     }
   };
@@ -45,7 +47,7 @@ export const Header = ({ }: HeaderProps) => {
   return (
     <header>
       <div className="header">
-        <div className="header-logo" onClick={() => handleNavigate('')}>
+        <div className="header-logo" onClick={() => handleNavigate('recommend')}>
           <img src="/favicon.png" alt="logo" />
           <h3>독독해</h3>
         </div>

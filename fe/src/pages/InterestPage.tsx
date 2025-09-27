@@ -1,13 +1,29 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { InterestLayout } from '../features/interests/InterestLayout';
 import { Button } from '../components/common/Button';
+import { getTestInit } from '../services/api/me';
+import Swal from 'sweetalert2';
 
 export const InterestPage: React.FC = () => {
   const [selectedCount, setSelectedCount] = useState(0);
   const totalInterests = 8;
 
+  useEffect(() => {
+    const fetchData = async () => {
+      const testInit = await getTestInit();
+      if (testInit) {
+        Swal.fire('이미 회원가입을 완료하셨습니다.');
+        window.location.href = '/recommend';
+      }
+    };
+    fetchData();
+  }, []);
+
   const handleInterestChange = (selectedInterests: string[]) => {
     setSelectedCount(selectedInterests.length);
+    try {
+      localStorage.setItem('selectedCategories', JSON.stringify(selectedInterests));
+    } catch (_) {}
   };
 
   const canProceed = selectedCount >= 1;

@@ -14,10 +14,15 @@ spring:
     redis:
       host: ${REDIS.PROD.HOST}
       port: ${REDIS.PROD.PORT}
+      password: ${REDIS.PROD.PASSWORD}
     mongodb:
       host: ${MONGODB.PROD.HOST}
       port: ${MONGODB.PROD.PORT}
       database: ${MONGODB.PROD.DATABASE}
+      username: ${MONGODB.PROD.USERNAME}
+      password: ${MONGODB.PROD.PASSWORD}
+      authentication-database: admin
+
 
   # PROD JPA config
   jpa:
@@ -97,3 +102,6 @@ cookie:
 
 gms:
   key: ${GMS.KEY}
+
+server:
+  forward-headers-strategy: framework

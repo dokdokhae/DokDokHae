@@ -1,50 +1,28 @@
 import axios from "axios";
 
+
 export const apiClient = axios.create({
-  // 8080 || 8081 || 8082
-  baseURL: "http://localhost:8080",
+  baseURL: import.meta.env.VITE_API_URL || "http://localhost:8080",
   withCredentials: true,
-  timeout: 10000, // 10 second
+  timeout: 600000, // 10분
   headers: {
     "Content-Type": "application/json",
   },
 });
 
-export const apiClient1 = axios.create({
-  // 8080 || 8081 || 8082
-  baseURL: "http://localhost:8081",
-  withCredentials: true,
-  timeout: 10000, // 10 second
-  headers: {
-    "Content-Type": "application/json",
-  },
-});
 
-export const apiClient2 = axios.create({
-  // 8080 || 8081 || 8082
-  baseURL: "http://localhost:8082",
-  withCredentials: true,
-  timeout: 10000, // 10 second
-  headers: {
-    "Content-Type": "application/json",
+// 요청에 accessToken 자동 주입
+apiClient.interceptors.request.use(
+  (config) => {
+    const token = localStorage.getItem('accessToken');
+    if (token) {
+      config.headers = config.headers ?? {};
+      (config.headers as Record<string, string>)["Authorization"] = token;
+    }
+    return config;
   },
-});
-
-// 모든 요청에 accessToken 자동 주입
-const clients = [apiClient, apiClient1, apiClient2];
-clients.forEach((client) => {
-  client.interceptors.request.use(
-    (config) => {
-      const token = localStorage.getItem('accessToken');
-      if (token) {
-        config.headers = config.headers ?? {};
-        (config.headers as Record<string, string>)["Authorization"] = token;
-      }
-      return config;
-    },
-    (error) => Promise.reject(error),
-  );
-});
+  (error) => Promise.reject(error),
+);
 
 // ===== 401시 자동 재발급 처리 =====
 type RetriableRequestConfig = import('axios').AxiosRequestConfig & { _retry?: boolean };
@@ -76,31 +54,29 @@ async function refreshAccessToken(): Promise<string> {
   return refreshPromise;
 }
 
-clients.forEach((client) => {
-  client.interceptors.response.use(
-    (response) => response,
-    async (error) => {
-      const status = error?.response?.status;
-      const originalRequest = (error?.config ?? {}) as RetriableRequestConfig;
-      if (status === 401 && !originalRequest._retry) {
-        originalRequest._retry = true;
-        try {
-          const token = await refreshAccessToken();
-          originalRequest.headers = originalRequest.headers ?? {};
-          (originalRequest.headers as Record<string, string>)["Authorization"] = token;
-          return client.request(originalRequest);
-        } catch (e) {
-          // refreshToken 만료/실패: accessToken 제거 및 로그인 페이지로 이동
-          localStorage.removeItem('accessToken');
-          if (typeof window !== 'undefined') {
-            if (window.location.pathname !== '/') {
-              window.location.replace('/');
-            }
+apiClient.interceptors.response.use(
+  (response) => response,
+  async (error) => {
+    const status = error?.response?.status;
+    const originalRequest = (error?.config ?? {}) as RetriableRequestConfig;
+    if (status === 401 && !originalRequest._retry) {
+      originalRequest._retry = true;
+      try {
+        const token = await refreshAccessToken();
+        originalRequest.headers = originalRequest.headers ?? {};
+        (originalRequest.headers as Record<string, string>)["Authorization"] = token;
+        return apiClient.request(originalRequest);
+      } catch (e) {
+        // refreshToken 만료/실패: accessToken 제거 및 로그인 페이지로 이동
+        localStorage.removeItem('accessToken');
+        if (typeof window !== 'undefined') {
+          if (window.location.pathname !== '/') {
+            window.location.replace('/');
           }
-          return Promise.reject(e);
         }
+        return Promise.reject(e);
       }
-      return Promise.reject(error);
-    },
-  );
-});
+    }
+    return Promise.reject(error);
+  },
+);
