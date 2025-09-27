@@ -3,6 +3,8 @@ from typing import Optional
 import httpx
 from app.core.config import settings
 from app.core.logging import logger
+from google import genai
+from app.news.schema import Translation
 
 class PapagoTranslator:
     def __init__(self):
@@ -44,5 +46,31 @@ class PapagoTranslator:
             logger.error(f"HTTP Error during translation: {err}")
             return None
         except Exception as e:
-            logger.error(f"An unexpected error occurred during translation: {e}")
+            logger.error(f"An unexpected error occurred during translation: {str(e)}")
             return None
+        
+class GeminiTranslator:
+    def __init__(self):
+        self.client = genai.Client(api_key=settings.GEMINI_API_KEY)
+
+    async def gemini_translate(self, sentences):
+        gemini_input = [{"sentence_id": s["sentence_id"], "text": s["text"]} for s in sentences]
+        prompt = f'''
+        당신은 유능한 영한 번역가입니다. 주어진 뉴스기사의 한 문장을 한국어로 번역해서 JSON 형태로 반환하세요.
+        번역할 문장: {gemini_input}
+        '''
+        try:
+            logger.info("Sending request to Gemini API")
+            response = self.client.models.generate_content(
+                model="gemini-2.5-flash",
+                contents=prompt,
+                config={
+                    "response_mime_type": "application/json",
+                    "response_schema": list[Translation]
+                }
+            )
+            return response.parsed
+        
+        except Exception as e:
+            logger.error(f"Gemini API error: {e}")
+            raise Exception(e)
