@@ -1,4 +1,5 @@
 import spacy
+import asyncio
 from fastapi import Depends
 from motor.motor_asyncio import AsyncIOMotorDatabase
 from datetime import datetime, timezone
@@ -124,13 +125,27 @@ class WordService:
         except Exception as e:
             logger.error(f"Error cleaning content for article {title}: {e}")
 
-    async def process_raw_articles(self):
+    # async def process_raw_articles(self):
+    #     articles = await self.repo.get_raw_articles()
+    #     if not articles:
+    #         logger.info("전처리할 기사가 없습니다")
+    #         return
+        
+    #     for article in articles:
+    #         await self.process_news_article(article)
+    async def process_raw_articles(self, max_concurrency: int = 5):
         articles = await self.repo.get_raw_articles()
         if not articles:
             logger.info("전처리할 기사가 없습니다")
             return
-        
-        for article in articles:
-            await self.process_news_article(article)
-        
+
+        semaphore = asyncio.Semaphore(max_concurrency)
+
+        async def process(a):
+            async with semaphore:
+                await self.process_news_article(a)
+
+        await asyncio.gather(*(process(a) for a in articles))
+        logger.info("Finished processing all articles")
+            
         

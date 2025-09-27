@@ -20,6 +20,10 @@ class Settings(BaseSettings):
     NAVER_CLIENT_SECRET: str
 
     GEMINI_API_KEY: str
+
+    GCP_PROJECT_ID: str
+
+    GMS_KEY: str
     
     # JWT 설정
     JWT_SECRET_KEY: str
