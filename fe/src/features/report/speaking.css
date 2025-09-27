@@ -151,6 +151,7 @@
 .spk-mic-btn__icon {
   width: 18px;
   height: 18px;
+  fill: var(--color-neutral-light-100);
 }
 
 .spk-mic-btn__label {
