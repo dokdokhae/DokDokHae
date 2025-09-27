@@ -151,10 +151,16 @@ public class ArticleService {
 	public List<ArticleDto> getAutosaveArticles(Member member) {
 		List<ArticleDto> articleDtos = new ArrayList<>();
 		List<AutosaveArticle> autosaveArticles = autosaveArticleRepository.findAllByMemberId(member.getId());
+		Set<String> evaluatedArticleIds = evaluateAdapter.findByMember(member).stream()
+			.map(Evaluate::getArticleId)
+			.collect(Collectors.toSet());
 
 		for(AutosaveArticle autosaveArticle : autosaveArticles) {
 			Article article = articleAdapter.findById(autosaveArticle.getArticleId());
 			boolean articleLike = articleLikeAdapter.existByMemberAndArticle(member, article);
+			if(evaluatedArticleIds.contains(article.getId())) {
+				continue;
+			}
 			articleDtos.add(ArticleDto.of(article, articleLike, false));
 		}
 
