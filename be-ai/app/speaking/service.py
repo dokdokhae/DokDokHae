@@ -91,10 +91,10 @@ class SpeackingService:
         news = ''
         for s in article['sentences']:
             news += " " + s["text"]
-            logger.info(f"기사: {news}")
 
         prompt = f"""
-            당신은 영어 학습 튜터입니다. 주어진 기사의 전문을 보고 사용자의 요약이 적절한지 평가하고 학습을 위한 피드백을 제공하세요.
+            당신은 한국인을 영어 학습 튜터입니다. 
+            주어진 기사의 전문을 보고 사용자의 요약이 적절한지 평가하고 학습을 위한 한국어 피드백을 제공하세요.
 
             기사 전문: {news.strip()}
 
