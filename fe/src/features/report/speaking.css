@@ -26,7 +26,7 @@
   right: 24px;
   bottom: 96px;
   width: 360px;
-  max-height: auto;
+  max-height: 75vh;
   background: #fff;
   border: 1px solid #e6e6e6;
   border-radius: 12px;
@@ -68,6 +68,7 @@
 }
 
 .spk-messages {
+  max-height: calc(75vh - 48px - 57px); /* 헤더, 컨트롤, 배너 등 높이만큼 빼줌 */
   flex: 1;
   padding: 12px;
   overflow-y: auto;
