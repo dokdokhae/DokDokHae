@@ -1,7 +1,8 @@
 import spacy
 import re
 from bs4 import BeautifulSoup
-from app.models.translation_model import PapagoTranslator
+from app.models.translation_model import PapagoTranslator, GeminiTranslator
+from app.news.schema import Translation
 
 try:
     nlp = spacy.load("en_core_web_sm")
@@ -11,7 +12,8 @@ except OSError:
     nlp = spacy.load("en_core_web_sm")
 
 class Preprocessor:
-    def __init__(self, translator: PapagoTranslator):
+    # def __init__(self, translator: PapagoTranslator):
+    def __init__(self, translator: GeminiTranslator):
         self.translator = translator
 
     async def parse_html(self, text):
@@ -32,7 +34,9 @@ class Preprocessor:
 
     async def process_sentence(self, sentence, paragraph_end):
         doc = nlp(sentence)
-        translation = await self.translator.translate(sentence)
+        # translation = await self.translator.translate(sentence)
+        translate_response: Translation = await self.translator.gemini_translate(sentence)
+        translation = translate_response.translation
         tokens = []
         for token in doc:
             tokens.append({

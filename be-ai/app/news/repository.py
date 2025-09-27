@@ -24,3 +24,12 @@ class ArticleRepository:
         update_doc = {"$set": update_field}
         await self.collection.update_one({"_id": article_id}, update_doc)
         logger.info("기사 전처리 완료")
+
+    async def get_all_articles(self):
+        """
+        데이터베이스에서 모든 기사를 가져옵니다.
+        """
+        cursor = self.collection.find({})
+        # async for 문을 사용해 커서를 순회하며 모든 문서를 리스트에 담습니다.
+        articles = [article async for article in cursor]
+        return articles

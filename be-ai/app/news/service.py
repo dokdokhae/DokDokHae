@@ -34,12 +34,12 @@ class NewsService:
 
         params = {
             "api-key": self.api_key,
-            "from-date": "2020-01-01",
-            "to-date": "2020-01-01",
+            "from-date": "2025-09-20",
+            "to-date": today_str,
             "show-fields": "body,headline,thumbnail",
-            "page": 2,
-            "page-size": 2,
-            "order-by": "newest",
+            "page": 1,
+            "page-size": 50,
+            "order-by": "oldest",
         }
         try:
             async with httpx.AsyncClient() as client:

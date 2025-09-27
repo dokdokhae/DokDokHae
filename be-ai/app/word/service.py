@@ -1,10 +1,7 @@
 import spacy
 import asyncio
-from fastapi import Depends
-from motor.motor_asyncio import AsyncIOMotorDatabase
 from datetime import datetime, timezone
 from app.models.embedding_model import SBERTEmbedder
-from app.models.translation_model import PapagoTranslator
 from app.models.process_model import Preprocessor
 from app.models.difficulty_rating_model import DifficultyMeter
 from app.core.logging import logger
@@ -17,10 +14,7 @@ except OSError:
 
     download("en_core_web_sm")
     nlp = spacy.load("en_core_web_sm")
-# def save_txt(articles_to_insert, filename="articles.txt"):
-#         with open(filename, "w", encoding="utf-8") as f:
-#             json.dump(articles_to_insert, f, ensure_ascii=False, indent=2)
-#             f.write("\n")
+
 class WordService:
     def __init__(
         self,
@@ -33,46 +27,6 @@ class WordService:
         self.embedding_model = embedding_model
         self.preprocessor = preprocessor
         self.difficulty_meter = difficulty_meter
-
-
-    # async def get_raw_articles(self):
-    #     article_collection = (await get_mongo())["article"]
-    #     cursor = article_collection.find({"status": "raw"})
-    #     raw_articles = []
-    #     async for article in cursor:
-    #         raw_articles.append(article)
-    #     return raw_articles
-
-    # async def update_article_data(self, article_id, update_fields):
-    #     article_collection = (await get_mongo())["article"]
-    #     update_doc = {"$set": update_fields}
-    #     await article_collection.update_one({"_id": article_id}, update_doc)
-
-    # def _clean_text(self, text):
-    #     cleaned_text = re.sub(r'Related:.*\n', '', text, flags=re.IGNORECASE)
-    #     cleaned_text = re.sub(r'\s+', ' ', cleaned_text)
-    #     paragraphs = re.split(r'\n\s*\n', cleaned_text)
-
-    #     return [p.strip() for p in paragraphs if p.strip()]
-    
-    # async def _process_sentence(self, sentence, paragraph_end):
-    #     doc = nlp(sentence)
-    #     translation = await self.translator.translate(sentence)
-    #     tokens = []
-    #     for token in doc:
-    #         tokens.append({
-    #             "text": token.text,
-    #             "lemma": token.lemma_,
-    #             "ner_tag": token.ent_type_ if token.ent_type_ else "0",
-    #             "dep_tag": token.dep_,
-    #             "head_token_text": token.head.text,
-    #         })
-    #     return {
-    #         "text": sentence,
-    #         "tokens": tokens,
-    #         "translation": translation,
-    #         "is_paragraph_end": paragraph_end,
-    #     }
     
     async def process_news_article(self, article):
         title = article.get("title", "")
@@ -125,14 +79,6 @@ class WordService:
         except Exception as e:
             logger.error(f"Error cleaning content for article {title}: {e}")
 
-    # async def process_raw_articles(self):
-    #     articles = await self.repo.get_raw_articles()
-    #     if not articles:
-    #         logger.info("전처리할 기사가 없습니다")
-    #         return
-        
-    #     for article in articles:
-    #         await self.process_news_article(article)
     async def process_raw_articles(self, max_concurrency: int = 5):
         articles = await self.repo.get_raw_articles()
         if not articles:

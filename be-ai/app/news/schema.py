@@ -36,3 +36,7 @@ class Article(BaseModel):
     processed_at: Optional[str]
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
     updated_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+
+class Translation(BaseModel):
+    sentence_id: int
+    translation: Optional[str]
