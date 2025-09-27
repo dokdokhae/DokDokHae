@@ -170,10 +170,22 @@ export const Speaking: React.FC<SpeakingProps> = ({
 
         try {
           setIsUploading(true);
+          const analyzingId = generateId('msg');
+          // 분석 중 안내 메시지 표시
+          setMessages((prev) => [
+            ...prev,
+            {
+              id: analyzingId,
+              role: 'bot',
+              type: 'text',
+              text: '음성 파일을 분석 중입니다.',
+              timestamp: Date.now(),
+            },
+          ]);
           const base64 = await blobToBase64(blob);
           const result = await speakingReport(resolvedArticleId, base64);
           setMessages((prev) => {
-            const next = [...prev];
+            const next = prev.filter((m) => m.id !== analyzingId);
             const transcription = (result.transcription || '').trim();
             if (transcription) {
               next.push({
@@ -194,16 +206,20 @@ export const Speaking: React.FC<SpeakingProps> = ({
             return next;
           });
         } catch (e) {
-          setMessages((prev) => [
-            ...prev,
-            {
-              id: generateId('msg'),
-              role: 'bot',
-              type: 'text',
-              text: '업로드 또는 분석 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.',
-              timestamp: Date.now(),
-            },
-          ]);
+          // 분석 중 메시지 제거 후 오류 메시지 표시
+          setMessages((prev) => {
+            const filtered = prev.filter((m) => m.text !== '음성 파일을 분석 중입니다.');
+            return [
+              ...filtered,
+              {
+                id: generateId('msg'),
+                role: 'bot',
+                type: 'text',
+                text: '업로드 또는 분석 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.',
+                timestamp: Date.now(),
+              },
+            ];
+          });
         } finally {
           setIsUploading(false);
         }
