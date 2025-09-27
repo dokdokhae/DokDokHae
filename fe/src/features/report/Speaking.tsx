@@ -182,8 +182,7 @@ export const Speaking: React.FC<SpeakingProps> = ({
               timestamp: Date.now(),
             },
           ]);
-          const base64 = await blobToBase64(blob);
-          const result = await speakingReport(resolvedArticleId, base64);
+          const result = await speakingReport(resolvedArticleId, blob);
           setMessages((prev) => {
             const next = prev.filter((m) => m.id !== analyzingId);
             const transcription = (result.transcription || '').trim();
@@ -276,20 +275,6 @@ export const Speaking: React.FC<SpeakingProps> = ({
       },
     ]);
   };
-
-  async function blobToBase64(blob: Blob): Promise<string> {
-    return new Promise((resolve, reject) => {
-      const reader = new FileReader();
-      reader.onloadend = () => {
-        const result = reader.result as string;
-        // data:audio/webm;base64,XXXX 형태에서 콤마 이후만 추출
-        const commaIndex = result.indexOf(',');
-        resolve(commaIndex >= 0 ? result.slice(commaIndex + 1) : result);
-      };
-      reader.onerror = reject;
-      reader.readAsDataURL(blob);
-    });
-  }
 
   return (
     <>

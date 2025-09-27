@@ -35,11 +35,15 @@ export interface SpeakingResult {
   feedback: string;
 }
 
-// 스피킹 업로드: webm(base64) 문자열을 JSON 바디로 전송
-export const speakingReport = async (articleId: string | number, audioBase64: string) => {
+export const speakingReport = async (articleId: string | number, audioBlob: Blob) => {
+  const formData = new FormData();
+  formData.append('audio_file', audioBlob, 'speaking.webm');
+
   const { data } = await apiClient.post<ApiSuccessResponse<SpeakingResult>>(
     `/api/ai/v1/articles/${encodeURIComponent(String(articleId))}/speaking`,
-    { audio_file: audioBase64 }
+    formData,
+    { headers: { 'Content-Type': 'multipart/form-data' } }
   );
   return data.data;
 };
+
