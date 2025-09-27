@@ -19,6 +19,10 @@ class Settings(BaseSettings):
     NAVER_CLIENT_SECRET: str
 
     GEMINI_API_KEY: str
+
+    GCP_PROJECT_ID: str
+
+    GMS_KEY: str
     
     RECOMMEND_LEVEL_MARGIN: float = 10.0
     RECOMMEND_DEFAULT_CATEGORIES: list[str] = [
