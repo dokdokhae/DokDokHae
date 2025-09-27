@@ -30,6 +30,10 @@ header {
   height: 46px;
 }
 
+.header-logo h3 {
+  margin-top: 3px;
+}
+
 .wide-content {
   display: none;
 }
