@@ -219,33 +219,33 @@ export const TranslatePage: React.FC = () => {
     }
   };
 
-  // ===== 뒤로가기: 변경사항 있을 때만 1회 경고 후 진행 =====
-  const isHandlingBackRef = React.useRef(false);
-  React.useEffect(() => {
-    if (!article) return;
-    const hasUnsaved = article.sentences.some(s => (translations[s.sentenceId] || '') !== (s.userTranslation || ''));
+  // // ===== 뒤로가기: 변경사항 있을 때만 1회 경고 후 진행 =====
+  // const isHandlingBackRef = React.useRef(false);
+  // React.useEffect(() => {
+  //   if (!article) return;
+  //   const hasUnsaved = article.sentences.some(s => (translations[s.sentenceId] || '') !== (s.userTranslation || ''));
 
-    const onPopState = () => {
-      if (!hasUnsaved || isHandlingBackRef.current) return;
-      isHandlingBackRef.current = true;
-      const leave = window.confirm('변경된 사항이 있습니다. 페이지에서 나가시겠습니까?');
-      if (leave) {
-        window.removeEventListener('popstate', onPopState as EventListener);
-        window.history.back();
-      } else {
-        // 현재 페이지 유지
-        window.history.pushState(null, '', window.location.href);
-      }
-      isHandlingBackRef.current = false;
-    };
+  //   const onPopState = () => {
+  //     if (!hasUnsaved || isHandlingBackRef.current) return;
+  //     isHandlingBackRef.current = true;
+  //     const leave = window.confirm('변경된 사항이 있습니다. 페이지에서 나가시겠습니까?');
+  //     if (leave) {
+  //       window.removeEventListener('popstate', onPopState as EventListener);
+  //       window.history.back();
+  //     } else {
+  //       // 현재 페이지 유지
+  //       window.history.pushState(null, '', window.location.href);
+  //     }
+  //     isHandlingBackRef.current = false;
+  //   };
 
-    if (hasUnsaved) {
-      // 가드용 더미 상태 저장 (한 단계 되돌림 방지)
-      window.history.pushState(null, '', window.location.href);
-      window.addEventListener('popstate', onPopState as EventListener);
-      return () => window.removeEventListener('popstate', onPopState as EventListener);
-    }
-  }, [article, translations]);
+  //   if (hasUnsaved) {
+  //     // 가드용 더미 상태 저장 (한 단계 되돌림 방지)
+  //     window.history.pushState(null, '', window.location.href);
+  //     window.addEventListener('popstate', onPopState as EventListener);
+  //     return () => window.removeEventListener('popstate', onPopState as EventListener);
+  //   }
+  // }, [article, translations]);
 
   // ===== 새로고침/탭 닫기: 기본 브라우저 경고만 표시 =====
   useEffect(() => {
