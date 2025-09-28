@@ -62,7 +62,7 @@
 
 | 온보딩 (관심사 설정) |
 | :---: |
-| <video src="exec/on-boarding.mp4" height="400" controls autoplay loop muted></video> |
+| <p align="center"><img src="exec/on-boarding.gif"></p> |
 
 | 메인 뉴스 피드 |
 | :---: |
