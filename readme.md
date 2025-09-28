@@ -3,7 +3,7 @@
     독독해, DokDokHae
   </h1>
 </div>
-<img src="exec\image\logo.png"/>
+<img src="exec/image/logo.png"/>
 
 
 <br>
